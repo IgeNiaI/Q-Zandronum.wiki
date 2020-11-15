@@ -30,6 +30,8 @@ Player.SlideMaxTics 70 - to configure how long a player can slide. Available in 
 Player.CpmAirAcceleration 17 - to configure air acceleration for CPM character. Available in Quake CPM movement only.
 Player.CpmMaxForwardAngleRad 0.122173 - to define max angle (in radians) a player can immediately turn per tick without losing velocity when holding forward button only. Available in Quake CPM movement only.
 
+- Added `XF_QROCKETJUMP` decorate flag so that exploded missiles will thrust the player like in Quake games
+
 - Added sound aliases:
 *footstep - when the player runs or lands with little velocity
 *walljump - when the player jumps from a wall
