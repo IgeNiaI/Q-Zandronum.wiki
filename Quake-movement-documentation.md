@@ -1,5 +1,3 @@
-- Added optional player movement system from Quake games
-
 - Added double jump - enabled by DOUBLEJUMP flag
 - Added wall jump - enabled by WALLJUMP flag
 - Added wall climb - enabled by WALLCLIMB flag
@@ -13,6 +11,8 @@
 
 - Added decorate flags:
 Player.CrouchScale 0.5 - to configure crouch factor
+
+
 Player.CrouchChangeSpeed 0.08 - to configure speed at what the crouch factor changes
 Player.MvType 0 - to select movement type. 0 for vanilla Doom, 1 for Quake, 2 for quake CMP
 Player.JumpDelay 7 - to configure delay (in tics) between jumps
