@@ -19,7 +19,7 @@
 - Added `sv_endleveldelay` cvar to configure scoreboard timeout
 
 ### Default options changes
-- Most key bindings were changed to match modern games default bindings
+- Most key bindings were changed to match modern games default bindings (mostly Quake Champions)
 - **Renderer** from Software to OpenGL
 - **Mouse Prescale** to OFF
 - **Mouse Pitch** from 1.0 to 0.5
