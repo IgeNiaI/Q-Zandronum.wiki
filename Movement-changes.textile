@@ -16,7 +16,7 @@ Player.MvType 0 - to select movement type. 0 for vanilla Doom, 1 for Quake, 2 fo
 Player.JumpDelay 7 - to configure delay (in tics) between jumps
 Player.SecondJumpZ 8 - to configure doublejump and walljump height
 Player.AirThrustZUp 0 - to thrust players up when holding JUMP button while in the air
-Player.AirThrustZDown - to thrust players down when holding CROUCH button while in the air
+Player.AirThrustZDown 0 - to thrust players down when holding CROUCH button while in the air
 Player.MaxWallClimbTics 70 - to configure maximum tics the player can climb
 Player.WallFrictionEnabled 1 - to enable or disable vanilla wall friction
 Player.CrouchSpeedFactor 0.5 - to configure speed change when player is crouched
