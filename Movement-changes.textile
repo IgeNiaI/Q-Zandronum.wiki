@@ -31,7 +31,7 @@ Player.SlideFriction 1.0 - to configure player friction when sliding. Available 
 Player.SlideMaxTics 70 - to configure how long a player can slide. Available in Quake movement only.
 Player.CpmAirAcceleration 17 - to configure air acceleration for CPM character. Available in Quake CPM movement only.
 Player.CpmMaxForwardAngleRad 0.122173 - to define max angle (in radians) a player can immediately turn per tick without losing velocity when holding forward button only. Available in Quake CPM movement only.
-Player.VelocityCap 0 - To set a horizontal velocity cap. This only affects velocity produced by player movement. Outside thrusts like jumppads or rocketboosts can still exceed this limit.
+Player.VelocityCap 0 - To set a horizontal velocity cap. This only affects velocity produced by player movement. Outside thrusts like jumppads or rocketboosts can still exceed this limit and it will remain until the player slows down due to ground friction or hits a wall.
 
 - Added `XF_QROCKETJUMP` decorate flag so that exploded missiles will thrust the player like in Quake games
 
