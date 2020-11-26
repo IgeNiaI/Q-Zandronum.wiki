@@ -1,6 +1,7 @@
 ### Gameplay
 - `sv_spawnfarthest 1` will choose among three farthest spawn points instead of one
 - Added duel warmup mode and the `sv_duelwarmup` cvar. Dueling players have to type `/ready` in chat to start the match
+- Modified invasion mode to respawn players when new wave starts. Can be configured using `sv_respawnonnewwave` cvar.
 - Weapons shoot at the crosshair instead of below it. Can be disabled by `ZACOMPATF_DISABLE_CROSSHAIR_ACCURATE` flag in options
 
 ### Fixes
