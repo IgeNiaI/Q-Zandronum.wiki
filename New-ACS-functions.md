@@ -5,5 +5,8 @@ Ported from Zandronum 3.1:
 - `bool SetPlayerClass(int player, str class, bool respawn)` to allow changing of a player's class
 - `bool SetPlayerChasecam(int player, bool enable)` to enable or disable the built-in chasecam for the player
 - `bool GetPlayerChasecam(int player)` to get chasecam type for the player
-- `SetPlayerScore(int player, int type, int value)` to set the player's score. The type can be either frags, points, wins, deaths, kills, or the item and secret counts.
-- `GetPlayerScore(int player, int type)`  to get the player's score
+- `bool SetPlayerScore(int player, int type, int value)` to set the player's score. The type can be either frags, points, wins, deaths, kills, or the item and secret counts.
+- `int GetPlayerScore(int player, int type)`  to get the player's score
+
+New in Q-Zandronum:
+- `bool InDemoMode()` to know if a demo is being played
