@@ -1,0 +1,9 @@
+Ported from Zandronum 3.1:
+- `bool SetCurrentGamemode(str gamemode, bool reset)` to switch gamemodes during a game
+- `str GetCurrentGamemode()` to get the gamemode being played
+- `void SetGamemodeLimits(int limit, int value)` to change gamemode limits
+- `bool SetPlayerClass(int player, str class, bool respawn)` to allow changing of a player's class
+- `bool SetPlayerChasecam(int player, bool enable)` to enable or disable the built-in chasecam for the player
+- `bool GetPlayerChasecam(int player)` to get chasecam type for the player
+- `SetPlayerScore(int player, int type, int value)` to set the player's score. The type can be either frags, points, wins, deaths, kills, or the item and secret counts.
+- `GetPlayerScore(int player, int type)`  to get the player's score
