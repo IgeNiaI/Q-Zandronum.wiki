@@ -1,3 +1,4 @@
 - [Movement changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes)
 - [Client predictable world](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-world)
+- [New ACS Functions](https://github.com/IgeNiaI/Q-Zandronum/wiki/New-ACS-functions)
 - [Misc](https://github.com/IgeNiaI/Q-Zandronum/wiki/Misc)
