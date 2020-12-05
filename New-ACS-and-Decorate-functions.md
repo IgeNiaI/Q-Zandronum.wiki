@@ -1,4 +1,4 @@
-Ported from Zandronum 3.1:
+ACS ported from Zandronum 3.1:
 - `bool SetCurrentGamemode(str gamemode, bool reset)` to switch gamemodes during a game
 - `str GetCurrentGamemode()` to get the gamemode being played
 - `void SetGamemodeLimits(int limit, int value)` to change gamemode limits
@@ -8,5 +8,9 @@ Ported from Zandronum 3.1:
 - `bool SetPlayerScore(int player, int type, int value)` to set the player's score. The type can be either frags, points, wins, deaths, kills, or the item and secret counts.
 - `int GetPlayerScore(int player, int type)`  to get the player's score
 
-New in Q-Zandronum:
+New ACS in Q-Zandronum:
 - `bool InDemoMode()` to know if a demo is being played
+
+
+Decorate ported from Zandronum 3.1:
+- `A_SetSpeed(float speed [, int pointer])` - Changes the calling actor's or the pointed to actor's speed to speed
