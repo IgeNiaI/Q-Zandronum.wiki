@@ -19,6 +19,7 @@
 - Added `sv_endleveldelay` cvar to configure scoreboard timeout
 - Added `cl_spykiller` cvar to switch spectator to a player that killed someone you were spectating
 - Added `m_zoomedscale` cvar to configure mouse sensitivity when zoomed in
+- Added `cl_weaponsway` cvar that replaces weapon bobing with sway
 
 ### Default options changes
 - Most key bindings were changed to match modern games default bindings (mostly Quake Champions)
