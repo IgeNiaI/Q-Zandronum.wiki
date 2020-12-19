@@ -38,8 +38,7 @@ Player.VelocityCap 0 - To set a horizontal velocity cap. This only affects veloc
 
 - Added sound aliases:
 *footstep - when the player runs or lands with little velocity
-*walljump - when the player jumps from a wall
-*doublejump - when the player does a second jump in the air
+*secondjump - when the player does a double jump or a wall jump
 *slide - when the player is sliding
 *wallclimb - when the player is climbing a wall
 *dash - when the player dashes
