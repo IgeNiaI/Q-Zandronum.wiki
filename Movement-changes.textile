@@ -9,7 +9,9 @@
 - Removed cl_ticsperupdate and cl_connectiontype from cvar and options
 - Made screen bobbing configurable when spectating
 
-- Added decorate flags:
+- Added "compat_disable_wall_friction" flag to disable wall friction
+
+- Added decorate properties:
 Player.CrouchScale 0.5 - to configure crouch factor
 Player.CrouchChangeSpeed 0.08 - to configure speed at what the crouch factor changes
 Player.MvType 0 - to select movement type. 0 for vanilla Doom, 1 for Quake, 2 for Quake CPM
@@ -18,7 +20,6 @@ Player.SecondJumpZ 8 - to configure doublejump and walljump height
 Player.AirThrustZUp 0 - to thrust players up when holding JUMP button while in the air
 Player.AirThrustZDown 0 - to thrust players down when holding CROUCH button while in the air
 Player.MaxWallClimbTics 70 - to configure maximum tics the player can climb
-Player.WallFrictionEnabled 1 - to enable or disable vanilla wall friction
 Player.CrouchSpeedFactor 0.5 - to configure speed change when player is crouched
 Player.WalkSpeedFactor 0.75 - to configure speed change when player is walking
 Player.AirAcceleration 0.25 - to configure player acceleration while in the air. This works completely different in Doom and Quake movements
