@@ -14,6 +14,8 @@
 - Added decorate properties:
 Player.CrouchScale 0.5 - to configure crouch factor
 Player.CrouchChangeSpeed 0.08 - to configure speed at what the crouch factor changes
+Player.FootstepInterval 12 - to configure delay in tics between footsteps
+Player.FootstepVolume 1.0 - to configure footstep volume
 Player.MvType 0 - to select movement type. 0 for vanilla Doom, 1 for Quake, 2 for Quake CPM
 Player.JumpDelay 7 - to configure delay (in tics) between jumps
 Player.SecondJumpZ 8 - to configure doublejump and walljump height
