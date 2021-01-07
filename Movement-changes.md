@@ -82,6 +82,7 @@ Below values are only relevant to Quake movement type
 | Player.SlideAcceleration | APROP_SlideAcceleration | 10.0 | Player acceleration when crouch sliding |
 | Player.SlideFriction | APROP_SlideFriction | 1.0 | Player friction when crouch sliding |
 | Player.SlideMaxTics | APROP_SlideMaxTics | 70.0 | How long a player can crouch slide without resting |
+| Player.SlideRegen | APROP_SlideRegen | 2.0 | How much crocuh slide stamina to restore per tic. Stamina can be restored at any time when not sliding, be it on ground or in the air |
 
 ## Quake CPM movement properties
 Quake CPM aka Quake Challenge ProMod was a mod for Quake 3 that was so good that it became a canon. The main difference is that in CPM you have much better air control and can turn at a wide angle while in the air.
