@@ -2,6 +2,8 @@
 
 Many new propertis were added to better tweak movement mechanics
 
+* `*footstep` - A sound alias for footsteps
+
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
 | Player.ForwardMove | - | 1,1,1,1 | `Walking`, `Running`, `Crouch walking`, `Crouch running` speed scale when moving forward and backward |
@@ -13,8 +15,6 @@ Many new propertis were added to better tweak movement mechanics
 | Player.AirAcceleration | APROP_AirAcceleration | 0.25 | Player acceleration while in the air |
 | Player.VelocityCap | APROP_VelocityCap | 0 | Horizontal velocity cap |
 | Player.MvType | APROP_MvType | 0 | Movement type. `0` for vanilla Doom, `1` for Quake, `2` for Quake CPM |
-
-* `*footstep` - A sound alias for footsteps
 
 **Notes:**
 
