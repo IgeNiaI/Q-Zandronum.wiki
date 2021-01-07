@@ -1,4 +1,5 @@
-* For movement related stuff please visit [Movement changes page](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes)
+* Please make sure to read [Modding prerequisites](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-prerequisites) page in order to use new ACS functions listed below
+* For movement related stuff please visit [Movement changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes) page
 
 ## Decorate ported from Zandronum 3.1
 - `A_SetSpeed(float speed [, int pointer])` - Changes the calling actor's or the pointed to actor's speed
