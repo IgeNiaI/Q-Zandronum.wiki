@@ -5,7 +5,7 @@
 Many new properties were added to better tweak movement mechanics
 
 * `*footstep` - A sound alias for footsteps
-* It is possible to disable wall friction by using the `+compat_disable_wall_friction 1` flag. The game might still stop you sliding along a wall every once in a while, but it recommended to enable this flag when playing with Quake or Quake CPM movement. This flag is also available in Compatibility options.
+* It is possible to disable wall friction by using the `+compat_disable_wall_friction 1` flag. The game might still stop you sliding along a wall every once in a while, but it recommended to enable this flag when playing with Quake or Quake CPM movement. This flag is also available in compatibility options.
 
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
