@@ -54,7 +54,7 @@ Q-Zandronum has a concept called `Second jump`. To trigger second jump you need 
 ## Quake movement properties
 Unlike default Doom movement, where in order to go faster you need to strafe run, in Quake movement running diagonally does not increase speed at all. Instead you have to utilize a mechanic known as `Strafe Jumping` or `Bunny hopping`.
 
-* To enable Quake movement you need to use `Player.MvType 1`. It is highly recommended to use `Player.JumpDelay 0` and `Player.SideMove 1.25,1.25,1.25,1.25` to achieve a more canon quake movement mechanic
+* `Player.MvType 1` - This will enable Quake movement. It is highly recommended to use `Player.JumpDelay 0` and `Player.SideMove 1.25,1.25,1.25,1.25` to achieve a more canon quake movement mechanic
 * `+CROUCHSLIDE` - This flag will enable crouch sliding
 * `*slide` - A sound alias for crouch sliding
 
@@ -70,7 +70,7 @@ Below values are only relevant to Quake movement type
 ## Quake CPM movement properties
 Quake CPM aka Quake Challenge ProMod was a mod for Quake 3 that was so good that it became a canon. The main difference is that in CPM you have much better air control and can turn at a wide angle while in the air.
 
-* To enable CPM movement you need to use `Player.MvType 2`
+* `Player.MvType 2` - This will enable Quake CPM movement
 
 All Quake movement properties are relevant for CPM movement as well.
 | Decorate | ACS | Default | Description |
