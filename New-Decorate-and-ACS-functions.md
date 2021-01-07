@@ -1,3 +1,10 @@
+## Decorate ported from Zandronum 3.1
+- `A_SetSpeed(float speed [, int pointer])` - Changes the calling actor's or the pointed to actor's speed to speed
+
+## New Decorate in Q-Zandronum
+- `Weapon.SwaySpeed` to configure how fast a weapon sway and how fast it returns
+- A lot of new movement flags, please  refer to https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes
+
 ## ACS ported from Zandronum 3.1
 - `bool SetCurrentGamemode(str gamemode, bool reset)` to switch gamemodes during a game
 - `str GetCurrentGamemode()` to get the gamemode being played
@@ -10,11 +17,3 @@
 
 ## New ACS in Q-Zandronum
 - `bool InDemoMode()` to know if a demo is being played
-
-
-## Decorate ported from Zandronum 3.1
-- `A_SetSpeed(float speed [, int pointer])` - Changes the calling actor's or the pointed to actor's speed to speed
-
-## New Decorate in Q-Zandronum
-- `Weapon.SwaySpeed` to configure how fast a weapon sway and how fast it returns
-- A lot of new movement flags, please  refer to https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes
