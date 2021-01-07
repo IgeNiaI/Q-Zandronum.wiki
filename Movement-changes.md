@@ -72,7 +72,7 @@ Q-Zandronum has a built-in support for wall climbing. In order to begin climbing
 
 **Notes:**
 
-* It is not possible to climb an invisible `Block everything` or `Block players` linedef. If you want players to do a walljump off it, make sure to use the `Impassable` flag for the linedef.
+* It is not possible to climb an invisible `Block everything` or `Block players` linedef. If you want players to climb it, make sure to use the `Impassable` flag for the linedef.
 
 ***
 
