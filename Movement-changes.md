@@ -1,6 +1,6 @@
 ## General movement properties
 
-Many new propertis were added to better tweak movement mechanics
+Many new properties were added to better tweak movement mechanics
 
 * `*footstep` - A sound alias for footsteps
 
