@@ -28,27 +28,31 @@ Many new propertis were added to better tweak movement mechanics
 
 ## Jumping
 
+* `*secondjump` - A sound alias for second jumps
+
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
 | Player.JumpDelay | APROP_JumpDelay | 7 | Delay in tics between jumps |
 | Player.SecondJumpZ | APROP_SecondJumpZ | 8 | Second jump vertical thrust |
 
-* `*secondjump` - A sound alias for second jumps
-
 ***
 
 ## Wall climbing
+
+* `*wallclimb` - A sound alias for wall climbing
 
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
 | Player.WallClimbMaxTics | APROP_JumpDelay | 70 | Maximum tics the player can climb without touching the ground |
 
-* `*wallclimb` - A sound alias for wall climbing
-
 ***
 
 ## Quake movement properties
 Unlike default Doom movement, where in order to go faster you need to strafe run, in Quake movement running diagonally does not increase speed at all. Instead you have to utilize a mechanic known as `Strafe Jumping` or `Bunny hopping`.
+
+* To enable Quake movement you need to use `Player.MvType 1`
+* To enable crouch sliding you need to use a `+CROUCHSLIDE` flag
+* `*slide` - A sound alias for crouch sliding
 
 Below values are only relevant to Quake movement type
 | Decorate | ACS | Default | Description |
@@ -59,10 +63,6 @@ Below values are only relevant to Quake movement type
 | Player.SlideFriction | APROP_SlideFriction | 1.0 | Player friction when crouch sliding |
 | Player.SlideMaxTics | APROP_SlideMaxTics | 70 | How long a player can crouch slide without resting |
 
-* To enable Quake movement you need to use `Player.MvType 1`
-* To enable crouch sliding you need to use a `+CROUCHSLIDE` flag
-* `*slide` - A sound alias for crouch sliding
-
 **Notes:**
 
  * It is highly recommended to use `Player.JumpDelay 0` and `Player.SideMove 1.25,1.25,1.25,1.25` to achieve a more canon quake movement mechanic.
@@ -70,10 +70,10 @@ Below values are only relevant to Quake movement type
 ## Quake CPM movement properties
 Quake CPM aka Quake Challenge ProMod was a mod for Quake 3 that was so good that it became a canon. The main difference is that in CPM you have much better air control and can turn at a wide angle while in the air.
 
+* To enable CPM movement you need to use `Player.MvType 2`
+
 All Quake movement properties are relevant for CPM movement as well.
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
 | Player.CpmAirAcceleration |  | 17 | Air acceleration for CPM character |
 | Player.CpmMaxForwardAngleRad |  | 0.122173 | Max angle (in radians) a player can immediately turn per tick without losing velocity |
-
-* To enable CPM movement you need to use `Player.MvType 2`
