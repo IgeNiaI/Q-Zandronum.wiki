@@ -1,3 +1,5 @@
+* Please make sure to read [Modding prerequisites](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-prerequisites) page in order to use new ACS properties listed below
+
 ## General movement properties
 
 Many new properties were added to better tweak movement mechanics
