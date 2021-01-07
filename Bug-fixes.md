@@ -1,0 +1,6 @@
+- FOV is no longer reset on player respawn or spectating other players. Servers can no longer force player's FOV
+- Spectators no longer affect `sv_spawnfarthest 1` logic
+- Backported Zandronum 3.1 Leo's fixes for the tic buffer, unlagged being shifted one tic and P_PlayerThink being called after the previous players had already moved online potentially voiding hitscan attacks.
+- Railgun puffs now spawn when shooting floors and ceilings
+- Server pitch limits increased to -90 +90 degrees to remove screen jitter when shooting at higher pitch than the Software renderer allows
+- Added freedoom 12.1 hashes to lump compilation
