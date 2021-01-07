@@ -39,6 +39,7 @@ Many new properties were added to better tweak movement mechanics
 
 ## Wall climbing
 
+* To enable wall climbing you need to use `+WALLCLIMB` flag
 * `*wallclimb` - A sound alias for wall climbing
 
 | Decorate | ACS | Default | Description |
