@@ -31,7 +31,10 @@ Many new properties were added to better tweak movement mechanics
 Q-Zandronum has a concept called `Second jump`. To trigger second jump you need to first be in the air and then press the jump key. However, that is not available by default, because the `Player.SecondJumpAmount` property is `0`. Increasing the value will essentially grant the player a double jump ability. You can also set the property to `-1` for infinite jumps.
 
 * `*secondjump` - A sound alias for second jumps
-* 
+* `+WALLJUMP` - This flag will make it so that seconds jumps can only be triggered when the player is near a wall
+* `+WALLJUMPV2` - Same as the above, but the player will be thrusted at a opposite direction of a wall instead of being based on player input
+* `+DOUBLETAPJUMP` - This flag will disable second jumps by pressing jump key and instead do a second jump by double tapping movement keys
+* `+RAMPJUMP` - By default first jumps will override vertical velocity. Using this flag will instead add jump velocity to whatever the player had at the moment, thus allowing much higher jumps when jumping off a ramp
 
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
