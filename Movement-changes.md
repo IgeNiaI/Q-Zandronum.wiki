@@ -28,7 +28,7 @@ Many new properties were added to better tweak movement mechanics
 
 ## Jumping
 
-Q-Zandronum has a concept called `Second jump`. To trigger second jump you need to first be in the air and then press the jump key. However, that is not available by default, because the `Player.SecondJumpAmount` property is `0`. Increasing the value will essentially grant the player a double jump ability. You can also set the property to `-1` for infinite jumps.
+Q-Zandronum has a concept called `Second jump`. To trigger second jump you need to first be in the air and then press the jump key. However, that is not available by default, because the `Player.SecondJumpAmount` property is `0`. Increasing the value will essentially grant the player a double jump ability.
 
 * `*secondjump` - A sound alias for second jumps
 * `+WALLJUMP` - This flag will make it so that seconds jumps can only be triggered when the player is near a wall
