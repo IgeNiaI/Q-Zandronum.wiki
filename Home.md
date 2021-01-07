@@ -1,5 +1,11 @@
+## General changes
+- [Gameplay changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Gameplay-changes)
+- [Default options changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Default-options-changes)
+- [New CVARs](https://github.com/IgeNiaI/Q-Zandronum/wiki/New-CVARs)
+- [Unlagged world](https://github.com/IgeNiaI/Q-Zandronum/wiki/Unlagged-world)
+- [Bug fixes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Bug-fixes)
+
+## Modding changes
 - [Modding prerequisites](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-prerequisites)
 - [Movement changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes)
-- [New ACS and Decorate Functions](https://github.com/IgeNiaI/Q-Zandronum/wiki/New-ACS-and-Decorate-functions)
-- [Unlagged world](https://github.com/IgeNiaI/Q-Zandronum/wiki/Unlagged-world)
-- [Misc](https://github.com/IgeNiaI/Q-Zandronum/wiki/Misc)
+- [New Decorate and ACS Functions](https://github.com/IgeNiaI/Q-Zandronum/wiki/New-Decorate-and-ACS-functions)
