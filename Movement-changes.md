@@ -1,4 +1,7 @@
 ## General movement properties
+
+Many new propertis were added to better tweak movement mechanics
+
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
 | Player.ForwardMove | - | 1,1,1,1 | `Walking`, `Running`, `Crouch walking`, `Crouch running` speed scale when moving forward and backward |
@@ -10,6 +13,8 @@
 | Player.AirAcceleration | APROP_AirAcceleration | 0.25 | Player acceleration while in the air |
 | Player.VelocityCap | APROP_VelocityCap | 0 | Horizontal velocity cap |
 | Player.MvType | APROP_MvType | 0 | Movement type. `0` for vanilla Doom, `1` for Quake, `2` for Quake CPM |
+
+`*footstep` - A sound alias for footsteps
 
 **Notes:**
 
@@ -28,6 +33,8 @@
 | Player.JumpDelay | APROP_JumpDelay | 7 | Delay in tics between jumps |
 | Player.SecondJumpZ | APROP_SecondJumpZ | 8 | Second jump vertical thrust |
 
+`*secondjump` - A sound alias for second jumps
+
 ***
 
 ## Wall climbing
@@ -35,6 +42,8 @@
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
 | Player.WallClimbMaxTics | APROP_JumpDelay | 70 | Maximum tics the player can climb without touching the ground |
+
+`*wallclimb` - A sound alias for wall climbing
 
 ***
 
@@ -49,6 +58,10 @@ To enable Quake movement you need to use `Player.MvType 1`. Below values are onl
 | Player.SlideAcceleration | APROP_SlideAcceleration | 10.0 | Player acceleration when crouch sliding |
 | Player.SlideFriction | APROP_SlideFriction | 1.0 | Player friction when crouch sliding |
 | Player.SlideMaxTics | APROP_SlideMaxTics | 70 | How long a player can crouch slide without resting |
+
+
+
+`*slide` - A sound alias for crouch sliding
 
 **Notes:**
 
