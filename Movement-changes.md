@@ -52,13 +52,17 @@ Q-Zandronum has a concept called `Second jump`. To trigger second jump you need 
 
 ## Wall climbing
 
+Q-Zandronum has a built-in support for wall climbing. In order to start the climb you need to face the wall and then host forward and jump keys simultaneously
+
 * `+WALLCLIMB` - This flag will enable wall climbing
 * `APROP_WallClimb` - to grant or revoke the above flag in ACS
 * `*wallclimb` - A sound alias for wall climbing
 
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
-| Player.WallClimbMaxTics | APROP_JumpDelay | 70 | Maximum tics the player can climb without touching the ground |
+| Player.WallClimbSpeed | APROP_WallClimbSpeed | 5.0 | Wall climbing speed |
+| Player.WallClimbMaxTics | APROP_WallClimbMaxTics | 70.0 | Maximum tics the player can climb without touching the ground |
+| Player.WallClimbRegen | APROP_WallClimbRegen | 2.0 | How much wall climb stamina to restore per tic. Stamina can only restore when staying on ground |
 
 ***
 
@@ -77,7 +81,7 @@ Below values are only relevant to Quake movement type
 | Player.GroundFriction | APROP_GroundFriction | 6.0 | Ground friction |
 | Player.SlideAcceleration | APROP_SlideAcceleration | 10.0 | Player acceleration when crouch sliding |
 | Player.SlideFriction | APROP_SlideFriction | 1.0 | Player friction when crouch sliding |
-| Player.SlideMaxTics | APROP_SlideMaxTics | 70 | How long a player can crouch slide without resting |
+| Player.SlideMaxTics | APROP_SlideMaxTics | 70.0 | How long a player can crouch slide without resting |
 
 ## Quake CPM movement properties
 Quake CPM aka Quake Challenge ProMod was a mod for Quake 3 that was so good that it became a canon. The main difference is that in CPM you have much better air control and can turn at a wide angle while in the air.
