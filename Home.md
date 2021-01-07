@@ -1,4 +1,5 @@
+- [Modding prerequisites](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-prerequisites)
 - [Movement changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes)
-- [Unlagged world](https://github.com/IgeNiaI/Q-Zandronum/wiki/Unlagged-world)
 - [New ACS and Decorate Functions](https://github.com/IgeNiaI/Q-Zandronum/wiki/New-ACS-and-Decorate-functions)
+- [Unlagged world](https://github.com/IgeNiaI/Q-Zandronum/wiki/Unlagged-world)
 - [Misc](https://github.com/IgeNiaI/Q-Zandronum/wiki/Misc)
