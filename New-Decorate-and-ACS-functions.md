@@ -1,5 +1,7 @@
+For movement related stuff please visit [Movement changes page](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes)
+
 ## Decorate ported from Zandronum 3.1
-- `A_SetSpeed(float speed [, int pointer])` - Changes the calling actor's or the pointed to actor's speed to speed
+- `A_SetSpeed(float speed [, int pointer])` - Changes the calling actor's or the pointed to actor's speed
 
 ## New Decorate in Q-Zandronum
 - `Weapon.SwaySpeed` to configure how fast a weapon sway and how fast it returns
