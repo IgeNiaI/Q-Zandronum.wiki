@@ -18,7 +18,7 @@ Many new properties were added to better tweak movement mechanics
 
 **Notes:**
 
-* `Player.ForwardMove` and `Player.SideMove` - walking and crouch running speed is a half of running speed, and crouch walking is a quarter of running speed. So, for example, if you want the player to always walk at the same speed, you need to set these properties to `2,1,2,4`.
+* `Player.ForwardMove` and `Player.SideMove` - walking and crouch running speed is two times smaller than running speed, and crouch walking is a quarter of running speed. That means that if you want the player to always walk at the same speed, you need to set these properties to `2,1,2,4`.
 
 * `Player.ForwardMove` is by default 25% higher than `Player.SideMove`. So, if you want the player to strafe as fast as moving forward, then use `Player.SideMove 1.25,1.25,1.25,1.25`
 
