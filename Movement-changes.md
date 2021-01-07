@@ -2,7 +2,7 @@
 
 Many new properties were added to better tweak movement mechanics
 
-* `*footstep` - A sound alias for footsteps
+* To play footsteps sound you need to use a `*footstep` alias
 
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
@@ -28,7 +28,10 @@ Many new properties were added to better tweak movement mechanics
 
 ## Jumping
 
-* `*secondjump` - A sound alias for second jumps
+Q-Zandronum has a concept called `Second jump`. To trigger second jump you need to first be in the air and then press the jump key. However, that is not available by default, because the `Player.SecondJumpAmount` property is 0. Increasing the value will essentially grant the player a double jump ability. You can also set the property to -1 for infinite jumps.
+
+* To play second jump sound you need to use a `*secondjump` alias
+* 
 
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
@@ -40,7 +43,7 @@ Many new properties were added to better tweak movement mechanics
 ## Wall climbing
 
 * To enable wall climbing you need to use `+WALLCLIMB` flag
-* `*wallclimb` - A sound alias for wall climbing
+* To play wall climb sound you need to use a `*wallclimb` alias
 
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
@@ -51,9 +54,9 @@ Many new properties were added to better tweak movement mechanics
 ## Quake movement properties
 Unlike default Doom movement, where in order to go faster you need to strafe run, in Quake movement running diagonally does not increase speed at all. Instead you have to utilize a mechanic known as `Strafe Jumping` or `Bunny hopping`.
 
-* To enable Quake movement you need to use `Player.MvType 1`
+* To enable Quake movement you need to use `Player.MvType 1`. It is highly recommended to use `Player.JumpDelay 0` and `Player.SideMove 1.25,1.25,1.25,1.25` to achieve a more canon quake movement mechanic
 * To enable crouch sliding you need to use a `+CROUCHSLIDE` flag
-* `*slide` - A sound alias for crouch sliding
+* To play crouch sliding sounds you need to use a `*slide` alias
 
 Below values are only relevant to Quake movement type
 | Decorate | ACS | Default | Description |
@@ -63,10 +66,6 @@ Below values are only relevant to Quake movement type
 | Player.SlideAcceleration | APROP_SlideAcceleration | 10.0 | Player acceleration when crouch sliding |
 | Player.SlideFriction | APROP_SlideFriction | 1.0 | Player friction when crouch sliding |
 | Player.SlideMaxTics | APROP_SlideMaxTics | 70 | How long a player can crouch slide without resting |
-
-**Notes:**
-
- * It is highly recommended to use `Player.JumpDelay 0` and `Player.SideMove 1.25,1.25,1.25,1.25` to achieve a more canon quake movement mechanic.
 
 ## Quake CPM movement properties
 Quake CPM aka Quake Challenge ProMod was a mod for Quake 3 that was so good that it became a canon. The main difference is that in CPM you have much better air control and can turn at a wide angle while in the air.
