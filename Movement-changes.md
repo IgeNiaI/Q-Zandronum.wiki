@@ -2,7 +2,7 @@
 
 Many new properties were added to better tweak movement mechanics
 
-* To play footsteps sound you need to use a `*footstep` alias
+* `*footstep` - A sound alias for footsteps
 
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Many new properties were added to better tweak movement mechanics
 
 Q-Zandronum has a concept called `Second jump`. To trigger second jump you need to first be in the air and then press the jump key. However, that is not available by default, because the `Player.SecondJumpAmount` property is 0. Increasing the value will essentially grant the player a double jump ability. You can also set the property to -1 for infinite jumps.
 
-* To play second jump sound you need to use a `*secondjump` alias
+* `*secondjump` - A sound alias for second jumps
 * 
 
 | Decorate | ACS | Default | Description |
@@ -42,8 +42,8 @@ Q-Zandronum has a concept called `Second jump`. To trigger second jump you need 
 
 ## Wall climbing
 
-* To enable wall climbing you need to use `+WALLCLIMB` flag
-* To play wall climb sound you need to use a `*wallclimb` alias
+* `+WALLCLIMB` - This flag will enable wall climbing
+* `*wallclimb` - A sound alias for wall climbing
 
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
@@ -55,8 +55,8 @@ Q-Zandronum has a concept called `Second jump`. To trigger second jump you need 
 Unlike default Doom movement, where in order to go faster you need to strafe run, in Quake movement running diagonally does not increase speed at all. Instead you have to utilize a mechanic known as `Strafe Jumping` or `Bunny hopping`.
 
 * To enable Quake movement you need to use `Player.MvType 1`. It is highly recommended to use `Player.JumpDelay 0` and `Player.SideMove 1.25,1.25,1.25,1.25` to achieve a more canon quake movement mechanic
-* To enable crouch sliding you need to use a `+CROUCHSLIDE` flag
-* To play crouch sliding sounds you need to use a `*slide` alias
+* `+CROUCHSLIDE` - This flag will enable crouch sliding
+* `*slide` - A sound alias for crouch sliding
 
 Below values are only relevant to Quake movement type
 | Decorate | ACS | Default | Description |
