@@ -18,7 +18,7 @@ Many new properties were added to better tweak movement mechanics
 
 **Notes:**
 
-* `Player.ForwardMove` and `Player.SideMove` that walking and crouch running speed is a half of running speed, and crouch walking is a quarter of running speed. So, for example, if you want the player to always walk at the same speed, you need to set this property to `2,1,2,4`.
+* `Player.ForwardMove` and `Player.SideMove` - walking and crouch running speed is a half of running speed, and crouch walking is a quarter of running speed. So, for example, if you want the player to always walk at the same speed, you need to set these properties to `2,1,2,4`.
 
 * `Player.ForwardMove` is by default 25% higher than `Player.SideMove`. So, if you want the player to strafe as fast as moving forward, then use `Player.SideMove 1.25,1.25,1.25,1.25`
 
@@ -28,7 +28,7 @@ Many new properties were added to better tweak movement mechanics
 
 ## Jumping
 
-Q-Zandronum has a concept called `Second jump`. To trigger second jump you need to first be in the air and then press the jump key. However, that is not available by default, because the `Player.SecondJumpAmount` property is 0. Increasing the value will essentially grant the player a double jump ability. You can also set the property to -1 for infinite jumps.
+Q-Zandronum has a concept called `Second jump`. To trigger second jump you need to first be in the air and then press the jump key. However, that is not available by default, because the `Player.SecondJumpAmount` property is `0`. Increasing the value will essentially grant the player a double jump ability. You can also set the property to `-1` for infinite jumps.
 
 * `*secondjump` - A sound alias for second jumps
 * 
