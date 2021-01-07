@@ -1,6 +1,6 @@
 ## General movement properties
 | Decorate | ACS | Default | Description |
-|---|---|---|---|---|
+|---|---|---|---|
 | Player.ForwardMove | - | 1,1,1,1 | `Walking`, `Running`, `Crouch walking`, `Crouch running` speed scale when moving forward and backward |
 | Player.SideMove | - | 1,1,1,1 | `Walking`, `Running`, `Crouch walking`, `Crouch running` speed scale when strafing left and right |
 | Player.CrouchScale | APROP_CrouchScale | 0.5 | Player crouch factor |
@@ -24,7 +24,7 @@
 ## Jumping
 
 | Decorate | ACS | Default | Description |
-|---|---|---|---|---|
+|---|---|---|---|
 | Player.JumpDelay | APROP_JumpDelay | 7 | Delay in tics between jumps |
 | Player.SecondJumpZ | APROP_SecondJumpZ | 8 | Second jump vertical thrust |
 
@@ -33,7 +33,7 @@
 ## Wall climbing
 
 | Decorate | ACS | Default | Description |
-|---|---|---|---|---|
+|---|---|---|---|
 | Player.WallClimbMaxTics | APROP_JumpDelay | 70 | Maximum tics the player can climb without touching the ground |
 
 ***
@@ -43,7 +43,7 @@ Unlike default Doom movement, where in order to go faster you need to strafe run
 
 To enable Quake movement you need to use `Player.MvType 1`. Below values are only relevant to Quake movement type
 | Decorate | ACS | Default | Description |
-|---|---|---|---|---|
+|---|---|---|---|
 | Player.GroundAcceleration | APROP_GroundAcceleration | 10.0 | Acceleration when player is on ground |
 | Player.GroundFriction | APROP_GroundFriction | 6.0 | Ground friction |
 | Player.SlideAcceleration | APROP_SlideAcceleration | 10.0 | Player acceleration when crouch sliding |
@@ -59,7 +59,7 @@ Quake CPM aka Quake Challenge ProMod was a mod for Quake 3 that was so good that
 
 To enable CPM movement you need to use `Player.MvType 2`. All Quake movement properties are relevant for CPM movement as well.
 | Decorate | ACS | Default | Description |
-|---|---|---|---|---|
+|---|---|---|---|
 | Player.CpmAirAcceleration |  | 17 | Air acceleration for CPM character |
 | Player.CpmMaxForwardAngleRad |  | 0.122173 | Max angle (in radians) a player can immediately turn per tick without losing velocity |
 
