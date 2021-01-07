@@ -52,7 +52,7 @@ Q-Zandronum has a concept called `Second jump`. To trigger second jump you need 
 
 ## Wall climbing
 
-Q-Zandronum has a built-in support for wall climbing. In order to start the climb you need to face the wall and then host forward and jump keys simultaneously
+Q-Zandronum has a built-in support for wall climbing. In order to begin climbing you need to face a wall and then host forward and jump keys simultaneously
 
 * `+WALLCLIMB` - This flag will enable wall climbing
 * `APROP_WallClimb` - to grant or revoke the above flag in ACS
