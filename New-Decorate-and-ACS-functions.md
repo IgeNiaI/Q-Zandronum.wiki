@@ -15,7 +15,7 @@
 - Added `+NOPRIMAUTOFIRE` and `+NOALTAUTOFIRE` flags. They act the same as `+NOAUTOFIRE`, but only affect primary or secondary fire respectively.
 - Added `+XF_QROCKETJUMP` decorate flag so that exploded missiles will thrust the player like in Quake games
 - Added `Weapon.SwaySpeed` property to configure how far and how fast a weapon will sway when `cl_weaponsway` is enabled.
-- A lot of new movement flags, please refer to [Movement changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes) page for details
+- A lot of new movement properties and flags, please refer to [Movement changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes) page for details
 
 
 ## ACS ported from Zandronum 3.1
