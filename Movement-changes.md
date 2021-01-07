@@ -50,6 +50,10 @@ Q-Zandronum has a concept called `Second jump`. To trigger second jump you need 
 | Player.SecondJumpDelay | APROP_SecondJumpDelay | 7 | Delay in tics after the first jump and between second jumps |
 | Player.SecondJumpAmount | APROP_SecondJumpAmount | 0 | Amount of second jumps available to the player. Using `-1` will grant infinite second jumps |
 
+**Notes:**
+
+* It is not possible to do a wall jump off an invisible `Block everything` or `Block players` linedef. If you want players to do a walljump off it, make sure to use the `Impassable` flag for the linedef.
+
 ***
 
 ## Wall climbing
@@ -65,6 +69,10 @@ Q-Zandronum has a built-in support for wall climbing. In order to begin climbing
 | Player.WallClimbSpeed | APROP_WallClimbSpeed | 5.0 | Wall climbing speed |
 | Player.WallClimbMaxTics | APROP_WallClimbMaxTics | 70.0 | Maximum tics the player can climb without touching the ground |
 | Player.WallClimbRegen | APROP_WallClimbRegen | 2.0 | How much wall climb stamina to restore per tic. Stamina can only restore when staying on ground |
+
+**Notes:**
+
+* It is not possible to climb an invisible `Block everything` or `Block players` linedef. If you want players to do a walljump off it, make sure to use the `Impassable` flag for the linedef.
 
 ***
 
