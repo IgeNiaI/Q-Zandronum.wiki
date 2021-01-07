@@ -1,0 +1,9 @@
+- `sv_spawnfarthest 1` will choose among three farthest spawn points instead of one
+- Added duel warmup mode and the `sv_duelwarmup` cvar. Dueling players have to type `/ready` in chat to start the match
+- Added a `start_duel` command for server administrators to force start a duel if both duelers don't start the duel themselves for too long.
+- Added a Source-like spectator that can freely move thru walls. It is enabled by default and can be toggled using `cl_spectsource` variable.
+- Modified invasion mode to respawn players when new wave starts. Can be configured using `sv_respawnonnewwave` cvar.
+- Weapons shoot at the crosshair instead of below it. Can be disabled by `ZACOMPATF_DISABLE_CROSSHAIR_ACCURATE` flag in options
+- Players can now climb a ledge when going upward and holding crouch key. The most possible scenario for this is when using a jumppad.
+- Missiles will now go thru shootthru 3d floors. Previously only hitscan weapons could do that.
+- Players will now have an `in menu` sprite above their head if they opened game menu. Also a similar icon is displayed in scoreboard.
