@@ -1,0 +1,15 @@
+- Most key bindings were changed to match modern games default bindings (mostly from Quake Champions)
+- The engine will use main monitor and it's resolution on first launch
+- **Renderer** from `Software` to `OpenGL`
+- **Mouse Prescale** from `ON` to `OFF`
+- **Mouse Pitch** from `1.0` to `0.5`
+- **Crosshair** from `0` to `2`
+- **Sprite Clip** from `1` to `0`
+- **Sprite Billboard** from `X` to `X/Y`
+- **General Volume** from `1.0` to `0.5`
+- **Music volume** from `0.5` to `0.25`
+- **Menu volume** from `0.6` to `0.3`
+- **Announcer volume** from `1.0` to `0.5`
+- **Scale Text** from `OFF` to `ON`
+- `movebob` from `0.25` to `0.05`
+- `cl_medals` from `ON` to `OFF`
