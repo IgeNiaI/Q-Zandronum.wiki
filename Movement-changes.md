@@ -35,18 +35,25 @@ Q-Zandronum has a concept called `Second jump`. To trigger second jump you need 
 * `+WALLJUMPV2` - Same as the above, but the player will be thrusted at a opposite direction of a wall instead of being based on player input
 * `+DOUBLETAPJUMP` - This flag will disable second jumps by pressing jump key and instead do a second jump by double tapping movement keys
 * `+RAMPJUMP` - By default first jumps will override vertical velocity. Using this flag will instead add jump velocity to whatever the player had at the moment, thus allowing much higher jumps when jumping off a ramp
-* `APROP_WallJump`, `APROP_WallJumpV2`, `APROP_DoubleTapJump`, `APROP_RampJump` - to grant or revoke above flags in ACS
+* `+SILENT` - This flag will disable all movement sounds such as footsteps, jumping, landing, crouch sliding and wall climbing
+* `APROP_WallJump`, `APROP_WallJumpV2`, `APROP_DoubleTapJump`, `APROP_RampJump`, `APROP_Silent` - to grant or revoke above flags in ACS
 
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
+| Player.JumpZ | APROP_JumpZ | 8 | Vertical thrust when jumping |
+| Player.JumpXY | APROP_JumpXY | 0 | Horizontal thrust when jumping |
 | Player.JumpDelay | APROP_JumpDelay | 7 | Delay in tics between jumps |
-| Player.SecondJumpZ | APROP_SecondJumpZ | 8 | Second jump vertical thrust |
+| Player.SecondJumpZ | APROP_SecondJumpZ | 8 | Vertical thrust when doing a second jump |
+| Player.SecondJumpXY | APROP_SecondJumpXY | 0 | Horizontal thrust when doing a second jump |
+| Player.SecondJumpDelay | APROP_SecondJumpDelay | 7 | Delay in tics after the first jump and between second jumps |
+| Player.SecondJumpAmount | APROP_SecondJumpAmount | 0 | Amount of second jumps available to the player. Using `-1` will grant infinite second jumps |
 
 ***
 
 ## Wall climbing
 
 * `+WALLCLIMB` - This flag will enable wall climbing
+* `APROP_WallClimb` - to grant or revoke the above flag in ACS
 * `*wallclimb` - A sound alias for wall climbing
 
 | Decorate | ACS | Default | Description |
@@ -60,6 +67,7 @@ Unlike default Doom movement, where in order to go faster you need to strafe run
 
 * `Player.MvType 1` - This will enable Quake movement. It is highly recommended to use `Player.JumpDelay 0` and `Player.SideMove 1.25,1.25,1.25,1.25` to achieve a more canon quake movement mechanic
 * `+CROUCHSLIDE` - This flag will enable crouch sliding
+* `APROP_CrouchSlide` - to grant or revoke the above flag in ACS
 * `*slide` - A sound alias for crouch sliding
 
 Below values are only relevant to Quake movement type
