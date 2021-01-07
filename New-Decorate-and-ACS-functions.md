@@ -1,4 +1,4 @@
-For movement related stuff please visit [Movement changes page](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes)
+* For movement related stuff please visit [Movement changes page](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes)
 
 ## Decorate ported from Zandronum 3.1
 - `A_SetSpeed(float speed [, int pointer])` - Changes the calling actor's or the pointed to actor's speed
