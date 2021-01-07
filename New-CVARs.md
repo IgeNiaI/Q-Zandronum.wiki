@@ -1,0 +1,6 @@
+- Added `vid_alwaysrender` cvar to render the game when it is not focused. Also added it to Display Options menu
+- Added `sv_endleveldelay` cvar to configure scoreboard timeout
+- Added `cl_spykiller` cvar to switch spectator to a player that killed someone you were spectating
+- Added `cl_weaponsway` cvar that replaces weapon bobing with sway
+- Added `m_zoomedscale` cvar to configure mouse sensitivity when zoomed in
+- Added `pickup_blend_scalar` and `blood_fade_scalar` cvars to modify pickup screen flash. Also added them to HUD Options menu
