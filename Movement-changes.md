@@ -1,15 +1,15 @@
 ## General movement properties
-| Decorate | ACS | Default value | Description |
-|---|---|---|---|
-| Player.ForwardMove | - | 1,1,1,1 | `Walking`, `Running`, `Crouch walking`, `Crouch running` speed scale when moving forward and backward |
-| Player.SideMove | - | 1,1,1,1 | `Walking`, `Running`, `Crouch walking`, `Crouch running` speed scale when strafing left and right |
-| Player.CrouchScale | APROP_CrouchScale | 0.5 | Player crouch factor |
-| Player.CrouchChangeSpeed | APROP_CrouchChangeSpeed | 0.08 | Speed at what the crouch factor changes |
-| Player.FootstepInterval | APROP_FootstepInterval | 12 | Delay in tics between footsteps sound |
-| Player.FootstepVolume | APROP_FootstepVolume | 1.0 | Footsteps sound volume |
-| Player.AirAcceleration | APROP_AirAcceleration | 0.25 | Player acceleration while in the air |
-| Player.VelocityCap | APROP_VelocityCap | 0 | Horizontal velocity cap |
-| Player.MvType | APROP_MvType | 0 | Movement type. `0` for vanilla Doom, `1` for Quake, `2` for Quake CPM |
+| Decorate | ACS | Default | Range | Description |
+|---|---|---|---|---|
+| Player.ForwardMove | - | 1,1,1,1 |  | `Walking`, `Running`, `Crouch walking`, `Crouch running` speed scale when moving forward and backward |
+| Player.SideMove | - | 1,1,1,1 |  | `Walking`, `Running`, `Crouch walking`, `Crouch running` speed scale when strafing left and right |
+| Player.CrouchScale | APROP_CrouchScale | 0.5 |  | Player crouch factor |
+| Player.CrouchChangeSpeed | APROP_CrouchChangeSpeed | 0.08 |  | Speed at what the crouch factor changes |
+| Player.FootstepInterval | APROP_FootstepInterval | 12 |  | Delay in tics between footsteps sound |
+| Player.FootstepVolume | APROP_FootstepVolume | 1.0 |  | Footsteps sound volume |
+| Player.AirAcceleration | APROP_AirAcceleration | 0.25 |  | Player acceleration while in the air |
+| Player.VelocityCap | APROP_VelocityCap | 0 |  | Horizontal velocity cap |
+| Player.MvType | APROP_MvType | 0 |  | Movement type. `0` for vanilla Doom, `1` for Quake, `2` for Quake CPM |
 
 **Notes:**
 
@@ -23,10 +23,18 @@
 
 ## Jumping
 
-| Decorate | ACS | Default value | Description |
-|---|---|---|---|
-| Player.JumpDelay | APROP_JumpDelay | 7 | Delay in tics between jumps |
-| Player.SecondJumpZ | APROP_SecondJumpZ | 8 | Second jump vertical thrust |
+| Decorate | ACS | Default | Range | Description |
+|---|---|---|---|---|
+| Player.JumpDelay | APROP_JumpDelay | 7 |  | Delay in tics between jumps |
+| Player.SecondJumpZ | APROP_SecondJumpZ | 8 |  | Second jump vertical thrust |
+
+***
+
+## Wall climbing
+
+| Decorate | ACS | Default | Range | Description |
+|---|---|---|---|---|
+| Player.WallClimbMaxTics | APROP_JumpDelay | 70 |  | Maximum tics the player can climb without touching the ground |
 
 ***
 
@@ -34,13 +42,13 @@
 Unlike default Doom movement, where in order to go faster you need to strafe run, in Quake movement running diagonally does not increase speed at all. Instead you have to utilize a mechanic known as `Strafe Jumping` or `Bunny hopping`.
 
 To enable Quake movement you need to use `Player.MvType 1`. Below values are only relevant to Quake movement type
-| Decorate | ACS | Default value | Description |
-|---|---|---|---|
-| Player.GroundAcceleration | APROP_GroundAcceleration | 10.0 | Acceleration when player is on ground |
-| Player.GroundFriction | APROP_GroundFriction | 6.0 | Ground friction |
-| Player.SlideAcceleration | APROP_SlideAcceleration | 10.0 | Player acceleration when crouch sliding |
-| Player.SlideFriction | APROP_SlideFriction | 1.0 | Player friction when crouch sliding |
-| Player.SlideMaxTics | APROP_SlideMaxTics | 70 | How long a player can crouch slide |
+| Decorate | ACS | Default value | Values range | Description |
+|---|---|---|---|---|
+| Player.GroundAcceleration | APROP_GroundAcceleration | 10.0 |  | Acceleration when player is on ground |
+| Player.GroundFriction | APROP_GroundFriction | 6.0 |  | Ground friction |
+| Player.SlideAcceleration | APROP_SlideAcceleration | 10.0 |  | Player acceleration when crouch sliding |
+| Player.SlideFriction | APROP_SlideFriction | 1.0 |  | Player friction when crouch sliding |
+| Player.SlideMaxTics | APROP_SlideMaxTics | 70 |  | How long a player can crouch slide without resting |
 
 **Notes:**
 
@@ -50,9 +58,9 @@ To enable Quake movement you need to use `Player.MvType 1`. Below values are onl
 Quake CPM aka Quake Challenge ProMod was a mod for Quake 3 that was so good that it became a canon. The main difference is that in CPM you have much better air control and can turn at a wide angle while in the air.
 
 To enable CPM movement you need to use `Player.MvType 2`. All Quake movement properties are relevant for CPM movement as well.
-| Decorate | ACS | Default value | Description |
-|---|---|---|---|
-| Player.CpmAirAcceleration |  | 17 | Air acceleration for CPM character |
-| Player.CpmMaxForwardAngleRad |  | 0.122173 | Max angle (in radians) a player can immediately turn per tick without losing velocity |
+| Decorate | ACS | Default | Range | Description |
+|---|---|---|---|---|
+| Player.CpmAirAcceleration |  | 17 |  | Air acceleration for CPM character |
+| Player.CpmMaxForwardAngleRad |  | 0.122173 |  | Max angle (in radians) a player can immediately turn per tick without losing velocity |
 
 ***
