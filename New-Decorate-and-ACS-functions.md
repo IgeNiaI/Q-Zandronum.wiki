@@ -1,12 +1,21 @@
 * Please make sure to read [Modding prerequisites](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-prerequisites) page in order to use new ACS functions listed below
 * For movement related stuff please visit [Movement changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes) page
 
-## Decorate ported from Zandronum 3.1
+
+## Decorate ported from Zandronum 3.1 or GZDoom
 - `A_SetSpeed(float speed [, int pointer])` - Changes the calling actor's or the pointed to actor's speed
+- Added a second parameter to the `Player_SetTeam` line special to enable/disable the broadcast message. By default, the message is still printed to the console. (Ported from Zandronum 3.1).
+- Backported `+FPF_TRANSFERTRANSLATION` flag from GZDoom
+- Backported `+FPF_NOAUTOAIM` flag from GZDoom
+
 
 ## New Decorate in Q-Zandronum
-- `Weapon.SwaySpeed` to configure how fast a weapon sway and how fast it returns
+- Added `Weapon.SwaySpeed` property to configure how far and how fast a weapon will sway when `cl_weaponsway` is enabled.
 - A lot of new movement flags, please  refer to https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes
+- Added `+INVISIBLE_TO_TARGET` flag to make actor invisible to it's target
+- Added `+SXF_TRANSFERSPRITE` flag to transfer player's sprite to an item he spawned.
+- Added `+NOPRIMAUTOFIRE` and `+NOALTAUTOFIRE` flags. They act the same as `+NOAUTOFIRE`, but only affect primary or secondary fire respectively.
+
 
 ## ACS ported from Zandronum 3.1
 - `bool SetCurrentGamemode(str gamemode, bool reset)` to switch gamemodes during a game
@@ -17,6 +26,7 @@
 - `bool GetPlayerChasecam(int player)` to get chasecam type for the player
 - `bool SetPlayerScore(int player, int type, int value)` to set the player's score. The type can be either frags, points, wins, deaths, kills, or the item and secret counts.
 - `int GetPlayerScore(int player, int type)`  to get the player's score
+
 
 ## New ACS in Q-Zandronum
 - `bool InDemoMode()` to know if a demo is being played
