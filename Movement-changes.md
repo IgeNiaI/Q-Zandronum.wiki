@@ -60,12 +60,11 @@ Q-Zandronum has a concept called `Second jump`. To trigger second jump you need 
 
 Q-Zandronum has a built-in support for wall climbing. In order to begin climbing you need to face a wall and then host forward and jump keys simultaneously
 
-* `+WALLCLIMB` - This flag will enable wall climbing
-* `APROP_WallClimb` - to grant or revoke the above flag in ACS
 * `*wallclimb` - A sound alias for wall climbing
 
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
+| +WALLCLIMB | APROP_WallClimb |  | Enable wall climbing |
 | Player.WallClimbSpeed | APROP_WallClimbSpeed | 5.0 | Wall climbing speed |
 | Player.WallClimbMaxTics | APROP_WallClimbMaxTics | 70.0 | Maximum tics the player can climb without touching the ground |
 | Player.WallClimbRegen | APROP_WallClimbRegen | 2.0 | How much wall climb stamina to restore per tic. Stamina can only restore when staying on ground |
