@@ -33,4 +33,5 @@
 
 
 ## New ACS in Q-Zandronum
+- Using `GetPlayerInput() & BT_SPEED` now always returns `false` when the player is running and `true` when the player is walking, no matter whether he has `cl_run` ON or OFF and whether he presses the run button or not.
 - `bool InDemoMode()` to know if a demo is being played
