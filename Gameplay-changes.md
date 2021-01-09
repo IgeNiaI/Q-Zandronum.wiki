@@ -1,5 +1,7 @@
-- `sv_spawnfarthest 1` will choose among three farthest spawn points instead of one
-- Added duel warmup mode and the `sv_duelwarmup` cvar. Dueling players have to type `/ready` in chat to start the match
+- It is now impossible to turn off `UNLAGGED`. Also the `tick based UNLAGGED` is removed completely.
+- It is now impossible for servers to enforce FOV on clients.
+- `sv_spawnfarthest 1` will choose among three farthest spawn points instead of one.
+- Added duel warmup mode and the `sv_duelwarmup` cvar. Dueling players have to type `/ready` in chat to start the match.
 - Added a `start_duel` command for server administrators to force start a duel if both duelers don't start the duel themselves for too long.
 - Added a Source-like spectator that can freely move thru walls. It is enabled by default and can be toggled using `cl_spectsource` variable.
 - Modified invasion mode to respawn players when new wave starts. Can be configured using `sv_respawnonnewwave` cvar.
