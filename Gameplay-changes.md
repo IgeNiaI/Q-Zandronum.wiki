@@ -1,4 +1,4 @@
-- It is now impossible to turn off `UNLAGGED`. Also the `tick based UNLAGGED` is removed completely.
+- It is now impossible to turn off `UNLAGGED`. Also the `tick` based `UNLAGGED` is removed completely.
 - It is now impossible for servers to enforce FOV on clients.
 - `sv_spawnfarthest 1` will choose among three farthest spawn points instead of one.
 - Added duel warmup mode and the `sv_duelwarmup` cvar. Dueling players have to type `/ready` in chat to start the match.
