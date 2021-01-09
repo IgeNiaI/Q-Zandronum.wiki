@@ -100,5 +100,5 @@ Quake CPM aka Quake Challenge ProMod was a mod for Quake 3 that was so good that
 All Quake movement properties are relevant for CPM movement as well.
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
-| Player.CpmAirAcceleration |  | 17 | Air acceleration for CPM character |
-| Player.CpmMaxForwardAngleRad |  | 0.122173 | Max angle (in radians) a player can immediately turn per tick without losing velocity |
+| Player.CpmAirAcceleration | APROP_CpmAirAcceleration | 17 | Air acceleration for CPM character |
+| Player.CpmMaxForwardAngleRad | APROP_CpmMaxForwardAngleRad | 0.122173 | Max angle (in radians) a player can immediately turn per tick without losing velocity |
