@@ -34,4 +34,6 @@
 
 ## New ACS in Q-Zandronum
 - Using `GetPlayerInput() & BT_SPEED` now always returns `false` when the player is running and `true` when the player is walking, no matter whether he has `cl_run` ON or OFF and whether he presses the run button or not.
-- `bool InDemoMode()` to know if a demo is being played
+- `bool InDemoMode()` - to know if a demo is being played
+- `SetPredictableValue(int tid, int val_index, int value)` - set a value for client prediction (for details please read [Client predictable action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-action-assigned-ACS-scripts))
+- `GetPredictableValue(int tid, int val_index)` - read the client predictable value (for details please read [Client predictable action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-action-assigned-ACS-scripts))
