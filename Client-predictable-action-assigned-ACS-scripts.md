@@ -49,7 +49,7 @@ All possible actions are below:
 "lookdown"
 "moveup"
 "movedown"
-"showscoresЭ
+"showscores"
 "user1"
 "user2"
 "user3"
