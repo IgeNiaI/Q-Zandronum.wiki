@@ -58,7 +58,7 @@ Q-Zandronum has a concept called `Second jump`. To trigger second jump you need 
 
 ## Wall climbing
 
-Q-Zandronum has a built-in support for wall climbing. In order to begin climbing you need to face a wall and then host forward and jump keys simultaneously
+Q-Zandronum has a built-in support for wall climbing. In order to begin climbing you need to face a wall and then hold forward and jump keys simultaneously
 
 * `*wallclimb` - A sound alias for wall climbing
 
