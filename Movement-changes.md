@@ -35,7 +35,7 @@ Q-Zandronum has a concept called `Second jump`. To trigger second jump you need 
 
 * `*secondjump` - A sound alias for second jumps
 * `+WALLJUMP` - This flag will make it so that seconds jumps can only be triggered when the player is near a wall
-* `+WALLJUMPV2` - Same as the above, but the player will be thrusted at a opposite direction of a wall instead of being based on player input
+* `+WALLJUMPV2` - Same as the above, but the player will be thrusted at a opposite direction of a wall instead of based on player input
 * `+DOUBLETAPJUMP` - This flag will disable second jumps by pressing jump key and instead do a second jump by double tapping movement keys
 * `+RAMPJUMP` - By default first jumps will override vertical velocity. Using this flag will instead add jump velocity to whatever the player had at the moment, thus allowing much higher jumps when jumping off a ramp
 * `+SILENT` - This flag will disable all movement sounds such as footsteps, jumping, landing, crouch sliding and wall climbing
