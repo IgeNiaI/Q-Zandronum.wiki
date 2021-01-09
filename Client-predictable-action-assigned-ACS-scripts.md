@@ -70,7 +70,7 @@ First, we want to refill our jetpack, for example, by picking up an item, and th
 
 We will need these two functions:
 
-`SetPredictableValue(int tid, int val_index, int value)` - save a value for client prediction
+`SetPredictableValue(int tid, int val_index, int value)` - set a value for client prediction
 
 `GetPredictableValue(int tid, int val_index)` - read the client predictable value
 
