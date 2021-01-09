@@ -58,7 +58,7 @@ Q-Zandronum has a concept called `Second jump`. To trigger second jump you need 
 
 ## Wall climbing
 
-Q-Zandronum has a built-in support for wall climbing. In order to begin climbing you need to face a wall and then hold forward and jump keys simultaneously
+Q-Zandronum has a built-in support for wall climbing. In order to begin climbing you need to face a wall and then press forward and jump keys simultaneously
 
 * `*wallclimb` - A sound alias for wall climbing
 
@@ -79,8 +79,6 @@ Q-Zandronum has a built-in support for wall climbing. In order to begin climbing
 Unlike default Doom movement, where in order to go faster you need to strafe run, in Quake movement running diagonally does not increase speed at all. Instead you have to utilize a mechanic known as `Strafe Jumping` or `Bunny hopping`.
 
 * `Player.MvType 1` - This will enable Quake movement. It is highly recommended to use `Player.JumpDelay 0` and `Player.SideMove 1.25,1.25,1.25,1.25` to achieve a more canon quake movement mechanic
-* `+CROUCHSLIDE` - This flag will enable crouch sliding
-* `APROP_CrouchSlide` - to grant or revoke the above flag in ACS
 * `*slide` - A sound alias for crouch sliding
 
 Below values are only relevant to Quake movement type
@@ -88,6 +86,7 @@ Below values are only relevant to Quake movement type
 |---|---|---|---|
 | Player.GroundAcceleration | APROP_GroundAcceleration | 10.0 | Acceleration when player is on ground |
 | Player.GroundFriction | APROP_GroundFriction | 6.0 | Ground friction |
+| +CROUCHSLIDE | APROP_CrouchSlide |  | Enable crouch sliding |
 | Player.SlideAcceleration | APROP_SlideAcceleration | 10.0 | Player acceleration when crouch sliding |
 | Player.SlideFriction | APROP_SlideFriction | 1.0 | Player friction when crouch sliding |
 | Player.SlideMaxTics | APROP_SlideMaxTics | 70.0 | How long a player can crouch slide without resting |
