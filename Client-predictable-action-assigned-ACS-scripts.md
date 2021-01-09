@@ -6,6 +6,7 @@ To do so you first need to create a script. We will be creating kind of a jetpac
 ```
 Script "Example_Jetpack" (int predicting, int value1, int value2, int value3)
 {
+    // Thrust the player upward
     ThrustThingZ(0, 10, 0, 1);
 }
 ```
@@ -59,3 +60,47 @@ All possible actions are below:
 
 ## Client predictable
 
+The main reason the above exists is to give modders a way to create **unlagged** custom movement, i.e. movement that doesn't depend on player's ping. You might have noticed the `(int predicting, int value1, int value2, int value3)` parameters in the script example. We'll get to that later, but first we need to explain does the engine compensate ping for built-in movement.
+
+Zandronum (and Q-Zandronum) has a feature called `client prediction`. When you press the movement button, the client will send that to the server, but it will also immediately move the player on client side without waiting for server response. The engine will also remember player's input and, when the server response arrives, it will take player's movement for each tic that passed since the command was sent and it will recalculate that movement compensate for ping.
+
+Client predictable action assigned ACS scripts bring that to ACS. Now, let's say that we want our jetpack to consume fuel and, if the fuel is out, it will not work.
+
+First, we want to refill our jetpack, for example, by picking up an item, and the jetpack can work for up to 5 seconds, e.g. for 175 tics. And we also want the engine to remember the fuel amount and tell us how much fuel is left during client prediction.
+
+We will need these two functions:
+`SetPredictableValue(int tid, int val_index, int value)`
+`GetPredictableValue(int tid, int val_index)`
+
+So we need to execute this function on item pickup:
+```
+// This will tell the engine to write 175 into predictable variable 1 for the activator (tid 0)
+SetPredictableValue(0, 1, 175);
+```
+
+* **NOTE:** Due to ACS limitation you can only have up to three predictable values for all scripts.
+
+Now we need to update our jetpack script to use our fuel. The engine also tells us whether it is currently predicting or not. When it is predicting we only need to thrust the player, otherwise we need to thrust and lower fuel amount:
+```
+Script "Example_Jetpack" (int predicting, int value1, int value2, int value3)
+{
+    // Our fuel amount is passed to us as the "value1" variable
+    if (value1 > 0)
+    {
+        // Thrust the player upward
+        ThrustThingZ(0, 10, 0, 1);
+
+        // "predicting" variable is 0 when not predicting and 1 when predicting
+        if (predicting == 0)
+        {
+            // Read the amount of fuel we currently have
+            int fuel = GetPredictableValue(0, 1);
+
+            // Reduce the fuel amount by 1 and write it back
+            SetPredictableValue(0, 1, fuel - 1);
+        }
+    }
+}
+```
+
+And now you have a jetpack script that doesn't lag and doesn't cause jitter in multiplayer!
