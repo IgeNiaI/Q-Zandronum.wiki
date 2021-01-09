@@ -80,7 +80,7 @@ So we need to execute this function on item pickup:
 SetPredictableValue(0, 1, 175);
 ```
 
-* **NOTE:** Due to ACS limitation you can only have up to three predictable values for all scripts.
+* **NOTE:** Due to ACS limitation you can only have up to three predictable values for all scripts, so the only possible `val_index` are `1`, `2` and `3`
 
 Now we need to update our jetpack script to use our fuel. The engine also tells us whether it is currently predicting or not. When it is predicting we only need to thrust the player, otherwise we need to thrust and lower fuel amount:
 ```
