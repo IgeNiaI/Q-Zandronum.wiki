@@ -89,7 +89,7 @@ Script "Example_Jetpack" (int predicting, int value1, int value2, int value3)
     // Our fuel amount is passed to us as the "value1" variable
     // This value can be different from what GetPredictableValue() gives because of client prediction
     // so make sure to consider it for actual movement calculation
-    // and only use GetPredictableValue() to when not predicting
+    // and only use GetPredictableValue() when not predicting
     if (value1 > 0)
     {
         // Thrust the player upward
