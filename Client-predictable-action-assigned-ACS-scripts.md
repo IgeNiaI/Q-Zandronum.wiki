@@ -69,8 +69,10 @@ Client predictable action assigned ACS scripts bring that to ACS. Now, let's say
 First, we want to refill our jetpack, for example, by picking up an item, and the jetpack can work for up to 5 seconds, e.g. for 175 tics. And we also want the engine to remember the fuel amount and tell us how much fuel is left during client prediction.
 
 We will need these two functions:
-`SetPredictableValue(int tid, int val_index, int value)`
-`GetPredictableValue(int tid, int val_index)`
+
+`SetPredictableValue(int tid, int val_index, int value)` - save a value for client prediction
+
+`GetPredictableValue(int tid, int val_index)` - read the client predictable value
 
 So we need to execute this function on item pickup:
 ```
