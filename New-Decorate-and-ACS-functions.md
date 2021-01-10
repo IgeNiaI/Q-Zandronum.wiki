@@ -18,8 +18,8 @@
 
 ## New Decorate in Q-Zandronum
 - Added `Weapon.SwaySpeed` property to configure how far and how fast a weapon will sway when `cl_weaponsway` is enabled.
-- Using `SIXF_TRANSFERPITCH` in `A_SpawnItemEx` now properly updates over the network
-- Using `SIXF_TRANSFERSTENCILCOL` in `A_SpawnItemEx` now properly updates over the network
+- Using `SIXF_TRANSFERPITCH` flag in `A_SpawnItemEx` now properly updates over the network
+- Using `SIXF_TRANSFERSTENCILCOL` flag in `A_SpawnItemEx` now properly updates over the network
 - A lot of new movement properties and flags, please refer to [Movement changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes) page for details
 
 
