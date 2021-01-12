@@ -56,11 +56,11 @@ All possible actions are below:
 "user4"
 ```
 
-* **NOTE:** In Q-Zandronum using "speed" is always considered pressed when the player is walking and unpressed when the player is running, no matter whether he has cl_run ON or OFF and whether he presses the run button or not.
+* **NOTE:** In Q-Zandronum "speed" is always considered pressed when the player is walking and unpressed when the player is running, no matter whether he has cl_run ON or OFF and whether he presses the run button or not.
 
 ## Client predictable
 
-The main reason the above exists is to give modders a way to create **unlagged** custom movement, i.e. movement that doesn't depend on player's ping. You might have noticed the `(int predicting, int value1, int value2, int value3)` parameters in the script example. We'll get to that later, but first we need to explain does the engine compensate ping for built-in movement.
+The main reason the above exists is to give modders a way to create **unlagged** custom movement, i.e. movement that doesn't depend on player's ping. You might have noticed the `(int predicting, int value1, int value2, int value3)` parameters in the script example. We'll get to that later, but first we need to explain how does the engine compensate ping for built-in movement.
 
 Zandronum (and Q-Zandronum) has a feature called `client prediction`. When you press the movement button, the client will send that to the server, but it will also immediately move the player on client side without waiting for server response. The engine will also remember player's input and, when the server response arrives, it will take player's movement for each tic that passed since the command was sent and it will recalculate that movement compensate for ping.
 
