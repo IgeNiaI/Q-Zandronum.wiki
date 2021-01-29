@@ -4,6 +4,7 @@
 
 ## New Flags in Q-Zandronum
 - Added `+INVISIBLE_TO_TARGET` flag to make actor invisible to it's target
+- Added `+NOEXPLODEFLOOR` flag - When hitting the ceiling the projectile just stops instead of exploding
 - Added `+SXF_TRANSFERSPRITE` flag to transfer player's sprite to an item he spawned. The flag is used in `A_SpawnItemEx`
 - Added `+NOPRIMAUTOFIRE` and `+NOALTAUTOFIRE` flags. They act the same as `+NOAUTOFIRE`, but only affect primary or secondary fire respectively
 - Added `+XF_QROCKETJUMP` decorate flag so that exploded missiles will thrust the player like in Quake games
