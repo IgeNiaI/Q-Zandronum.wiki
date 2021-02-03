@@ -17,6 +17,7 @@
 - Using `SIXF_TRANSFERPITCH` flag in `A_SpawnItemEx` now properly updates over the network
 - Using `SIXF_TRANSFERSTENCILCOL` flag in `A_SpawnItemEx` now properly updates over the network
 - A lot of new movement properties and flags, please refer to [Movement changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes) page for details
+- A lot of new weapon properties and flags, please refer to [Weapons changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Weapons-changes) page for details
 
 
 ## ACS ported from Zandronum 3.1
