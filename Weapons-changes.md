@@ -5,6 +5,7 @@
 - Backported `+FPF_NOAUTOAIM` flag from GZDoom
 - Added `cl_weaponsway` flag that replaces default weapon bobbing with sway
 
+Added following Decorate properties:
 | Decorate | Default | Description |
 |---|---|---|
 | Weapon.AmmoDmScale | 2.5 | In doom when picking up a weapon in deathmatch, it's ammo is multiplied by 2.5. You can now configure that using this property. |
