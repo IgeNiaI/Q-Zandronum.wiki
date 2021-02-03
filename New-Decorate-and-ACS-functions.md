@@ -4,21 +4,16 @@
 
 ## New Flags in Q-Zandronum
 - Added `+INVISIBLE_TO_TARGET` flag to make actor invisible to it's target
-- Added `+NOEXPLODEFLOOR` flag - When hitting the ceiling the projectile just stops instead of exploding
 - Added `+SXF_TRANSFERSPRITE` flag to transfer player's sprite to an item he spawned. The flag is used in `A_SpawnItemEx`
-- Added `+NOPRIMAUTOFIRE` and `+NOALTAUTOFIRE` flags. They act the same as `+NOAUTOFIRE`, but only affect primary or secondary fire respectively
-- Added `+XF_QROCKETJUMP` decorate flag so that exploded missiles will thrust the player like in Quake games
 
 
 ## Decorate ported from Zandronum 3.1 or GZDoom
 - `A_SetSpeed(float speed [, int pointer])` - Changes the calling actor's or the pointed to actor's speed
 - Added a second parameter to the `Player_SetTeam` line special to enable/disable the broadcast message. By default, the message is still printed to the console. (Ported from Zandronum 3.1)
 - Backported `+FPF_TRANSFERTRANSLATION` flag from GZDoom
-- Backported `+FPF_NOAUTOAIM` flag from GZDoom
 
 
 ## New Decorate in Q-Zandronum
-- Added `Weapon.SwaySpeed` property to configure how far and how fast a weapon will sway when `cl_weaponsway` is enabled.
 - Using `SIXF_TRANSFERPITCH` flag in `A_SpawnItemEx` now properly updates over the network
 - Using `SIXF_TRANSFERSTENCILCOL` flag in `A_SpawnItemEx` now properly updates over the network
 - A lot of new movement properties and flags, please refer to [Movement changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes) page for details
