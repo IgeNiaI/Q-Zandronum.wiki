@@ -13,3 +13,4 @@ Added following Decorate properties:
 | Weapon.AmmoSpRefill2 | 0 | Same as the above, but works for secondary ammo instead or primary |
 | Weapon.AmmoDmRefill Weapon.AmmoDmRefill1 Weapon.AmmoDmRefill2 | 0 | Same as three properties above, but works in PvP game modes (Deathmatch, Duels, etc.) instead of PvE (Singleplayer, Coop, etc.) |
 | Weapon.SwaySpeed | 1.1 | Configures weapon sway speed and dinstance for players that use `cl_weaponsway` cvar. The value can't be set lower than `1.1`, because that will make the weapon accelerate instead of decelerate. You can still set it to `0` to disable sway completely |
+| FBF_QUAKETHRUST |  | A flag to be used with `A_FireBullets` function. It makes the thrust to consider player's pitch, and thus allows pushing enemies vertically |
