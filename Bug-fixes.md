@@ -4,3 +4,7 @@
 - Railgun puffs now spawn when shooting floors and ceilings
 - Server pitch limits increased to -90 +90 degrees to remove screen jitter when shooting at higher pitch than the Software renderer allows
 - Added freedoom 12.1 hashes to lump compilation
+- Items that were created during the match will no longer respawn below 3D floors
+- The game will use less resources when not focused in multiplayer (requires using `vid_alwaysrender 0`)
+- Fixed missile translation, scale, fill color, transfer sprite and flags not replicating for newly joined players
+- Linux builds now use SDL sound by default
