@@ -22,8 +22,8 @@ Player.ActionScript "jump" "Example_Jetpack"
 
 Or in ACS:
 ```
-// SetActionScript(int tid, str action_name, scr script_name)
-SetActionScript(0, "jump", "Example_Jetpack");
+// SetActionScript(int tid, int action_button, scr script_name)
+SetActionScript(0, BT_JUMP, "Example_Jetpack");
 ```
 
 And that's it!
