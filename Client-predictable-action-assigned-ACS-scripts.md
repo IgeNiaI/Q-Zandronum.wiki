@@ -84,6 +84,8 @@ SetPredictableValue(0, 1, 175);
 
 * **NOTE:** Due to ACS limitation you can only have up to three predictable values for all scripts, so the only possible `val_index` are `1`, `2` and `3`
 
+* **NOTE:** Make sure to execute these scripts on both server and client side. Also make sure to not mark it as `NET` script, cause that doesn't work well.
+
 Now we need to update our jetpack script to use our fuel. The engine also tells us whether it is currently predicting or not. When it is predicting we only need to thrust the player, otherwise we need to thrust and lower fuel amount:
 ```
 Script "Example_Jetpack" (int predicting, int value1, int value2, int value3)
