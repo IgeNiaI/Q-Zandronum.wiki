@@ -1,3 +1,5 @@
+* Please make sure to read [Modding prerequisites](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-prerequisites) page in order to use new ACS properties listed below
+
 ## Action assigned ACS scripts
 
 In Q-Zandronum it is possible to execute ACS scripts by pressing general action buttons like `Move forward`, `Jump` or `Fire`. These scripts will be executed every tic as long as the action button is pressed.
