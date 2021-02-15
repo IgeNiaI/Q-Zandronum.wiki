@@ -28,8 +28,6 @@ SetActionScript(0, BT_JUMP, "Example_Jetpack");
 
 And that's it!
 
-* **NOTE:** Make sure to execute the ACS scripts on both server and client side. Also make sure to not mark it as `NET` script, cause that doesn't work well.
-
 All possible actions are below:
 
 ```
@@ -61,6 +59,8 @@ All possible actions are below:
 ```
 
 * **NOTE:** In Q-Zandronum "speed" is always considered pressed when the player is walking and unpressed when the player is running, no matter whether he has cl_run ON or OFF and whether he presses the run button or not.
+
+* **NOTE:** Make sure to execute the ACS scripts on both server and client side. Also make sure to not mark it as `NET` script, cause that doesn't work well.
 
 ## Client predictable
 
