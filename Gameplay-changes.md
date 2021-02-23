@@ -10,3 +10,5 @@
 - Missiles will now go thru shootthru 3d floors. Previously only hitscan weapons could do that.
 - Player's pitch will no longer reset after flight effect is over.
 - Players will now have an `in menu` sprite above their head if they opened game menu. Also a similar icon is displayed in scoreboard.
+- Throwing Hexen Maulotaur will consider player's pitch
+- Hexen Maulotaur will no longer be aggressive to everyone if his master died before Maulotaur spawned
