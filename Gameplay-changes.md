@@ -8,4 +8,5 @@
 - Weapons shoot at the crosshair instead of below it. Can be disabled by `compat_no_accurate_crosshair` flag. Also can be disabled in compatibility options.
 - Players can now climb a ledge when going upward and holding crouch key. The most possible scenario for this is when using a jumppad.
 - Missiles will now go thru shootthru 3d floors. Previously only hitscan weapons could do that.
+- Player's pitch will no longer reset after flight effect is over.
 - Players will now have an `in menu` sprite above their head if they opened game menu. Also a similar icon is displayed in scoreboard.
