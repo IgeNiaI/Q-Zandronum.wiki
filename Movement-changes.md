@@ -33,7 +33,9 @@ Many new properties were added to better tweak movement mechanics
 
 Q-Zandronum has a concept called `Second jump`. To trigger second jump you need to first be in the air and then press the jump key. However, that is not available by default, because the `Player.SecondJumpAmount` property is `0`. Increasing the value will essentially grant the player a double jump ability.
 
+* `*jump` - A sound alias for jumps
 * `*secondjump` - A sound alias for second jumps
+* `*rampjump` - A sound alias for ramp jumps
 
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
@@ -47,7 +49,7 @@ Q-Zandronum has a concept called `Second jump`. To trigger second jump you need 
 | +WALLJUMP | APROP_WallJump |  | Seconds jumps can only be triggered when the player is near a wall |
 | +WALLJUMPV2 | APROP_WallJumpV2 |  | Same as the above, but the player will be thrusted at a opposite direction of a wall instead of based on player input |
 | +DOUBLETAPJUMP | APROP_DoubleTapJump |  | Disable second jumps by pressing jump key and instead do a second jump by double tapping movement keys |
-| +RAMPJUMP | APROP_RampJump |  | By default first jumps will override vertical velocity. Using this flag will instead add jump velocity to whatever the player had at the moment, thus allowing much higher jumps when jumping off a ramp |
+| +RAMPJUMP | APROP_RampJump |  | By default first jumps will override vertical velocity. Using this flag will instead add jump velocity to whatever the player had at the moment, thus allowing much higher jumps when jumping off a ramp. Make sure to assign a sound to *rampjump alias or else rampjumps will be silent |
 | +SILENT | APROP_Silent |  | Disable all movement sounds such as footsteps, jumping, landing, crouch sliding and wall climbing |
 
 **Notes:**
