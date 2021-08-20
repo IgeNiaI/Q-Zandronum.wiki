@@ -3,6 +3,7 @@ As we all know, playing with or against other players is fun. But multiplayer al
 
 ## Client Prediction
 First thing that should be solved when making a multiplayer game, is delayed movement. Imagine that you pressed a button to move forward. Your client will then send a command to the server, the server will calculate your movement, then send back a response, and only then your character will start moving on your screen. And the higher your ping is, the more delayed your movement will be.
+
 Luckily, there is a solution to that called `Client Prediction`. Now imagine the same scenario as above. When you press a button, your client will send a command to the server, but it will also start moving your character immediately so that it doesn't feel delayed. It will also remember your input, the character state (whether it crouched or jumped or did something else) for each tick that the game run until it received a response from the server. It other words, it will try to predict your position, but will also remember your input to adjust your position if the prediction doesn't match what the server told.
 
 ## Server Unlagged
