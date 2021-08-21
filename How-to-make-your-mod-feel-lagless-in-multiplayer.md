@@ -6,13 +6,22 @@ First thing that should be solved when making a multiplayer game, is delayed mov
 
 Luckily, there is a solution to that called `Client Prediction`. Now imagine the same scenario as above. When you press a button, your client will send a command to the server, but it will also start moving your character immediately so that it doesn't feel delayed. It will also remember your input, the character state (whether it crouched or jumped or did something else) for each tick that the game run until it received a response from the server. It other words, it will try to predict your position, but will also remember your input to adjust your position if the prediction doesn't match what the server told.
 
-## Server Unlagged
+Zandronum (and Q-Zandronum) already does client prediction, so nothing to worry about. However, if you want to implement custom movement features for your mod, you'll need to make it client predictable so that it feels lagless. But more on that later.
 
+## Server Unlagged
+Second thing is shooting with network latency. Imagine that you are about to shoot a moving target. You aim perfectly and shoot. But by the time your shooting command will reach the server, your target will already move from there. In fact, he is already not there, because information about his movement came to you with a delay. So you are shooting into the air.
+
+But there is a solution to that as well, it is called "Unlagged". Since all damage calculation is done on server (or else it will be a huge security hole for cheaters to abuse), the server has to compensate for your ping. So it's done in a few simple steps. First the server will remember every player's position for last 70 ticks (2 seconds). Then, when someone shoots, it will look at that player's ping and move everyone except the shooter back to where they were according to the shooter's ping. Then the server will calculate the attack, damage the victims if needed and bring everyone back to their current position.
+
+Zandronum (and Q-Zandronum) already supports this for hitscan attacks. However, unlagged projectiles were only introduced in Q-Zandronum 1.3, but more on that later.
 
 ## Q-Zandronum 1.3 changes
 
 
-## What to consider when making a mod
+## Predictable Decorate functions
+
+
+## UnlaggedActor
 
 
 ## Client predictable Action Assigned ACS scripts
@@ -22,9 +31,6 @@ Luckily, there is a solution to that called `Client Prediction`. Now imagine the
 
 
 ## New flags and function parameters
-
-
-## UnlaggedActor
 
 
 ## Synchronizing random
