@@ -16,6 +16,11 @@ But there is a solution to that as well, it is called "Unlagged". Since all dama
 Zandronum (and Q-Zandronum) already supports this for hitscan attacks. However, unlagged projectiles were only introduced in Q-Zandronum 1.3, but more on that later.
 
 ## Q-Zandronum 1.3 changes
+Before 1.3, most Decorate functions would not execute on clients at all, or will only do some very basic stuff like play a sound and leave. In 1.3 most Decorate functions ([full list is here](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer#list-of-functions-that-are-can-now-execute-on-clients)) will execute on client, but with a limitation. The client can only do that if the functions is called by this client's player pawn, or if the calling actor is marked as clientside (e.g. belongs to that client and does not exit on the server and other clients).
+
+This behaviour is disabled by default and has to be enabled via a `compat_allowmoreclientsidefunctions` cvar
+
+## How Q-Zandronum 1.3 unlags projectiles
 
 
 ## Predictable Decorate functions
