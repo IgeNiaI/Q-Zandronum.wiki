@@ -44,7 +44,15 @@ From the modders perspective, everything is quite simple. Just replace the `rand
 `A_FireCustomMissile("ExampleProjectile", arandom(-2, 2), true, 0, 0, 0, arandom(-2, 2))`.
 
 ## UnlaggedActor
+The server unlagged feature is only applied to players. That is intentional for performance reasons, because doom maps can have thousands of monsters and hundreds of active projectiles. As a workaround to that, Q-Zandronum 1.3 introduces an `UnlaggedActor`. To use it, you need to make your actors inherited from it like below:
+```
+ACTOR ExampleActor : UnlaggedActor
+{
+	...
+}
+```
 
+With this the actor will be processed during server unlagged just like the player pawns are. This feature is useful, for example, to make shootable projectiles that players can shoot no matter how bad their ping is.
 
 ## Client predictable Action Assigned ACS scripts
 Please go to [Action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Action-assigned-ACS-scripts) page for details about what it is.
