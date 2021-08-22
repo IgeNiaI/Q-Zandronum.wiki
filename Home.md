@@ -11,5 +11,5 @@
 - [Weapons changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Weapons-changes)
 - [New Decorate and ACS Functions](https://github.com/IgeNiaI/Q-Zandronum/wiki/New-Decorate-and-ACS-functions)
 - [New SBARINFO commands](https://github.com/IgeNiaI/Q-Zandronum/wiki/New-SBARINFO-commands)
-- [Client predictable action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-action-assigned-ACS-scripts)
+- [Action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Action-assigned-ACS-scripts)
 - [Misc](https://github.com/IgeNiaI/Q-Zandronum/wiki/Misc)
