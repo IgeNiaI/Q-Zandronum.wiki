@@ -66,6 +66,9 @@ From the modders perspective, everything is quite simple. Just replace the `rand
 | `FPF_FORCESERVERSIDE`<br>`SXF_FORCESERVERSIDE` | `A_FireCustomMissile`<br>`A_SpawnItemEx` | The actor will only spawn on the server and then replicated to clients. The shooter client will not try to predict spawn this actor at all. |
 | `RGF_FORCESERVERSIDE`<br>`GIF_FORCESERVERSIDE`<br>`TIF_FORCESERVERSIDE` | `A_RadiusGive`<br>`A_GiveInventory` and `A_GiveToTarget`<br>`A_TakeInventory` and `A_TakeFromTarget` | The item will only be spawned and put in the inventory on server and then replicated to client. The client will not try to predict spawn this item at all. |
 
+| Actor flag | Description |
+|---|---|
+| `MF8_NOUNLAGRESTOREONWOUND` | Please refer to [UnlaggedActor](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer#unlaggedactor) for details |
 
 ## Doom, Heretic, Hexen and Strife weapons are now unlagged!
 It's as simple as the title says! Just set the `compat_allowmoreclientsidefunctions` ON and play!
