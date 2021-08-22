@@ -35,6 +35,14 @@ If the rocket exploded during unlagged calculations, the server will send a sign
 | `FPF_SKIPOWNER`<br>`SXF_SKIPOWNER` | `A_FireCustomMissile`<br>`A_SpawnItemEx` | The server will not send data about the spawned actor to the shooter's client, so the client will still have it's `clientside` actor. Keep in mind that in this case the `clientside` actor will not be synched with the server. |
 | `FPF_FORCESERVERSIDE`<br>`SXF_FORCESERVERSIDE` | `A_FireCustomMissile`<br>`A_SpawnItemEx` | The actor will only spawn on the server and then replicated to clients. The shooter client will not try to predict spawn this actor at all. |
 
+## Synchronizing random
+There is one big problem that appears when a client tries to predict it's actions. That is random, or in particular random number generation on client not being in sync with the server. That can result in clientside rocket spawning at a different angle than a serverside one, which can lead to a very non-smooth gameplay.
+
+Luckily, there is a solution to that too. Q-Zandronum 1.3 introduces `random synchronization per actor`, or `actor random` in short, or `arandom` in very short. So the `random()`, `random2()` and `frandom()` Decorate functions now have synchronized counterparts called `arandom()`, `arandom2()` and `afrandom()` respectively.
+
+From the modders perspective, everything is quite simple. Just replace the `random()` functions with `arandom()` where it makes sense, like this:
+`A_FireCustomMissile("ExampleProjectile", arandom(-2, 2), true, 0, 0, 0, arandom(-2, 2))`
+
 ## UnlaggedActor
 
 
@@ -45,9 +53,6 @@ If the rocket exploded during unlagged calculations, the server will send a sign
 
 
 ## New flags and function parameters
-
-
-## Synchronizing random
 
 
 ## Doom, Heretic, Hexen and Strife weapons are now unlagged!
