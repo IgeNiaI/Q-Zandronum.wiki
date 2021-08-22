@@ -54,6 +54,8 @@ ACTOR ExampleActor : UnlaggedActor
 
 With this the actor will be processed during server unlagged just like the player pawns are. This feature is useful, for example, to make shootable projectiles that players can shoot no matter how bad their ping is.
 
+Also, if an unlagged actor dies during unlagged calculations, it's position will not be restored to current position, so that it's death state is processed at a proper position. There is an additional related actor flag called `+NOUNLAGRESTOREONWOUND`. With this flag, the actor will not be restored to it's current position if it entered the `Wound` state.
+
 ## Client predictable Action Assigned ACS scripts
 Please go to [Action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Action-assigned-ACS-scripts) page for details about what it is.
 
