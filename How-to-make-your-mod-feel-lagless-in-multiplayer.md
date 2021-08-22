@@ -68,7 +68,7 @@ From the modders perspective, everything is quite simple. Just replace the `rand
 
 | Actor flag | Description |
 |---|---|
-| `MF8_NOUNLAGRESTOREONWOUND` | Please refer to [UnlaggedActor](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer#unlaggedactor) for details |
+| `NOUNLAGRESTOREONWOUND` | Please refer to [UnlaggedActor](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer#unlaggedactor) for details |
 
 ## Doom, Heretic, Hexen and Strife weapons are now unlagged!
 It's as simple as the title says! Just set the `compat_allowmoreclientsidefunctions` ON and play!
