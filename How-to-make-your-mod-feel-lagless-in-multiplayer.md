@@ -29,7 +29,7 @@ After a while, the player attack signal will reach the server and it will call t
 
 If the rocket exploded during unlagged calculations, the server will send a signal about it to the clients so that they play the explosion animations. If the rocket is still active, the server will send a signal to clients, to spawn that rocket on their end. Keep in mind that the rocket already moved forward on server during unlagged calculations, and the clients will spawn it already shifted. The distance depends on rocket speed and player's ping and can range from right where the shooter is to meters away and look like it spawned in thin air. The server will send this signal to the shooter as well, and the shooter will replace it's `clientside` rocket with the server one to stay in sync. That means that the rocket will no longer be marked as `clientside` and this client no longer has direct control over it.
 
-# New flags:
+### New flags:
 
 
 ## UnlaggedActor
