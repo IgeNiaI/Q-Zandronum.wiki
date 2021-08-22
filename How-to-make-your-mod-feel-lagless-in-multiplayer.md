@@ -41,7 +41,7 @@ There is one big problem that appears when a client tries to predict it's action
 Luckily, there is a solution to that too. Q-Zandronum 1.3 introduces `random synchronization per actor`, or `actor random` in short, or `arandom` in very short. So the `random()`, `random2()` and `frandom()` Decorate functions now have synchronized counterparts called `arandom()`, `arandom2()` and `afrandom()` respectively.
 
 From the modders perspective, everything is quite simple. Just replace the `random()` functions with `arandom()` where it makes sense, like this:
-`A_FireCustomMissile("ExampleProjectile", arandom(-2, 2), true, 0, 0, 0, arandom(-2, 2))`
+`A_FireCustomMissile("ExampleProjectile", arandom(-2, 2), true, 0, 0, 0, arandom(-2, 2))`.
 
 ## UnlaggedActor
 
