@@ -113,3 +113,7 @@ Script "Example_Jetpack" (int predicting, int value1, int value2, int value3)
 ```
 
 And now you have a jetpack script that doesn't lag and doesn't cause jitter in multiplayer!
+
+## Limitations
+
+Avoid using the `delay()` function inside the predictable part of the script. The reason is that when you use the `delay()` function, the engine will pause it and put it in queue for future ticks. This will take the script out of client prediction.
