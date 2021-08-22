@@ -53,10 +53,22 @@ From the modders perspective, everything is quite simple. Just replace the `rand
 
 
 ## New flags and function parameters
+| Function | Function parameters | Description |
+|---|---|---|
+| `A_GiveInventory` and `A_GiveToTarget` | `(string type [, int amount [, pointer giveto [, int flags]]])` | Extra `int flags` parameter was added. |
+| `A_PlaySound` | `[(sound whattoplay [, int slot [, double volume [, bool looping [, double attenuation [, bool local [, double pitch [, int ptr_activator]]]]]]])]` | Extra `int ptr_activator` parameter was added. It is used to specify which player is responsible for making this sound, so that the client will do prediction properly. |
+| `A_StopSound` | `[(int slot) [, int ptr_activator]] ` | Extra `int ptr_activator` parameter was added. It is used to specify which player is responsible for stopping a sound, so that the client will do prediction properly. |
+
+| New flag name | Function | Effect |
+|---|---|---|
+| `FPF_NOUNLAGGED`<br>`SXF_NOUNLAGGED` | `A_FireCustomMissile`<br>`A_SpawnItemEx` | The server will not run unlagged calculations for the spawned actor, so the actor will spawn with no latency compensation. |
+| `FPF_SKIPOWNER`<br>`SXF_SKIPOWNER` | `A_FireCustomMissile`<br>`A_SpawnItemEx` | The server will not send data about the spawned actor to the shooter's client, so the client will still have it's `clientside` actor. Keep in mind that in this case the `clientside` actor will not be synched with the server. |
+| `FPF_FORCESERVERSIDE`<br>`SXF_FORCESERVERSIDE` | `A_FireCustomMissile`<br>`A_SpawnItemEx` | The actor will only spawn on the server and then replicated to clients. The shooter client will not try to predict spawn this actor at all. |
+| `RGF_FORCESERVERSIDE`<br>`GIF_FORCESERVERSIDE`<br>`TIF_FORCESERVERSIDE` | `A_RadiusGive`<br>`A_GiveInventory` and `A_GiveToTarget`<br>`A_TakeInventory` and `A_TakeFromTarget` | The item will only be spawned and put in the inventory on server and then replicated to client. The client will not try to predict spawn this item at all. |
 
 
 ## Doom, Heretic, Hexen and Strife weapons are now unlagged!
-
+It's as simple as the title says! Just set the `compat_allowmoreclientsidefunctions` ON and play!
 
 ## List of functions that are can now execute on clients
 `A_Jump`, `A_JumpIf`, `A_JumpIfTargetLOS`, `A_JumpIfHealthLower`, `A_JumpIfCloser`, `A_JumpIfInventory`, `A_JumpIfInTargetInventory`, `A_GiveInventory`, `A_GiveToTarget`, `A_TakeInventory`, `A_TakeFromTarget`, `A_DropInventory`, `A_RadiusGive`, `A_ChangeFlag`, `A_FireCustomMissile`, `A_CustomMeleeAttack`, `A_CustomComboAttack`, `A_CustomRailgun`, `A_MonsterRail`, `A_RailAttack`, `A_CustomPunch`, `A_BulletAttack`, `A_CustomBulletAttack`, `A_ThrowGrenade`, `A_Explode`, `A_RadiusThrust`, `A_Detonate`, `A_SpawnItem`, `A_SpawnItemEx`, `A_Teleport`, `A_ChangeVelocity`, `A_ScaleVelocity`, `A_SetScale`, `A_Countdown`, `A_PlaySound`, `A_PlaySoundEx`, `A_StopSound`, `A_StopSoundEx`, `A_FadeIn`, `A_FadeOut`, `A_FadeTo`, `A_SetBlend`, `A_Recoil`, `A_Unblock`, `ACS_NamedExecute`, `ACS_NamedLockedExecute`, `ACS_NamedLockedExecuteDoor`, `ACS_NamedExecuteWithResult`, `ACS_NamedExecuteAlways`, `A_Chase`, `A_FastChase`, `A_VileChase`, `A_ExtChase`, `A_FaceTarget`, `A_FaceMaster`, `A_FaceTracer`, `A_RaiseMaster`, `A_RaiseChildren`, `A_RaiseSiblings`, `A_Raise`, `A_Respawn`, `A_Wander`, `A_MonsterRefire`, `A_GetHurt`, `A_BossDeath`, `A_Warp`, `A_Tracer`, `A_Fire`, `A_Die`
