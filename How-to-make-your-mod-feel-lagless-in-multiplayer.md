@@ -47,10 +47,12 @@ From the modders perspective, everything is quite simple. Just replace the `rand
 
 
 ## Client predictable Action Assigned ACS scripts
-
+Please go to [Action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Action-assigned-ACS-scripts) page for details about what it is.
 
 ## Client predictable map ACS scripts
+Some maps have ACS scripts that affect the player, like custom ACS jumppads or teleports. These scripts are not executed on client by default and because of that are affected by network latency. Q-Zandronum has a solution to that. If you call the function via `ACS_ExecuteWithResult`, it will execute on both server and client and even during client prediction. Starting with Q-Zandronum 1.3 that behaviour is disabled by default and has to be enabled via `compat_allowmoreclientsidefunctions` flag.
 
+Just like the action assignable ACS script, the map ACS scripts should not use the `delay()` function, because will move the function out of client prediction.
 
 ## New flags and function parameters
 | Function | Function parameters | Description |
@@ -77,3 +79,7 @@ It's as simple as the title says! Just set the `compat_allowmoreclientsidefuncti
 Please note that the below functions only execute on clients when the `compat_allowmoreclientsidefunctions` cvar is ON
 
 `A_Jump`, `A_JumpIf`, `A_JumpIfTargetLOS`, `A_JumpIfHealthLower`, `A_JumpIfCloser`, `A_JumpIfInventory`, `A_JumpIfInTargetInventory`, `A_GiveInventory`, `A_GiveToTarget`, `A_TakeInventory`, `A_TakeFromTarget`, `A_DropInventory`, `A_RadiusGive`, `A_ChangeFlag`, `A_FireCustomMissile`, `A_CustomMeleeAttack`, `A_CustomComboAttack`, `A_CustomRailgun`, `A_MonsterRail`, `A_RailAttack`, `A_CustomPunch`, `A_BulletAttack`, `A_CustomBulletAttack`, `A_ThrowGrenade`, `A_Explode`, `A_RadiusThrust`, `A_Detonate`, `A_SpawnItem`, `A_SpawnItemEx`, `A_Teleport`, `A_ChangeVelocity`, `A_ScaleVelocity`, `A_SetScale`, `A_Countdown`, `A_PlaySound`, `A_PlaySoundEx`, `A_StopSound`, `A_StopSoundEx`, `A_FadeIn`, `A_FadeOut`, `A_FadeTo`, `A_SetBlend`, `A_Recoil`, `A_Unblock`, `ACS_NamedExecute`, `ACS_NamedLockedExecute`, `ACS_NamedLockedExecuteDoor`, `ACS_NamedExecuteWithResult`, `ACS_NamedExecuteAlways`, `A_Chase`, `A_FastChase`, `A_VileChase`, `A_ExtChase`, `A_FaceTarget`, `A_FaceMaster`, `A_FaceTracer`, `A_RaiseMaster`, `A_RaiseChildren`, `A_RaiseSiblings`, `A_Raise`, `A_Respawn`, `A_Wander`, `A_MonsterRefire`, `A_GetHurt`, `A_BossDeath`, `A_Warp`, `A_Tracer`, `A_Fire`, `A_Die`
+
+## ACS Functions changes
+When the `compat_allowmoreclientsidefunctions` cvar is ON, the ACS functions listed below are no longer automatically replicated from server to client. To fix this in your mod, you need to call it inside a `clientside` function as well as on the server.
+`FadeTo`, `FadeRange`
