@@ -31,8 +31,7 @@ If the rocket exploded during unlagged calculations, the server will send a sign
 
 | New function Flag | Description |
 |---|---|
-| `FPF_NOUNLAGGED (A_FireCustomMissile)`
-`SXF_NOUNLAGGED (A_SpawnItemEx)` | with this flag the server will not run unlagged calculations for the spawned actor |
+| `FPF_NOUNLAGGED (A_FireCustomMissile)` `SXF_NOUNLAGGED (A_SpawnItemEx)` | with this flag the server will not run unlagged calculations for the spawned actor |
 | Player.SideMove | - |
 
 
