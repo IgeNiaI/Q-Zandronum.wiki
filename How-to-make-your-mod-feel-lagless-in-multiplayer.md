@@ -16,14 +16,20 @@ But there is a solution to that as well, it is called "Unlagged". Since all dama
 Zandronum (and Q-Zandronum) already supports this for hitscan attacks. However, unlagged projectiles were only introduced in Q-Zandronum 1.3, but more on that later.
 
 ## Q-Zandronum 1.3 changes
-Before 1.3, most Decorate functions would not execute on client at all, or will only do some very basic stuff like play a sound and leave. In 1.3 most Decorate functions ([full list is here](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer#list-of-functions-that-are-can-now-execute-on-clients)) will execute on client, but with a limitation. The client is only allowed to do that if the functions is called by this client's player pawn, or if the calling actor is marked as clientside (e.g. belongs to that client and does not exit on the server and other clients).
+Before 1.3, most Decorate functions would not execute on client at all, or will only do some very basic stuff like play a sound and leave. In 1.3 most Decorate functions ([full list is here](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer#list-of-functions-that-are-can-now-execute-on-clients)) will execute on client, but with a limitation. The client is only allowed to do that if the functions is called by this client's player pawn, or if the calling actor is marked as `clientside` (e.g. belongs to that client and does not exit on the server and other clients).
 
 This behaviour is disabled by default and has to be enabled via a `compat_allowmoreclientsidefunctions` cvar
 
 ## How Q-Zandronum 1.3 unlags projectiles
+When the `compat_allowmoreclientsidefunctions` cvar is on, the `A_FireCustomMissile` and `A_SpawnItemEx` functions can be executed on client. That means that the client will spawn those actors before respected command reaches the server, and the server is supposed to handle that. In short - the solution is a combination of client prediction and server unlagged.
 
+So, let's imagine that we are using the `A_FireCustomMissile` to shoot a rocket. The client will spawn the respected rocket and mark it as `clientside` (because the server hasn't spawned it yet). That rocket will go thru it's decorate states as normal and play respected animations. It can also explode if it hits a monster, player or a wall just like you expect a rocket to do. It will not, however, damage other players and monsters, because only the server has authority to do that. The only exception to that are actors marked as `clientside`, because they are handled by this client and don't exist for others.
 
-## Predictable Decorate functions
+After a while, the player attack signal will reach the server and it will call the `A_FireCustomMissile` function too and spawn the respected rocket. Then, it will look at player's ping and will start compensating for the ping (see [Server Unlagged](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer#server-unlagged)). The projectile unlagged process, however, is a bit more complicated than unlagging hitscan attacks, because the rocket is not instant, but moves at a certain speed. So the server will move all other players back to where they were according to shooter's ping, and will see if the rocket hit anyone. But it won't restore everyone to their current positions yet. Instead if will move players and the rocket one tick further, and check if it hit anyone again. Then again, and again, until it reaches current tick, or until the rocket explodes.
+
+If the rocket exploded during unlagged calculations, the server will send a signal about it to the clients so that they play the explosion animations. If the rocket is still active, the server will send a signal to clients, to spawn that rocket on their end. Keep in mind that the rocket already moved forward on server during unlagged calculations, and the clients will spawn it already shifted. The distance depends on rocket speed and player's ping and can range from right where the shooter is to meters away and look like it spawned in thin air. The server will send this signal to the shooter as well, and the shooter will replace it's `clientside` rocket with the server one to stay in sync. That means that the rocket will no longer be marked as `clientside` and this client no longer has direct control over it.
+
+# New flags:
 
 
 ## UnlaggedActor
