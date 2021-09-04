@@ -13,7 +13,7 @@ Second thing is shooting with network latency. Imagine that you are about to sho
 
 But there is a solution to that as well, called `Unlagged`. Since all damage calculation is done on server (or else it will be a huge security hole for cheaters to abuse), the server has to compensate for your ping. So it's done in a few simple steps. First the server will remember every player's position for last 70 ticks (2 seconds). Then, when someone shoots, it will look at that player's ping and move everyone except the shooter back to where they were according to the shooter's ping. Then the server will calculate the attack, damage the victims if needed and bring everyone back to their current position.
 
-Zandronum (and Q-Zandronum) already supports this for hitscan attacks. However, unlagged projectiles were only introduced in Q-Zandronum 1.3, but more on that later.
+Zandronum (and Q-Zandronum) already supports this for hitscan attacks. However, unlagged projectiles were only introduced in Q-Zandronum 1.3.
 
 ## Q-Zandronum 1.3 changes
 Before 1.3, most Decorate functions would not execute on client at all, or will only do some very basic stuff like play a sound and leave. In 1.3 most Decorate functions ([full list is here](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer#list-of-functions-that-are-can-now-execute-on-clients)) will execute on client, but with a limitation. The client is only allowed to do that if the functions is called by this client's player pawn, or if the calling actor is marked as `clientside` (e.g. belongs to that client and does not exit on the server and other clients).
