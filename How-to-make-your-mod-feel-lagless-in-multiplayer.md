@@ -44,7 +44,7 @@ From the modders perspective, everything is quite simple. Just replace the `rand
 `A_FireCustomMissile("ExampleProjectile", arandom(-2, 2), true, 0, 0, 0, arandom(-2, 2))`.
 
 ## UnlaggedActor
-The server unlagged feature is only applied to players. That is intentional for performance reasons, because doom maps can have thousands of monsters and hundreds of active projectiles. As a workaround to that, Q-Zandronum 1.3 introduces an `UnlaggedActor`. To use it, you need to make your actors inherited from it like below:
+The server unlagged feature is only applied to players. That is intentional for performance reasons, because doom maps can have thousands of monsters and hundreds of active projectiles. Q-Zandronum 1.3 introduces an `UnlaggedActor` for cases when you want non-player actors to be unlagged too. For example, that is good to have for a shootable projectile. To use it, you need to make your actors inherit from `UnlaggedActor` like below:
 ```
 ACTOR ExampleActor : UnlaggedActor
 {
