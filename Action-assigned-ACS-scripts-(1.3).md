@@ -6,10 +6,14 @@ In Q-Zandronum it is possible to execute ACS scripts by pressing general action 
 
 To do so you first need to create a script. We will be creating kind of a jetpack that thrusts the player upward if he holds the jump key:
 ```
-Script "Example_Jetpack" (int predicting, int value1, int value2, int value3)
+Script "Example_Jetpack" (int predicting, int justReleased)
 {
-    // Thrust the player upward
-    ThrustThingZ(0, 10, 0, 1);
+    // The script also executes when the button was released. For this example, we don't want to do anything when the button is not pressed.
+    if (!justReleased)
+    {
+        // Thrust the player upward
+        ThrustThingZ(0, 10, 0, 1);
+    }
 }
 ```
 
