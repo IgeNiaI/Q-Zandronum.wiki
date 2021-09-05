@@ -57,7 +57,7 @@ With this the actor will be processed during server unlagged just like the playe
 Also, if an unlagged actor dies during unlagged calculations, it's position will not be restored to current position, so that it's death state is processed at a proper position. There is an additional related actor flag called `+NOUNLAGRESTOREONWOUND`. With this flag, the actor will not be restored to it's current position if it entered the `Wound` state.
 
 ## Client predictable Action Assigned ACS scripts
-Please go to [Action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Action-assigned-ACS-scripts) page for details about what it is.
+Please go to [Action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Action-assigned-ACS-scripts-(1.3)) page for details about what it is.
 
 ## Client predictable map ACS scripts
 Some maps have ACS scripts that affect the player, like custom ACS jumppads or teleports. These scripts are not executed on client by default and because of that are affected by network latency. Q-Zandronum has a solution to that. If you call the function via `ACS_ExecuteWithResult`, it will execute on both server and client and even during client prediction. Starting with Q-Zandronum 1.3 that behaviour is disabled by default and has to be enabled via `compat_allowmoreclientsidefunctions` flag.
