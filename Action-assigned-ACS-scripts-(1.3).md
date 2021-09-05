@@ -8,7 +8,8 @@ To do so you first need to create a script. We will be creating kind of a jetpac
 ```
 Script "Example_Jetpack" (int predicting, int justReleased)
 {
-    // The script also executes when the button was released. For this example, we don't want to do anything when the button is not pressed.
+    // The script also executes when the button was released.
+    // For this example, we don't want to do anything when the button is not pressed.
     if (!justReleased)
     {
         // Thrust the player upward
@@ -98,7 +99,8 @@ Script "Example_Jetpack" (int predicting, int justReleased)
     // This value can be different from what GetPredictableValue() gives because of client prediction
     // so make sure to consider it for actual movement calculation
     // and only use GetPredictableValue() when not predicting
-    // The script also executes when the button was released. For this example, we don't want to do anything when the button is not pressed.
+    // The script also executes when the button was released.
+    // For this example, we don't want to do anything when the button is not pressed.
     if (value1 > 0 && !justReleased)
     {
         // Thrust the player upward
