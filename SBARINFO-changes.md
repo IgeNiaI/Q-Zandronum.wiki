@@ -4,6 +4,7 @@
 - `IfSpying [not]` - executes the following sub block if the local player is (not) viewing another player's screen.
 
 ## New SBARINFO values available from Q-Zandronum 1.3:
+Please refer to [Movement changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes) for details about values below
 
 | Value | Description |
 |---|---|
