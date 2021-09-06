@@ -6,7 +6,7 @@ In Q-Zandronum it is possible to execute ACS scripts by pressing general action 
 
 To do so you first need to create a script. We will be creating kind of a jetpack that thrusts the player upward if he holds the jump key:
 ```
-Script "Example_Jetpack" (int predicting, int justReleased)
+Script "Example_Jetpack" (int predicting, int justReleased, int buttons)
 {
     // The script also executes when the button was released.
     // For this example, we don't want to do anything when the button is not pressed.
@@ -93,7 +93,7 @@ SetPredictableValue(0, 1, 175);
 
 Now we need to update our jetpack script to use our fuel. The engine also tells us whether it is currently predicting or not. When it is predicting we only need to thrust the player, otherwise we need to thrust and lower fuel amount:
 ```
-Script "Example_Jetpack" (int predicting, int justReleased)
+Script "Example_Jetpack" (int predicting, int justReleased, int buttons)
 {
     // Our fuel amount is passed to us as the "value1" variable
     // This value can be different from what GetPredictableValue() gives because of client prediction
