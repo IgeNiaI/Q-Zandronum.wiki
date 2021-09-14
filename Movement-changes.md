@@ -13,7 +13,7 @@ Many new properties were added to better tweak movement mechanics
 | Player.SideMove | - | 1,1,1,1 | `Walking`, `Running`, `Crouch walking`, `Crouch running` speed scale when strafing left and right |
 | Player.CrouchScale | APROP_CrouchScale | 0.5 | Player crouch factor |
 | Player.CrouchChangeSpeed | APROP_CrouchChangeSpeed | 0.08 | Speed at what the crouch factor changes |
-| Player.FootstepInterval | APROP_FootstepInterval | 12 | Delay in tics between footsteps sound |
+| Player.FootstepInterval | APROP_FootstepInterval | 12 | Delay in tics between footsteps sound. Also determines how often an [Effect Actor](https://github.com/IgeNiaI/Q-Zandronum/wiki/Effect-Actors) is spawned |
 | Player.FootstepVolume | APROP_FootstepVolume | 1.0 | Footsteps sound volume |
 | Player.AirAcceleration | APROP_AirAcceleration | 0.25 | Player acceleration while in the air |
 | Player.VelocityCap | APROP_VelocityCap | 0 | Horizontal velocity cap |
