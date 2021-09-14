@@ -7,7 +7,7 @@ To use this feature you first need to create an actor you want to spawn, then as
 
 In Decorate:
 ```
-Player.EffectActor "action name" "class name"
+Player.EffectActor "effect name" "class name"
 ```
 
 Or in ACS:
