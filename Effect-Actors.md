@@ -10,6 +10,7 @@ Q-Zandronum 1.3 introduces a way to spawn actors when a certain movement action 
 | Player.LandEffectActor | APPROP_LandEffectActor | - | The actor will spawn on every land. This is the same time when `*land` sound is played. |
 | Player.GruntEffectActor | APPROP_GruntEffectActor | - | The actor will spawn on every grunt. This is the same time when `*grunt` sound is played. |
 | Player.FootstepEffectActor | APPROP_FootstepEffectActor | - | The actor will spawn on every step. This is the same time when `*footstep` sound is played aka it's bound to `Player.FootstepInterval` property. |
+| Player.FootstepInterval | APPROP_FootstepInterval | 12 | Configures how often the `*footstep` sound is played and the `Player.WallClimbEffectActor` actor is spawned. |
 | Player.CrouchSlideEffectActor | APPROP_CrouchSlideEffectActor | - | The actor will spawn periodically when the player is crouch sliding. Since the `*slide` sound is looped, the Effect Actor's spawn interval is configured by `Player.CrouchSlideEffectInterval` property. |
 | Player.CrouchSlideEffectInterval | APPROP_CrouchSlideEffectInterval | 12 | Configures how often the `Player.CrouchSlideEffectActor` actor is spawned. |
 | Player.WallClimbEffectActor | APPROP_WallClimbEffectActor | - | The actor will spawn periodically when the player is wall climbing. Since the `*wallclimb` sound is looped, the Effect Actor's spawn interval is configured by `Player.WallClimbEffectInterval` property. |
