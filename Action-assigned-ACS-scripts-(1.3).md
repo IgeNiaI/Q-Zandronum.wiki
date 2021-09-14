@@ -1,5 +1,7 @@
 * Please make sure to read [Modding prerequisites](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-prerequisites) page in order to use new ACS properties listed below
 
+* Also please make sure to read [How to make your mod feel lagless in multiplayer](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer) on how Q-Zandronum compensates network latency
+
 ## Action assigned ACS scripts
 
 In Q-Zandronum it is possible to execute ACS scripts by pressing general action buttons like `Move forward`, `Jump` or `Fire`. These scripts will be executed every tic as long as the action button is pressed.
@@ -69,9 +71,9 @@ All possible actions are below:
 
 ## Client predictable
 
-The main reason the above exists is to give modders a way to create **unlagged** custom movement, i.e. movement that doesn't depend on player's ping. You might have noticed the `(int predicting, int value1, int value2, int value3)` parameters in the script example. We'll get to that later, but first we need to explain how does the engine compensate ping for built-in movement.
+The main reason the above exists is to give modders a way to create **unlagged** custom movement, i.e. movement that doesn't depend on player's ping. You might have noticed the `(int predicting, int justPressed, int justReleased, int buttons)` parameters in the script example. We'll get to that later, but first we need to explain how does the engine compensate ping for built-in movement.
 
-Zandronum (and Q-Zandronum) has a feature called `client prediction`. When you press the movement button, the client will send that to the server, but it will also immediately move the player on client side without waiting for server response. The engine will also remember player's input and, when the server response arrives, it will take player's movement for each tic that passed since the command was sent and will recalculate that movement to compensate for ping.
+Zandronum (and Q-Zandronum) has a feature called `client prediction`. Please make sure to read [How to make your mod feel lagless in multiplayer](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer) about that.
 
 Client predictable action assigned ACS scripts bring that to ACS. Now, let's say that we want our jetpack to consume fuel and, if the fuel is out, it will not work.
 
@@ -89,7 +91,7 @@ So we need to execute this function on item pickup:
 SetPredictableValue(0, 1, 175);
 ```
 
-* **NOTE:** Due to ACS limitation you can only have up to three predictable values for all scripts, so the only possible `val_index` are `1`, `2` and `3`
+* **NOTE:** You can only store up to 5 predictable values, aka `0 <= value index <= 4`
 
 Now we need to update our jetpack script to use our fuel. The engine also tells us whether it is currently predicting or not. When it is predicting we only need to thrust the player, otherwise we need to thrust and lower fuel amount:
 ```
