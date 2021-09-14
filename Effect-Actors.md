@@ -1,7 +1,9 @@
 * Please make sure to read [Modding prerequisites](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-prerequisites) page in order to use new ACS properties listed below
 
 ## Effect Actors
-Q-Zandronum 1.3 introduced a way to spawn actors when a certain movement action like jumping, landing or crouch sliding is performed. Originally this was intended for purely cosmetic purposes, but can also be used to spawn actors that can affect gameplay. To use this feature you first need to create an actor you want to spawn, then provide it's class name to the action.
+Q-Zandronum 1.3 introduced a way to spawn actors when a certain movement action like jumping, landing or crouch sliding is performed. Originally this was intended for purely cosmetic purposes, but can also be used to spawn actors that can affect gameplay. The actors will spawn 
+
+ To use this feature you first need to create an actor you want to spawn, then provide it's class name to the action.
 
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
