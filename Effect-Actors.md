@@ -27,7 +27,7 @@ SetEffectActor(int tid, int effect_index, str class_name)
 | `crouchslide` | EA_CROUCH_SLIDE | The actor will spawn periodically when the player is crouch sliding. Since the `*slide` sound is looped, the Effect Actor's spawn interval is configured by `Player.CrouchSlideEffectInterval` property. |
 | `wallclimb` | EA_WALL_CLIMB | The actor will spawn periodically when the player is wall climbing. Since the `*wallclimb` sound is looped, the Effect Actor's spawn interval is configured by `Player.WallClimbEffectInterval` property. |
 
-## New properties
+## Related properties
 
 | Decorate | ACS | Default | Description |
 |---|---|---|---|
