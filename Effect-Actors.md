@@ -1,9 +1,9 @@
 * Please make sure to read [Modding prerequisites](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-prerequisites) page in order to use new ACS properties listed below
 
 ## Effect Actors
-Q-Zandronum 1.3 introduced a way to spawn actors when a certain movement action like jumping, landing or crouch sliding is performed. Originally this was intended for purely cosmetic purposes, but can also be used to spawn actors that can affect gameplay. The actors will spawn 
+Q-Zandronum 1.3 introduced a way to spawn actors when a certain movement action like jumping, landing or crouch sliding is performed. Originally this was intended for purely cosmetic purposes, but can also be used to spawn actors that can affect gameplay. Please note that this function will spawn actors marked as `clientside` even on other clients, but will not do so on server. So, if your actor is purely decorative - mark it as `clientside`. If the actor is supposed to affect gameplay, then don't mark it as `clientside` and the engine will handle client prediction and unlagged for you.
 
-To use this feature you first need to create an actor you want to spawn, then assign that class to the effect you want:
+To use this feature you first need to create an actor class you want to spawn, then assign that class to the effect you want:
 
 In Decorate:
 ```
