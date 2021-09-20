@@ -92,4 +92,5 @@ Please note that the below functions only execute on clients when the `compat_al
 
 ## ACS Functions changes
 When the `compat_allowmoreclientsidefunctions` cvar is ON, the ACS functions listed below are no longer automatically replicated from server to client. To fix this in your mod, you need to call it inside a `clientside` function as well as on the server.
+
 `FadeTo`, `FadeRange`
