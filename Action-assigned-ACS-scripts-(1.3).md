@@ -37,37 +37,36 @@ And that's it!
 
 All possible actions are below:
 
-```
-"attack"
-"use"
-"jump"
-"crouch"
-"turn180"
-"altattack"
-"reload"
-"zoom"
-"speed"
-"strafe"
-"moveright"
-"moveleft"
-"back"
-"forward"
-"right"
-"left"
-"lookup"
-"lookdown"
-"moveup"
-"movedown"
-"showscores"
-"user1"
-"user2"
-"user3"
-"user4"
-```
+| Decorate | ACS | Description |
+|---|---|---|
+| "attack" | BT_ATTACK | Script will execute when the player holds the attack button |
+| "altattack" | BT_ALTATTACK | Script will execute when the player holds the alt attack button |
+| "reload" | BT_RELOAD | Script will execute when the player holds the reload button |
+| "use" | BT_USE | Script will execute when the player holds the use button |
+| "speed" | BT_SPEED | Script will execute when the player is walking. In Q-Zandronum `speed` is always considered pressed when the player is walking and unpressed when the player is running, no matter whether he has `cl_run` ON or OFF and whether he presses the run button or not. |
+| "jump" | BT_JUMP | Script will execute when the player holds the jump button |
+| "crouch" | BT_CROUCH | Script will execute when the player holds the crouch button |
+| "forward" | BT_FORWARD | Script will execute when the player holds the move forward button |
+| "back" | BT_BACK | Script will execute when the player holds the move backward button |
+| "moveleft" | BT_MOVELEFT | Script will execute when the player holds the strafe left button |
+| "moveright" | BT_MOVERIFHT | Script will execute when the player holds the strafe right button |
+| "moveup" | BT_MOVEUP | Script will execute when the player holds the move up button |
+| "movedown" | BT_MOVEDOWN | Script will execute when the player holds the move down button |
+| "strafe" | BT_STRAFE | Script will execute when the player holds the strafe button |
+| "turn180" | BT_TURN180 | Script will execute when the player holds the turn 180 button |
+| "zoom" | BT_ZOOM | Script will execute when the player holds the zoom button |
+| "left" | BT_LEFT | Script will execute when the player holds the look left button |
+| "right" | BT_RIGHT | Script will execute when the player holds the look right button |
+| "lookup" | BT_LOOKUP | Script will execute when the player holds the look up button |
+| "lookdown" | BT_LOOKDOWN | Script will execute when the player holds the look down button |
+| "showscores" | BT_SHOWSCORES | Script will execute when the player holds the show scores button |
+| "user1" | BT_USER1 | Script will execute when the player holds the user1 button |
+| "user2" | BT_USER2 | Script will execute when the player holds the user2 button |
+| "user3" | BT_USER3 | Script will execute when the player holds the user3 button |
+| "user4" | BT_USER4 | Script will execute when the player holds the user4 button |
+| "always" | 0 | Script will execute all the time, no matter what buttons the player presses |
 
-* **NOTE:** In Q-Zandronum `speed` is always considered pressed when the player is walking and unpressed when the player is running, no matter whether he has `cl_run` ON or OFF and whether he presses the run button or not.
-
-* **NOTE:** Make sure to execute the ACS scripts on both server and client side. Also make sure to not mark it as `NET` script, cause that doesn't work well.
+* **NOTE:** Make sure to not mark the action script as `NET` or `CLIENTSIDE`, cause that will break prediction.
 
 ## Client predictable
 
