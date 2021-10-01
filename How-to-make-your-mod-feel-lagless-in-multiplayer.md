@@ -32,7 +32,7 @@ If the rocket exploded during unlagged calculations, the server will send a sign
 | New flag name | Function | Effect |
 |---|---|---|
 | `FPF_NOUNLAGGED`<br>`SXF_NOUNLAGGED`<br>`CMF_NOUNLAGGED` | `A_FireCustomMissile`<br>`A_SpawnItemEx`<br>`A_CustomMissile` | The server will not run unlagged calculations for the spawned actor, so the actor will spawn with no latency compensation. |
-| `FPF_SKIPOWNER`<br>`SXF_SKIPOWNER`<br>`CMF_SKIPOWNER` | <img width=1000/>`A_FireCustomMissile`<br>`A_SpawnItemEx`<br>`A_CustomMissile`<br><img width=1000/> | The server will not send data about the spawned actor to the shooter's client, so the client will still have it's `clientside` actor. Keep in mind that in this case the `clientside` actor will not be synched with the server. |
+| `FPF_SKIPOWNER`<br>`SXF_SKIPOWNER`<br>`CMF_SKIPOWNER` | `A_FireCustomMissile`<br>`A_SpawnItemEx`<br>`A_CustomMissile` | The server will not send data about the spawned actor to the shooter's client, so the client will still have it's `clientside` actor. Keep in mind that in this case the `clientside` actor will not be synched with the server. |
 | `FPF_FORCESERVERSIDE`<br>`SXF_FORCESERVERSIDE`<br>`CMF_FORCESERVERSIDE` | `A_FireCustomMissile`<br>`A_SpawnItemEx`<br>`A_CustomMissile` | The actor will only spawn on the server and then replicate to clients. The shooter client will not try to predict spawn this actor at all. |
 
 ## Synchronizing random
