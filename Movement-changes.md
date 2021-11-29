@@ -118,7 +118,7 @@ Q-Zandronum has a built-in support for wall running above ground. It is called "
 | +AIRWALLRUN | APROP_AirWallRun |  | Enable wall running |
 | Player.AirWallRunMaxTics | APROP_AirWallRunMaxTics | 70.0 | Maximum tics the player can run along the wall |
 | Player.AirWallRunRegen | APROP_AirWallRunRegen | 2.0 | How much wall run stamina to restore per tic. Stamina always recharges when you are not wall running |
-| Player.AirWallRunMinVelocity | APROP_AirWallRunMinVelocity | 1.0 | The minimum velocity the player should have to be able to wall run |
+| Player.AirWallRunMinVelocity | APROP_AirWallRunMinVelocity | 10.0 | The minimum velocity the player should have to be able to wall run |
 
 **Notes:**
 
