@@ -104,3 +104,21 @@ All Quake movement properties are relevant for CPM movement as well.
 |---|---|---|---|
 | Player.CpmAirAcceleration | APROP_CpmAirAcceleration | 12 | Air acceleration for CPM character |
 | Player.CpmMaxForwardAngleRad | APROP_CpmMaxForwardAngleRad | 0.122173 | Max angle (in radians) a player can immediately turn per tick without losing velocity |
+
+***
+
+## Air Wall Running
+
+Q-Zandronum has a built-in support for wall running above ground. It is called "Air Wall Running" to avoid confusion with the Wall Run speed bug. In order to wall run you need to jump onto it and input your movement along the wall in the direction you want to go.
+
+* `*footstep` - Wall running uses the same sound alias as normal running
+
+| Decorate | ACS | Default | Description |
+|---|---|---|---|
+| +AIRWALLRUN | APROP_AirWallRun |  | Enable wall running |
+| Player.AirWallRunMaxTics | APROP_AirWallRunMaxTics | 70.0 | Maximum tics the player can run along the wall |
+| Player.AirWallRunRegen | APROP_AirWallRunRegen | 2.0 | How much wall run stamina to restore per tic. Stamina always recharges when you are not wall running |
+
+**Notes:**
+
+* It is not possible to climb an invisible `Block everything` or `Block players` linedef. If you want players to climb it, make sure to use the `Impassable` flag for the linedef.
