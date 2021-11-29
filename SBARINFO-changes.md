@@ -13,3 +13,4 @@ Please refer to [Movement changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/M
 | SecondJumps | Amount of second jumps left |
 | CrouchSlideTics | Crouch slide tics left |
 | WallClimbTics | Wall climb tics left |
+| AirWallRunTics | Air wall run tics left |
