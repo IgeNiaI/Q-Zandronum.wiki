@@ -121,4 +121,5 @@ Q-Zandronum has a built-in support for wall running above ground. It is called "
 
 **Notes:**
 
+* Wall Running currently only works in Quake movement
 * It is not possible to climb an invisible `Block everything` or `Block players` linedef. If you want players to climb it, make sure to use the `Impassable` flag for the linedef.
