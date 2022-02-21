@@ -84,6 +84,8 @@ We will need these two functions:
 
 `GetPredictableValue(int tid, int val_index)` - read the client predictable value
 
+In other words, you set a value via the `SetPredictableValue` and the engine will remember the value for that specific tick. Then, during actual prediction, the `GetPredictableValue` will return the value you set before for that tick
+
 So we need to execute this function on item pickup:
 ```
 // This will tell the engine to write 175 into predictable variable 1 for the activator (tid 0)
