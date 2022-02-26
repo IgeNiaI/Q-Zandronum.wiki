@@ -78,7 +78,7 @@ Q-Zandronum has a built-in support for wall climbing. In order to begin climbing
 ***
 
 ## Quake movement properties
-Unlike default Doom movement, where in order to go faster you need to strafe run, in Quake movement running diagonally does not increase speed at all. Instead you have to utilize a mechanic known as `Strafe Jumping` or `Bunny hopping`.
+Unlike default Doom movement, where in order to go faster you need to strafe run, in Quake movement running diagonally does not increase speed at all. Instead you have to utilize a mechanic known as `Strafe Jumping` or `Bunny Hopping`.
 
 * `Player.MvType 1` - This will enable Quake movement. It is highly recommended to also use `Player.JumpDelay 0` and `Player.SideMove 1.04,1.25,1.08,1.04` to achieve a more canon quake movement mechanic
 * `*slide` - A sound alias for crouch sliding
