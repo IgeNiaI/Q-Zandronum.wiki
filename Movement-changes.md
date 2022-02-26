@@ -92,7 +92,7 @@ Below values are only relevant to Quake movement type
 | Player.SlideAcceleration | APROP_SlideAcceleration | 10.0 | Player acceleration when crouch sliding |
 | Player.SlideFriction | APROP_SlideFriction | 1.0 | Ground friction when crouch sliding |
 | Player.SlideMaxTics | APROP_SlideMaxTics | 70.0 | How long a player can crouch slide without resting |
-| Player.SlideRegen | APROP_SlideRegen | 2.0 | How much crouch slide stamina to restore per tic. Stamina can be restored at any time when not sliding, be it on ground or in the air |
+| Player.SlideRegen | APROP_SlideRegen | 2.0 | How much crouch slide stamina to restore per tic. Stamina restores at any time when not sliding, be it on ground or in the air |
 
 ## Quake CPM movement properties
 Quake CPM aka Quake Challenge ProMod was a mod for Quake 3 that was so good that it became a canon. The main difference is that in CPM you have much better air control and can turn at a wide angle while in the air.
@@ -109,7 +109,7 @@ All Quake movement properties are relevant for CPM movement as well.
 
 ## Air Wall Running
 
-Q-Zandronum has a built-in support for wall running above ground. It is called "Air Wall Running" to avoid confusion with the Wall Run speed bug. In order to wall run you need to jump onto it and input your movement along the wall in the direction you want to go.
+Q-Zandronum has a built-in support for wall running above ground. It is called `Air Wall Running` to avoid confusion with the `Wall Run speed bug`. In order to air wall run you need to jump onto it and input your movement along the wall in the direction you want to go.
 
 * `*footstep` - Wall running uses the same sound alias as normal running
 
@@ -123,4 +123,4 @@ Q-Zandronum has a built-in support for wall running above ground. It is called "
 **Notes:**
 
 * Wall Running currently only works in Quake movement
-* It is not possible to climb an invisible `Block everything` or `Block players` linedef. If you want players to climb it, make sure to use the `Impassable` flag for the linedef.
+* It is not possible to air wall run along an invisible `Block everything` or `Block players` linedef. If you want players to do that, make sure to use the `Impassable` flag for the linedef.
