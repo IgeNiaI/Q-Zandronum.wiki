@@ -134,7 +134,7 @@ Q-Zandronum has a built-in support for wall running above ground. It is called `
 | APROP_JumpTics | "JumpTics" | Jump recharge tics |
 | APROP_SecondJumpTics | "SecondJumpTics" | Second jump recharge tics |
 | APROP_SecondJumpsRemaining | "SecondJumpsRemaining" | Amount of second jumps left |
-| APROP_SecondJumpState | - | Amount of second jumps left |
+| APROP_SecondJumpState | - | Tells whether the second jump is currentlty ready (`SJ_READY`), available (`SJ_AVAILABLE`) or not available (`SJ_NOTAVAILABLE`) |
 | APROP_IsCrouchSliding | - | Whether the player is currently crouch sliding |
 | APROP_CrouchSlideTics | "CrouchSlideTics" | Crouch slide tics left |
 | APROP_IsWallClimbing | - | Whether the player is currently wall climbing |
