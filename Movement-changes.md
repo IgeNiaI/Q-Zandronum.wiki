@@ -124,3 +124,16 @@ Q-Zandronum has a built-in support for wall running above ground. It is called `
 
 * Wall Running currently only works in Quake movement
 * It is not possible to air wall run along an invisible `Block everything` or `Block players` linedef. If you want players to do that, make sure to use the `Impassable` flag for the linedef.
+
+***
+
+## Getting remaining movement values:
+
+| Value | Description |
+|---|---|
+| JumpTics | Jump recharge tics |
+| SecondJumpTics | Second jump recharge tics |
+| SecondJumps | Amount of second jumps left |
+| CrouchSlideTics | Crouch slide tics left |
+| WallClimbTics | Wall climb tics left |
+| AirWallRunTics | Air wall run tics left |
