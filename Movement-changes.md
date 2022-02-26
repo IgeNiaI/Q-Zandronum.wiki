@@ -127,13 +127,17 @@ Q-Zandronum has a built-in support for wall running above ground. It is called `
 
 ***
 
-## Getting remaining movement values:
+## Getting remaining movement values (from 1.3):
 
-| Value | Description |
-|---|---|
-| JumpTics | Jump recharge tics |
-| SecondJumpTics | Second jump recharge tics |
-| SecondJumps | Amount of second jumps left |
-| CrouchSlideTics | Crouch slide tics left |
-| WallClimbTics | Wall climb tics left |
-| AirWallRunTics | Air wall run tics left |
+| ACS | SBARINFO | Description |
+|---|---|---|
+| APROP_JumpTics | "JumpTics" | Jump recharge tics |
+| APROP_SecondJumpTics | "SecondJumpTics" | Second jump recharge tics |
+| APROP_SecondJumpsRemaining | "SecondJumpsRemaining" | Amount of second jumps left |
+| APROP_SecondJumpState | - | Amount of second jumps left |
+| APROP_IsCrouchSliding | - | Whether the player is currently crouch sliding |
+| APROP_CrouchSlideTics | "CrouchSlideTics" | Crouch slide tics left |
+| APROP_IsWallClimbing | - | Whether the player is currently wall climbing |
+| APROP_WallClimbTics | "WallClimbTics" | Wall climb tics left |
+| APROP_IsAirWallRunning | - | Whether the player is currently air wall running |
+| APROP_AirWallRunTics | "AirWallRunTics" | Air wall run tics left |
