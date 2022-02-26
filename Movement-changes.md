@@ -18,6 +18,7 @@ Many new properties were added to better tweak movement mechanics
 | Player.AirAcceleration | APROP_AirAcceleration | 0.25 | Player acceleration while in the air |
 | Player.VelocityCap | APROP_VelocityCap | 0 | Horizontal velocity cap |
 | Player.MvType | APROP_MvType | 0 | Movement type. `0` for vanilla Doom, `1` for Quake, `2` for Quake CPM |
+| +SILENT | APROP_Silent |  | Disable all movement sounds such as footsteps, jumping, landing, crouch sliding and wall climbing |
 
 **Notes:**
 
@@ -49,8 +50,7 @@ Q-Zandronum has a concept called `Second jump`. To trigger second jump you need 
 | +WALLJUMP | APROP_WallJump |  | Seconds jumps can only be triggered when the player is near a wall |
 | +WALLJUMPV2 | APROP_WallJumpV2 |  | Same as the above, but the player will be thrusted at a opposite direction of a wall instead of based on player input |
 | +DOUBLETAPJUMP | APROP_DoubleTapJump |  | Disable second jumps by pressing jump key and instead do a second jump by double tapping movement keys |
-| +RAMPJUMP | APROP_RampJump |  | By default first jumps will override vertical velocity. Using this flag will instead add jump velocity to whatever the player had at the moment, thus allowing much higher jumps when jumping off a ramp. Make sure to assign a sound to *rampjump alias or else rampjumps will be silent |
-| +SILENT | APROP_Silent |  | Disable all movement sounds such as footsteps, jumping, landing, crouch sliding and wall climbing |
+| +RAMPJUMP | APROP_RampJump |  | By default first jumps will override vertical velocity. Using this flag will instead add jump velocity to whatever the player had at the moment, thus allowing much higher jumps when jumping off a ramp. Make sure to assign a sound to `*rampjump` alias or else rampjumps will be silent |
 
 **Notes:**
 
