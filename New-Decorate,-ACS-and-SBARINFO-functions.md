@@ -50,3 +50,7 @@
 - `SetPredictableValue(int tid, int val_index, int value)` - set a value for client prediction. For details please read [Client predictable action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-action-assigned-ACS-scripts) page
 - `GetPredictableValue(int tid, int val_index)` - read the client predictable value. For details please read [Client predictable action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-action-assigned-ACS-scripts) page
 - `CheckSolidFooting(int tid, int threshold)` - tells if an actor is on ground, on another actor or in the air. The return values can be either `0 aka CSF_INAIR`, `1 aka CSF_SOLIDGROUND` or `2 aka CSF_SOLIDACTORS`.
+
+## New SBARINFO commands from Zandronum 3.1:
+- `IfSpectator [not] [dead]` - executes the following sub block if the local player is (not) a spectator. For additional complexity, it's possible to check if the player is also a dead spectator.
+- `IfSpying [not]` - executes the following sub block if the local player is (not) viewing another player's screen.
