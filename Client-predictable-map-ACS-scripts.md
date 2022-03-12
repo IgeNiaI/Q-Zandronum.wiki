@@ -1,0 +1,3 @@
+Some maps have ACS scripts that affect the player, like custom ACS jumppads or teleports. These scripts are not executed on client by default and because of that are affected by network latency. Q-Zandronum has a solution to that. If you call the function via `ACS_ExecuteWithResult`, it will execute on both server and client and even during client prediction. Starting with Q-Zandronum 1.3 that behaviour is disabled by default and has to be enabled via `compat_allowmoreclientsidefunctions` flag.
+
+Just like the action assignable ACS script, the map ACS scripts should not use the `delay()` function, because it will move the function out of client prediction.
