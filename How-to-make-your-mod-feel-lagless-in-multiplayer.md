@@ -35,7 +35,30 @@ If the rocket exploded during unlagged calculations, the server will send a sign
 | `FPF_SKIPOWNER`<br>`SXF_SKIPOWNER`<br>`CMF_SKIPOWNER` | `A_FireCustomMissile`<br>`A_SpawnItemEx`<br>`A_CustomMissile` | The server will not send data about the spawned actor to the shooter's client, so the client will still have it's `clientside` actor. Keep in mind that in this case the `clientside` actor will not be synched with the server. |
 | `FPF_FORCESERVERSIDE`<br>`SXF_FORCESERVERSIDE`<br>`CMF_FORCESERVERSIDE` | `A_FireCustomMissile`<br>`A_SpawnItemEx`<br>`A_CustomMissile` | The actor will only spawn on the server and then replicate to clients. The shooter client will not try to predict spawn this actor at all. |
 
-## Synchronizing random
+## Net ID changes
+When a server spawns an actor and wants to replicate it to clients, it gives the actor a so called "Net ID". Later on, when the servers wants to send an update about that actor, for example, when it changes position, the server says "The actor with this Net ID is now at this position".
+
+In Q-Zandronum 1.3 clients have more freedom to spawn actors on their own. Because of that it needs a mechanism to synchronize client spawned actors with their server spawned counterparts. Now, each client has a pool of Net IDs that is bound to this client. When the client spawns an actor that should be in sync with server, it gives the actor a Net ID from that pool, and the server does the same. Then, when a command from the server arrives, the command will contain that Net ID and the client will simply replace the actor with that Net ID with the server one.
+
+Each player has a pool size of 1000 Net IDs, and actors receive Net IDs in incremental order. That said, if the player 1 spawns an actor, it will receive a Net ID of 1. The next actor's Net ID will be 2, then 3 and so on, up to 1000, and then it will go back to 1 and start again. Player 2's IDs will start with 1001, then 1002 and so on. If the actor spawn is not triggered by a player, then the actor's Net ID will be outside all player's pool, starting with 65000 and going up.
+
+You can use the `sv_showspawnnames` cvar on both server and client to see what Net IDs they give to the actors they spawn. You can also use `cl_showspawnnames` cvar on client to see what actors the server tells it to spawn and what Net IDs they have.
+
+## Unlagging your mod
+
+### General tips
+Most actors can belong to one of these categories:
+* 1) Gameplay actors (player pawns, monsters, projectiles, inventory items) that affect the world. You want these actors to stay in sync with the server. The server unlags and syncronizes actors by default as long as the `compat_allowmoreclientsidefunctions` cvar is `true`. You don't need to do anything here.
+* 2) Effect actors (exploding projectile particles, other special effects) that are simply there for fancy graphics and don't affect the world directly. These actors don't have to stay in sync with the server, so you can safely spawn them using the combination of `NOUNLAGGED` and `SKIPOWNER` flags inside the function that spawns is. Then, you can also use the `+SERVERNETID` actor flag to not use a Net ID from player's pool for this actor. This all will greatly reduce the probability of a desync.
+* 3) Actors that shouldn't be predicted by clients. For example, an actor that spawns, deals damage in an area, and disappears. The damage is always calculated on server, so clients don't have to worry about this actor. You can use the `FORCESERVERSIDE` function flag to prevent clients from spawning it completely.
+
+### Client predictable map ACS scripts
+Please go to [Client predictable map ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-map-ACS-scripts) page for details.
+
+### Client predictable Action Assigned ACS scripts
+Please go to [Action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Action-assigned-ACS-scripts-(1.3)) page for details.
+
+### Synchronizing random
 There is one big problem that appears when a client tries to predict it's actions. That is `random`, or in particular random number generation on client not being in sync with the server. In case of client prediction that can result in clientside rocket spawning at a different angle than a serverside one, which can lead to a very non-smooth gameplay.
 
 Luckily, there is a solution to that too. Q-Zandronum 1.3 introduces `random synchronization per actor`, or `actor random` in short, or `arandom` in very short. So the `random()`, `random2()` and `frandom()` Decorate functions now have synchronized counterparts called `arandom()`, `arandom2()` and `afrandom()` respectively.
@@ -43,7 +66,7 @@ Luckily, there is a solution to that too. Q-Zandronum 1.3 introduces `random syn
 From the modders perspective, everything is quite simple. Just replace the `random()` functions with `arandom()` where it makes sense, like this:
 `A_FireCustomMissile("ExampleProjectile", arandom(-2, 2), true, 0, 0, 0, arandom(-2, 2))`.
 
-## UnlaggedActor
+### UnlaggedActor
 The server unlagged feature is only applied to players. That is intentional for performance reasons, because doom maps can have thousands of monsters and hundreds of active projectiles. Q-Zandronum 1.3 introduces an `UnlaggedActor` for cases when you want non-player actors to be unlagged too. To use it, you need to make your actors inherit from `UnlaggedActor` like below:
 ```
 ACTOR ExampleActor : UnlaggedActor
@@ -52,17 +75,14 @@ ACTOR ExampleActor : UnlaggedActor
 }
 ```
 
-With this the actor will be processed during server unlagged just like the players are. This feature is useful, for example, to make shootable projectiles that players can shoot no matter how bad their ping is.
+With this the actor will be processed during server unlagged just like the players are. This feature is useful, for example, to make shootable projectiles that players can shoot no matter how bad their ping is. You can make unlagged monsters as well, but keep in mind that too many unlagged actors slow down server performance.
 
 Also, if an unlagged actor dies during unlagged calculations, it's position will not be restored to current position, so that it's death state is processed where it died. There is an additional related actor flag called `+NOUNLAGRESTOREONWOUND`. With this flag, the actor will not be restored to it's current position if it entered the `Wound` state.
 
-## Client predictable Action Assigned ACS scripts
-Please go to [Action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Action-assigned-ACS-scripts-(1.3)) page for details about what it is.
+### Dealing with desyncs
+If you shoot a projectile and suddenly see two projectiles instead of one, then you probably have a desync. That happens when the client spawned a projectile with certain Net ID, but the server assigned a different Net ID to that projectile. Then, when a server command about it arrived to the client, it did not replace it's projectile with the server one, but spawned a new one alongside it.
 
-## Client predictable map ACS scripts
-Some maps have ACS scripts that affect the player, like custom ACS jumppads or teleports. These scripts are not executed on client by default and because of that are affected by network latency. Q-Zandronum has a solution to that. If you call the function via `ACS_ExecuteWithResult`, it will execute on both server and client and even during client prediction. Starting with Q-Zandronum 1.3 that behaviour is disabled by default and has to be enabled via `compat_allowmoreclientsidefunctions` flag.
-
-Just like the action assignable ACS script, the map ACS scripts should not use the `delay()` function, because it will move the function out of client prediction.
+To resolve that issue you need to make sure that whenever a player shoots or does something else the server and client spawn the same actors, in same order and with same Net IDs. You can use the `sv_showspawnnames` cvar on both server and client to see what actors they spawn and what are their Net IDs.
 
 ## New flags and function parameters
 | Function | Function parameters | Description |
@@ -75,23 +95,34 @@ Just like the action assignable ACS script, the map ACS scripts should not use t
 |---|---|---|
 | `FPF_NOUNLAGGED`<br>`SXF_NOUNLAGGED`<br>`CMF_NOUNLAGGED` | `A_FireCustomMissile`<br>`A_SpawnItemEx`<br>`A_CustomMissile` | The server will not run unlagged calculations for the spawned actor, so the actor will spawn with no latency compensation. |
 | `FPF_SKIPOWNER`<br>`SXF_SKIPOWNER`<br>`CMF_SKIPOWNER` | `A_FireCustomMissile`<br>`A_SpawnItemEx`<br>`A_CustomMissile` | The server will not send data about the spawned actor to the shooter's client, so the client will still have it's `clientside` actor. Keep in mind that in this case the `clientside` actor will not be synched with the server. |
-| `RGF_DONTUPDATECLIENT`<br>`GIF_DONTUPDATECLIENT`<br>`TIF_DONTUPDATECLIENT` | <img width=1000/>`A_RadiusGive`<br>`A_GiveInventory` and `A_GiveToTarget`<br>`A_TakeInventory` and `A_TakeFromTarget`<br><img width=1000/> | The server will not send data about the spawned actor to the shooter's client, so the client will still have it's `clientside` actor. Keep in mind that in this case the `clientside` actor will not be synched with the server. |
+| `RGF_SKIPOWNER`<br>`GIF_SKIPOWNER`<br>`TIF_SKIPOWNER` | <img width=1000/>`A_RadiusGive`<br>`A_GiveInventory` and `A_GiveToTarget`<br>`A_TakeInventory` and `A_TakeFromTarget`<br><img width=1000/> | The server will not send data about the spawned actor to the shooter's client, so the client will still have it's `clientside` actor. Keep in mind that in this case the `clientside` actor will not be synched with the server. |
 | `FPF_FORCESERVERSIDE`<br>`SXF_FORCESERVERSIDE`<br>`CMF_FORCESERVERSIDE` | `A_FireCustomMissile`<br>`A_SpawnItemEx`<br>`A_CustomMissile` | The actor will only spawn on the server and then replicate to clients. The shooter client will not try to predict spawn this actor at all. |
 | `RGF_FORCESERVERSIDE`<br>`GIF_FORCESERVERSIDE`<br>`TIF_FORCESERVERSIDE` | `A_RadiusGive`<br>`A_GiveInventory` and `A_GiveToTarget`<br>`A_TakeInventory` and `A_TakeFromTarget` | The item will only be spawned and put in the inventory on server and then replicated to client. The client will not try to predict spawn this item at all. |
 
 | Actor flag | Description |
 |---|---|
 | `+NOUNLAGRESTOREONWOUND` | Please refer to [UnlaggedActor](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer#unlaggedactor) for details |
+| `+SERVERNETID` | The actor with this flag will not receive a Net ID from player's pool and instead will get a Net ID from server's pool. |
 
-## Doom, Heretic, Hexen and Strife weapons are now unlagged!
-It's as simple as the title says! Just set the `compat_allowmoreclientsidefunctions` to `true` and play!
-
-## List of functions that are can now execute on clients
+### List of Decorate functions that are can now execute on clients
 Please note that the below functions only execute on clients when the `compat_allowmoreclientsidefunctions` cvar is `ON`
 
 `A_Jump`, `A_JumpIf`, `A_JumpIfTargetLOS`, `A_JumpIfHealthLower`, `A_JumpIfCloser`, `A_JumpIfInventory`, `A_JumpIfInTargetInventory`, `A_GiveInventory`, `A_GiveToTarget`, `A_TakeInventory`, `A_TakeFromTarget`, `A_DropInventory`, `A_RadiusGive`, `A_ChangeFlag`, `A_FireCustomMissile`, `A_CustomMissile`, `A_CustomMeleeAttack`, `A_CustomComboAttack`, `A_CustomRailgun`, `A_MonsterRail`, `A_RailAttack`, `A_CustomPunch`, `A_BulletAttack`, `A_CustomBulletAttack`, `A_MeleeAttack`, `A_MissileAttack`, `A_ComboAttack`, `A_BasicAttack`, `A_ThrowGrenade`, `A_Explode`, `A_RadiusThrust`, `A_Detonate`, `A_SpawnItem`, `A_SpawnItemEx`, `A_Teleport`, `A_ChangeVelocity`, `A_ScaleVelocity`, `A_SetScale`, `A_Countdown`, `A_PlaySound`, `A_PlaySoundEx`, `A_StopSound`, `A_StopSoundEx`, `A_FadeIn`, `A_FadeOut`, `A_FadeTo`, `A_SetBlend`, `A_Recoil`, `A_Unblock`, `ACS_NamedExecute`, `ACS_NamedLockedExecute`, `ACS_NamedLockedExecuteDoor`, `ACS_NamedExecuteWithResult`, `ACS_NamedExecuteAlways`, `A_Chase`, `A_FastChase`, `A_VileChase`, `A_ExtChase`, `A_FaceTarget`, `A_FaceMaster`, `A_FaceTracer`, `A_RaiseMaster`, `A_RaiseChildren`, `A_RaiseSiblings`, `A_Raise`, `A_Respawn`, `A_Wander`, `A_MonsterRefire`, `A_GetHurt`, `A_BossDeath`, `A_Warp`, `A_Tracer`, `A_Fire`, `A_Die`
 
-## ACS Functions changes
-When the `compat_allowmoreclientsidefunctions` cvar is ON, the ACS functions listed below are no longer automatically replicated from server to client. To fix this in your mod, you need to call it inside a `clientside` function as well as on the server.
+## New ACS functions
+* Please make sure to read [Modding prerequisites](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-prerequisites) page in order to use new ACS functions listed below.
 
-`FadeTo`, `FadeRange`
+| Function | Description |
+|---|---|
+| `int GetNetworkState()` | Tells whether this is a single player game, a single player botmatch, a multi player client or a multi player server. Possible returns are `NETSTATE_SINGLE`, `NETSTATE_SINGLE_MULTIPLAYER`, `NETSTATE_CLIENT`, `NETSTATE_SERVER`. |
+| `void SetNetworkReplicationFlags(int)` | This is the ACS counterpart to the Decorate `NOUNLAGGED`, `SKIPOWNER` and `FORCESERVERSIDE` flags listed above. Possible values are `NETREP_NOUNLAGGED`, `NETREP_SKIPOWNER` and `NETREP_FORCESERVERSIDE`. You can combine them using the `|` operator or send 0 if you don't want any of the above flags be active. By default the network flags are set to `NETREP_FORCESERVERSIDE`. It is recommended  to restore default behavior using `SetNetworkReplicationFlags(NETREP_FORCESERVERSIDE)` after every use of that function to avoid unpredictable behavior. |
+| `int UnlaggedReconcile()` | This function exposes the [Server Unlagged](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer#server-unlagged) functionality to ACS scripts. The function will reconcile all players except for activator and all unlagged actors back to where they were based on the activator's ping. **Make sure to run `UnlaggedRestore()` on the very same tick or else it will break the game!** The function returns the number on ticks it went back for. |
+| `void UnlaggedRestore()` | Restores the reconciled players and actors positions to where they were before using `UnlaggedReconcile()`. |
+
+* Unlike the Decorate functions, the ACS functions can be executed on clients regardless of the `compat_allowmoreclientsidefunctions` flag. However, they will not run clientside prediction without that flag being ON.
+
+### List of ACS functions affected by "SetNetworkReplicationFlags()"
+`GiveInventory`, `GiveActorInventory`, `TakeInventory`, `TakeActorInventory`, `HudMessage`, `HudMessageBold`, `FadeTo`, `FadeRange`
+
+## Doom, Heretic, Hexen and Strife weapons are unlagged out of the box!
+It's as simple as the title says! Just set the `compat_allowmoreclientsidefunctions` to `true` and play!
