@@ -122,7 +122,7 @@ Please note that the below functions only execute on clients when the `compat_al
 * Unlike the Decorate functions, the ACS functions can be executed on clients regardless of the `compat_allowmoreclientsidefunctions` flag. However, they will not run clientside prediction without that flag being ON.
 
 ### List of ACS functions affected by "SetNetworkReplicationFlags()"
-`GiveInventory`, `GiveActorInventory`, `TakeInventory`, `TakeActorInventory`, `HudMessage`, `HudMessageBold`, `FadeTo`, `FadeRange`
+`GiveInventory`, `GiveActorInventory`, `TakeInventory`, `TakeActorInventory`, `SetActorProperty`, `SetWeapon`, `HudMessage`, `HudMessageBold`, `FadeTo`, `FadeRange`
 
 ## Doom, Heretic, Hexen and Strife weapons are unlagged out of the box!
 It's as simple as the title says! Just set the `compat_allowmoreclientsidefunctions` to `true` and play!
