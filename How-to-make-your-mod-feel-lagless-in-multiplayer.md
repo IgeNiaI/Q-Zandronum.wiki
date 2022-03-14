@@ -124,5 +124,5 @@ Please note that the below functions only execute on clients when the `compat_al
 ### List of ACS functions affected by "SetNetworkReplicationFlags()"
 `GiveInventory`, `GiveActorInventory`, `TakeInventory`, `TakeActorInventory`, `SetActorProperty`, `SetWeapon`, `HudMessage`, `HudMessageBold`, `FadeTo`, `FadeRange`
 
-## Doom, Heretic, Hexen and Strife weapons are unlagged out of the box!
+## Default Doom, Heretic, Hexen and Strife weapons are unlagged out of the box!
 It's as simple as the title says! Just set the `compat_allowmoreclientsidefunctions` to `true` and play!
