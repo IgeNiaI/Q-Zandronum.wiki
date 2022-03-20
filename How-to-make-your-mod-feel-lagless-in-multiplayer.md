@@ -77,7 +77,7 @@ ACTOR ExampleActor : UnlaggedActor
 
 With this the actor will be processed during server unlagged just like the players are. This feature is useful, for example, to make shootable projectiles that players can shoot no matter how bad their ping is. You can make unlagged monsters as well, but keep in mind that too many unlagged actors slow down server performance.
 
-Also, if an unlagged actor dies during unlagged calculations, it's position will not be restored to current position, so that it's death state is processed where it died. There is an additional related actor flag called `+NOUNLAGRESTOREONWOUND`. With this flag, the actor will not be restored to it's current position if it entered the `Wound` state.
+Also, if an unlagged actor dies during unlagged calculations, it's position will not be restored to current position, so that it's death state is processed where it died.
 
 ### Dealing with desyncs
 If you shoot a projectile and suddenly see two projectiles instead of one, then you probably have a desync. That happens when the client spawned a projectile with certain Net ID, but the server assigned a different Net ID to that projectile. Then, when a server command about it arrived to the client, it did not replace it's projectile with the server one, but spawned a new one alongside it.
@@ -101,7 +101,6 @@ To resolve that issue you need to make sure that whenever a player shoots or doe
 
 | Actor flag | Description |
 |---|---|
-| `+NOUNLAGRESTOREONWOUND` | Please refer to [UnlaggedActor](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer#unlaggedactor) for details |
 | `+SERVERNETID` | The actor with this flag will not receive a Net ID from player's pool and instead will get a Net ID from server's pool. |
 
 ### List of Decorate functions that are can now execute on clients
