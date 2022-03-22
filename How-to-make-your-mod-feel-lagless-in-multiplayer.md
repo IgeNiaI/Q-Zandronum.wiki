@@ -116,13 +116,13 @@ Please note that the below functions only execute on clients when the `compat_al
 | Function | Description |
 |---|---|
 | `int GetNetworkState()` | Tells whether this is a single player game, a single player botmatch, a multi player client or a multi player server. Possible returns are `NETSTATE_SINGLE`, `NETSTATE_SINGLE_MULTIPLAYER`, `NETSTATE_CLIENT`, `NETSTATE_SERVER`. |
-| `void SetNetworkReplicationFlags(int)` | This is the ACS counterpart to the Decorate `NOUNLAGGED`, `SKIPOWNER` and `FORCESERVERSIDE` flags listed above. Possible values are `NETREP_NOUNLAGGED`, `NETREP_UNLAGDEATHSTATE`, `NETREP_SKIPOWNER` and `NETREP_FORCESERVERSIDE`. You can combine them using the `|` operator or send 0 if you don't want any of the above flags to be active. By default the network flags are set to `NETREP_FORCESERVERSIDE`. It is recommended to restore default behavior using `SetNetworkReplicationFlags(NETREP_FORCESERVERSIDE)` after every use of that function to avoid unpredictable behavior. |
+| `void SetNetworkReplicationFlags(int)` | This is the ACS counterpart to the Decorate `NOUNLAGGED`, `UNLAGDEATHSTATE`, `SKIPOWNER` and `FORCESERVERSIDE` flags listed above. Possible values are `NETREP_NOUNLAGGED`, `NETREP_UNLAGDEATHSTATE`, `NETREP_SKIPOWNER` and `NETREP_FORCESERVERSIDE`. You can combine them using the `|` operator or send 0 if you don't want any of the above flags to be active. By default the network flags are set to `NETREP_FORCESERVERSIDE`. It is recommended to restore default behavior using `SetNetworkReplicationFlags(NETREP_FORCESERVERSIDE)` after every use of that function to avoid unpredictable behavior. |
 | `int UnlaggedReconcile()` | This function exposes the [Server Unlagged](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer#server-unlagged) functionality to ACS scripts. The function will reconcile all players except for activator and all unlagged actors back to where they were based on the activator's ping. **Make sure to run `UnlaggedRestore()` on the very same tick or else it will break the game!** The function returns the number on ticks it went back for. |
 | `void UnlaggedRestore()` | Restores the reconciled players and actors positions to where they were before using `UnlaggedReconcile()`. |
 
 * Unlike the Decorate functions, the ACS functions can be executed on clients regardless of the `compat_allowmoreclientsidefunctions` flag. However, they will not run clientside prediction without that flag being ON.
 
-### List of ACS functions affected by certain flags
+### List of ACS functions affected by NETREP flags
 | NETREP flag | Functions |
 |---|---|
 | `NETREP_NOUNLAGGED` | `Thing_Projectile`, `Thing_Projectile2`, `SpawnProjectile` |
