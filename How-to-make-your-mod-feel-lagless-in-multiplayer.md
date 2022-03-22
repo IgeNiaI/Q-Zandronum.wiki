@@ -32,6 +32,7 @@ If the rocket exploded during unlagged calculations, the server will send a sign
 | New flag name | Function | Effect |
 |---|---|---|
 | `FPF_NOUNLAGGED`<br>`SXF_NOUNLAGGED`<br>`CMF_NOUNLAGGED` | `A_FireCustomMissile`<br>`A_SpawnItemEx`<br>`A_CustomMissile` | The server will not run unlagged calculations for the spawned actor, so the actor will spawn with no latency compensation. |
+| `FPF_UNLAGDEATHSTATE`<br>`CMF_UNLAGDEATHSTATE` | `A_FireCustomMissile`<br>`A_CustomMissile` | By default, the server stops unlagging if a missile enters it's `Death` state so that the missile could play it's death animation fully. This flag will make it unlag death state as well. |
 | `FPF_SKIPOWNER`<br>`SXF_SKIPOWNER`<br>`CMF_SKIPOWNER` | `A_FireCustomMissile`<br>`A_SpawnItemEx`<br>`A_CustomMissile` | The server will not send data about the spawned actor to the shooter's client, so the client will still have it's `clientside` actor. Keep in mind that in this case the `clientside` actor will not be synched with the server. |
 | `FPF_FORCESERVERSIDE`<br>`SXF_FORCESERVERSIDE`<br>`CMF_FORCESERVERSIDE` | `A_FireCustomMissile`<br>`A_SpawnItemEx`<br>`A_CustomMissile` | The actor will only spawn on the server and then replicate to clients. The shooter client will not try to predict spawn this actor at all. |
 
@@ -94,6 +95,7 @@ To resolve that issue you need to make sure that whenever a player shoots or doe
 | New flag name | Function | Effect |
 |---|---|---|
 | `FPF_NOUNLAGGED`<br>`SXF_NOUNLAGGED`<br>`CMF_NOUNLAGGED` | `A_FireCustomMissile`<br>`A_SpawnItemEx`<br>`A_CustomMissile` | The server will not run unlagged calculations for the spawned actor, so the actor will spawn with no latency compensation. |
+| `FPF_UNLAGDEATHSTATE`<br>`CMF_UNLAGDEATHSTATE` | `A_FireCustomMissile`<br>`A_CustomMissile` | By default, the server stops unlagging if a missile enters it's `Death` state so that the missile could play it's death animation fully. This flag will make it unlag death state as well. |
 | `FPF_SKIPOWNER`<br>`SXF_SKIPOWNER`<br>`CMF_SKIPOWNER` | `A_FireCustomMissile`<br>`A_SpawnItemEx`<br>`A_CustomMissile` | The server will not send data about the spawned actor to the shooter's client, so the client will still have it's `clientside` actor. Keep in mind that in this case the `clientside` actor will not be synched with the server. |
 | `RGF_SKIPOWNER`<br>`GIF_SKIPOWNER`<br>`TIF_SKIPOWNER` | <img width=1000/>`A_RadiusGive`<br>`A_GiveInventory` and `A_GiveToTarget`<br>`A_TakeInventory` and `A_TakeFromTarget`<br><img width=1000/> | The server will not send data about the spawned actor to the shooter's client, so the client will still have it's `clientside` actor. Keep in mind that in this case the `clientside` actor will not be synched with the server. |
 | `FPF_FORCESERVERSIDE`<br>`SXF_FORCESERVERSIDE`<br>`CMF_FORCESERVERSIDE` | `A_FireCustomMissile`<br>`A_SpawnItemEx`<br>`A_CustomMissile` | The actor will only spawn on the server and then replicate to clients. The shooter client will not try to predict spawn this actor at all. |
@@ -114,14 +116,19 @@ Please note that the below functions only execute on clients when the `compat_al
 | Function | Description |
 |---|---|
 | `int GetNetworkState()` | Tells whether this is a single player game, a single player botmatch, a multi player client or a multi player server. Possible returns are `NETSTATE_SINGLE`, `NETSTATE_SINGLE_MULTIPLAYER`, `NETSTATE_CLIENT`, `NETSTATE_SERVER`. |
-| `void SetNetworkReplicationFlags(int)` | This is the ACS counterpart to the Decorate `NOUNLAGGED`, `SKIPOWNER` and `FORCESERVERSIDE` flags listed above. Possible values are `NETREP_NOUNLAGGED`, `NETREP_SKIPOWNER` and `NETREP_FORCESERVERSIDE`. You can combine them using the `|` operator or send 0 if you don't want any of the above flags be active. By default the network flags are set to `NETREP_FORCESERVERSIDE`. It is recommended  to restore default behavior using `SetNetworkReplicationFlags(NETREP_FORCESERVERSIDE)` after every use of that function to avoid unpredictable behavior. |
+| `void SetNetworkReplicationFlags(int)` | This is the ACS counterpart to the Decorate `NOUNLAGGED`, `SKIPOWNER` and `FORCESERVERSIDE` flags listed above. Possible values are `NETREP_NOUNLAGGED`, `NETREP_UNLAGDEATHSTATE`, `NETREP_SKIPOWNER` and `NETREP_FORCESERVERSIDE`. You can combine them using the `|` operator or send 0 if you don't want any of the above flags to be active. By default the network flags are set to `NETREP_FORCESERVERSIDE`. It is recommended to restore default behavior using `SetNetworkReplicationFlags(NETREP_FORCESERVERSIDE)` after every use of that function to avoid unpredictable behavior. |
 | `int UnlaggedReconcile()` | This function exposes the [Server Unlagged](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer#server-unlagged) functionality to ACS scripts. The function will reconcile all players except for activator and all unlagged actors back to where they were based on the activator's ping. **Make sure to run `UnlaggedRestore()` on the very same tick or else it will break the game!** The function returns the number on ticks it went back for. |
 | `void UnlaggedRestore()` | Restores the reconciled players and actors positions to where they were before using `UnlaggedReconcile()`. |
 
 * Unlike the Decorate functions, the ACS functions can be executed on clients regardless of the `compat_allowmoreclientsidefunctions` flag. However, they will not run clientside prediction without that flag being ON.
 
-### List of ACS functions affected by "SetNetworkReplicationFlags()"
-`GiveInventory`, `GiveActorInventory`, `TakeInventory`, `TakeActorInventory`, `SetActorProperty`, `SetWeapon`, `HudMessage`, `HudMessageBold`, `FadeTo`, `FadeRange`
+### List of ACS functions affected by certain flags
+| NETREP flag | Functions |
+|---|---|
+| `NETREP_NOUNLAGGED` | `Thing_Projectile`, `Thing_Projectile2`, `SpawnProjectile` |
+| `NETREP_UNLAGDEATHSTATE` | `Thing_Projectile`, `Thing_Projectile2`, `SpawnProjectile` |
+| `NETREP_SKIPOWNER` | `Thing_Projectile`, `Thing_Projectile2`, `SpawnProjectile`, `GiveInventory`, `GiveActorInventory`, `TakeInventory`, `TakeActorInventory`, `SetActorProperty`, `SetWeapon`, `HudMessage`, `HudMessageBold`, `FadeTo`, `FadeRange` |
+| `NETREP_FORCESERVERSIDE` | `GiveInventory`, `GiveActorInventory`, `TakeInventory`, `TakeActorInventory`, `SetActorProperty`, `SetWeapon`, `FadeTo`, `FadeRange` |
 
 ## Default Doom, Heretic, Hexen and Strife weapons are unlagged out of the box!
 It's as simple as the title says! Just set the `compat_allowmoreclientsidefunctions` to `true` and play!
