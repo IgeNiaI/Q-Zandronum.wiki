@@ -1,3 +1,5 @@
+* Please make sure to read [Modding prerequisites](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-prerequisites) page in order to use new ACS properties listed below
+
 ## Introduction
 As we all know, playing with or against other players is fun. But multiplayer also brings network related issues that you won't face when playing alone. Those issues are `network latency` (e.g. a time it takes for signal to go from server/client to client/server and back, also known as `ping`) and `packet loss` (e.g. when a command sent from server/client to client/server is lost). Luckily, there are ways to partially negate these issues and make multiplayer gameplay smoother.
 
