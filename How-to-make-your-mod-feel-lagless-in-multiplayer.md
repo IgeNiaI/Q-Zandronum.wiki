@@ -129,7 +129,7 @@ Please note that the below functions only execute on clients when the `compat_al
 |---|---|
 | `NETREP_NOUNLAGGED` | `Thing_Projectile`, `Thing_Projectile2`, `SpawnProjectile` |
 | `NETREP_UNLAGDEATHSTATE` | `Thing_Projectile`, `Thing_Projectile2`, `SpawnProjectile` |
-| `NETREP_SKIPOWNER` | `Thing_Projectile`, `Thing_Projectile2`, `SpawnProjectile`, `GiveInventory`, `GiveActorInventory`, `TakeInventory`, `TakeActorInventory`, `ThrustThing`, `ThrustThingZ`, `Thing_Stop`, `SetActorAngle`, `ChangeActorAngle`, `SetActorPitch`, `ChangeActorPitch`, `SetActorPosition`, `SetActorProperty`, `SetWeapon`, `HudMessage`, `HudMessageBold`, `FadeTo`, `FadeRange` |
+| `NETREP_SKIPOWNER` | `Spawn`, `SpawnDirect`, `SpawnSpot`, `SpawnSpotDirect`, `SpawnSpotFacing`, `SpawnForced`, `SpawnSpotForced`, `SpawnSpotFacingForced`, `Thing_Projectile`, `Thing_Projectile2`, `SpawnProjectile`, `GiveInventory`, `GiveActorInventory`, `TakeInventory`, `TakeActorInventory`, `ThrustThing`, `ThrustThingZ`, `Thing_Stop`, `SetActorAngle`, `ChangeActorAngle`, `SetActorPitch`, `ChangeActorPitch`, `SetActorPosition`, `SetActorProperty`, `SetWeapon`, `HudMessage`, `HudMessageBold`, `FadeTo`, `FadeRange` |
 
 ## Default Doom, Heretic, Hexen and Strife weapons are unlagged out of the box!
 It's as simple as the title says! Just set the `compat_allowmoreclientsidefunctions` to `true` and play!
