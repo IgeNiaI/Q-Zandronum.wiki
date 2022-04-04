@@ -70,7 +70,8 @@ There is also a way to use actor random when calling the `random()`, `random2()`
 In order to debug the random synchronization, you need to use a new `sv_showactorrandom` cvar. It will print the actor name, the function that used Random, and the debug value. You need to set `sv_showactorrandom 1` on both server and client and make sure the debug values are the same for all actors you want to stay synchronized.
 
 ### List of Decorate and ACS functions that utilize Actor Random
-`A_BulletAttack`, `A_Jump`, `A_CustomBulletAttack`, `A_CustomFireBullets`, `A_CustomPunch`, `A_RailAttack`, `A_CustomRailgun`, `A_SpawnItemEx`, `A_ThrowGrenade`, `Thing_Projectile`, `A_FireCustomMissile`, ``
+`A_BulletAttack`, `A_Jump`, `A_CustomBulletAttack`, `A_CustomFireBullets`, `A_CustomPunch`, `A_RailAttack`, `A_CustomRailgun`, `A_SpawnItemEx`, `A_ThrowGrenade`, `Thing_Projectile`, `A_FireCustomMissile`
+
 When using `sv_showactorrandom` you may also see the engine mentioning internal functions like `P_CheckMissileSpawn` or `P_SpawnPlayerMissile`. Those functions are called internally by Decorate and ACS functions that spawn actors, like `A_FireCustomMissile`. So you need to look for those Decorate functions when debugging your mod instead of the internal ones.
 
 ## UnlaggedActor
