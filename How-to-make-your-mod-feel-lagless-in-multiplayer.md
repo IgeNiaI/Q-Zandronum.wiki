@@ -128,7 +128,7 @@ Please note that the below functions only execute on clients when the `compat_al
 | `void UnlaggedRestore()` | Restores the reconciled players and actors positions to where they were before using `UnlaggedReconcile()`. |
 
 * Unlike the Decorate functions, the ACS functions can be executed on clients regardless of the `compat_allowmoreclientsidefunctions` flag. However, they will not run clientside prediction without that flag being ON.
-* When using `compat_allowmoreclientsidefunctions`, the `PlaySound()` and `PlayActorSound()` functions don't play sound for the player that called this function, if it is executed on server side. To work around that you have to call the function on client as well.
+* When using `compat_allowmoreclientsidefunctions`, the `PlaySound()`, `PlayActorSound()` and `StopSound()` functions don't replicate to the player that called this function, if it is executed on server side. To work around that you have to call the function on client as well.
 
 ## List of ACS functions affected by NETREP flags
 | NETREP flag | Functions |
