@@ -126,6 +126,8 @@ Please note that the below functions only execute on clients when the `compat_al
 
 # New ACS functions
 * Please make sure to read [Modding prerequisites](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-prerequisites) page in order to use new ACS functions listed below.
+* Unlike the Decorate functions, the ACS functions can be executed on clients regardless of the `compat_allowmoreclientsidefunctions` flag. However, they will not run clientside prediction without that flag being ON.
+* When using `compat_allowmoreclientsidefunctions`, the `PlaySound()`, `PlayActorSound()` and `StopSound()` functions don't replicate to the player that called this function, if it is executed on server side. To work around that you have to call the function on client as well.
 
 | Function | Description |
 |---|---|
@@ -133,9 +135,6 @@ Please note that the below functions only execute on clients when the `compat_al
 | `void SetNetworkReplicationFlags(int)` | This is the ACS counterpart to the Decorate `NOUNLAGGED`, `UNLAGDEATH`, `SKIPOWNER` and `FORCESERVERSIDE` flags listed above. Possible values are `NETREP_NOUNLAGGED`, `NETREP_UNLAGDEATH` and `NETREP_SKIPOWNER`. You can combine them using the `|` operator or send 0 if you don't want any of the above flags to be active. By default the network flags are set to `0`. It is recommended to restore default behavior using `SetNetworkReplicationFlags(0)` after every use of that function to avoid unpredictable behavior. |
 | `int UnlaggedReconcile()` | This function exposes the [Server Unlagged](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer#server-unlagged) functionality to ACS scripts. The function will reconcile all players except for activator and all unlagged actors back to where they were based on the activator's ping. **Make sure to run `UnlaggedRestore()` on the very same tick or else it will break the game!** The function returns the number on ticks it went back for. |
 | `void UnlaggedRestore()` | Restores the reconciled players and actors positions to where they were before using `UnlaggedReconcile()`. |
-
-* Unlike the Decorate functions, the ACS functions can be executed on clients regardless of the `compat_allowmoreclientsidefunctions` flag. However, they will not run clientside prediction without that flag being ON.
-* When using `compat_allowmoreclientsidefunctions`, the `PlaySound()`, `PlayActorSound()` and `StopSound()` functions don't replicate to the player that called this function, if it is executed on server side. To work around that you have to call the function on client as well.
 
 ## List of ACS functions affected by NETREP flags
 | NETREP flag | Functions |
