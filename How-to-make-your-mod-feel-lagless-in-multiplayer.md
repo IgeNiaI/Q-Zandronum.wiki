@@ -87,6 +87,15 @@ With this the actor will be processed during server unlagged just like the playe
 
 Also, if an `UnlaggedActor` dies during unlagged calculations, it's position will not be restored to current position, so that it's death state is processed where it died.
 
+## Unlagging ACS scripts
+Unlike Decorate actors, whose states are calculated and functions are executed on both server and client simultaneously, the ACS scripts can run on only server, only client or both. Thus, if you want to create an actor using ACS and you want the client to predict it and the server to unlag it's spawn, make sure to call the corresponding spawn function on both server and client.
+
+You can use a new `int GetNetworkState()` ACS function to tell whether the script runs in a single player game, a single player botmatch, a multi player client or a multi player server. Possible returns are `NETSTATE_SINGLE`, `NETSTATE_SINGLE_MULTIPLAYER`, `NETSTATE_CLIENT`, `NETSTATE_SERVER` respectively.
+
+You can call a new `void SetNetworkReplicationFlags(int)` function to achieve the same behavior you get in decorate when using `NOUNLAGGED`, `UNLAGDEATH` and `SKIPOWNER` flags. In ACS the values are `NETREP_NOUNLAGGED`, `NETREP_UNLAGDEATH` and `NETREP_SKIPOWNER` respectively. After spawning the actor it is highly advised to execute `SetNetworkReplicationFlags( 0 )` on the very same tick to reset default behavior, otherwise you might get unpredictable issues somewhere else in your ACS code.
+
+Use a new `int UnlaggedReconcile()` when you want to reconcile actors back in time to do some unlagged calculations in your ACS scripts. The function returns the number of ticks it went back. Make sure to run `void UnlaggedRestore()` on the very same tick to restore actors to their proper positions.
+
 ## Dealing with desyncs
 If you shoot a projectile and suddenly see two projectiles instead of one, then you probably have a desync. That happens when the client spawned a projectile with certain Net ID, but the server assigned a different Net ID to that projectile. Then, when a server command about it arrived to the client, it did not replace it's projectile with the server one, but spawned a new one alongside it.
 
