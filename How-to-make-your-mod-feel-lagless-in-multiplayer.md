@@ -72,7 +72,7 @@ In order to debug the random synchronization, you need to use a new `sv_showacto
 ### List of Decorate and ACS functions that utilize Actor Random
 `A_BulletAttack`, `A_Jump`, `A_CustomBulletAttack`, `A_CustomFireBullets`, `A_CustomPunch`, `A_RailAttack`, `A_CustomRailgun`, `A_SpawnItemEx`, `A_ThrowGrenade`, `Thing_Projectile`, `A_FireCustomMissile`
 
-When using `sv_showactorrandom` you may also see the engine mentioning internal functions like `P_CheckMissileSpawn` or `P_SpawnPlayerMissile`. Those functions are called internally by Decorate and ACS functions that spawn actors, like `A_FireCustomMissile`. So you need to look for those Decorate functions when debugging your mod instead of the internal ones.
+When using `sv_showactorrandom` you may also see the engine mentioning internal functions like `P_CheckMissileSpawn` or `P_SpawnPlayerMissile`. Those functions are called internally by Decorate and ACS functions that spawn actors, like `A_FireCustomMissile`. You need to look for such Decorate functions when debugging your mod instead of the internal ones.
 
 ## UnlaggedActor
 The server unlagged feature is only applied to players. That is intentional for performance reasons, because doom maps can have thousands of monsters and hundreds of active projectiles. Q-Zandronum 1.3 introduces an `UnlaggedActor` for cases when you want non-player actors to be unlagged too. To use it, you need to make your actors inherit from `UnlaggedActor` like below:
@@ -83,14 +83,21 @@ ACTOR ExampleActor : UnlaggedActor
 }
 ```
 
-With this the actor will be processed during server unlagged just like the players are. This feature is useful, for example, to make shootable projectiles that players can shoot no matter how bad their ping is. You can make unlagged monsters as well, but keep in mind that too many unlagged actors slow down server performance.
+With this the actor will be processed during server unlagged just like the players are. This feature is useful, for example, to make shootable projectiles that players can shoot no matter how bad their ping is. You can make unlagged monsters as well, but keep in mind that having too many unlagged actors will slow down server performance.
 
-Also, if an unlagged actor dies during unlagged calculations, it's position will not be restored to current position, so that it's death state is processed where it died.
+Also, if an `UnlaggedActor` dies during unlagged calculations, it's position will not be restored to current position, so that it's death state is processed where it died.
 
 ## Dealing with desyncs
 If you shoot a projectile and suddenly see two projectiles instead of one, then you probably have a desync. That happens when the client spawned a projectile with certain Net ID, but the server assigned a different Net ID to that projectile. Then, when a server command about it arrived to the client, it did not replace it's projectile with the server one, but spawned a new one alongside it.
 
 To resolve that issue you need to make sure that whenever a player shoots or does something else the server and client spawn the same actors, in same order and with same Net IDs. You can use the `sv_showspawnnames` cvar on both server and client to see what actors they spawn and what are their Net IDs.
+
+## Recap on unlagging the mod
+- Make sure all important actors have the same `Net ID` on both server and client. Use `sv_showspawnnames` on both server and client to see what net IDs they got. Mark effect actors as `clientside` and `+NONETID` so that they don't receive `Net ID` from player's pool to reduce a desync probability and simplify debugging.
+- Use `+SERVERNETID` when you want an actor to spawn both on server and client, but not receive a `Net ID` from player's pool.
+- Make sure random is synchronized. Use `sv_showactorrandom` on both server and client to see if their random is in sync. Also replace the `random()`, `random2()` and `frandom()` expressions with their synched counterparts `arandom()`, `arandom2()` and `afrandom()` everywhere where it matters.
+- Unlag custom character movement using [Action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Action-assigned-ACS-scripts-(1.3))
+- Unlag custom acs map scripts that affect player movement using [Client predictable map ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-map-ACS-scripts)
 
 # New flags and function parameters
 | Function | Function parameters | Description |
