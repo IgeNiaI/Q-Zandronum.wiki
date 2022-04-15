@@ -154,3 +154,5 @@ Please note that the below functions only execute on clients when the `compat_al
 
 # Default Doom, Heretic, Hexen and Strife weapons are unlagged out of the box!
 It's as simple as the title says! Just set the `compat_allowmoreclientsidefunctions` to `true` and play!
+
+* While Hexen weapons are unlagged, Hexen levels use ACS scripts a lot and need to be unlagged manually. Because of that, stuff like the initial poly door in the first level would not play sound when using `compat_allowmoreclientsidefunctions`.
