@@ -112,7 +112,7 @@ To resolve that issue you need to make sure that whenever a player shoots or doe
 | Function | Function parameters | Description |
 |---|---|---|
 | `A_GiveInventory` and `A_GiveToTarget` | `(string type [, int amount [, pointer giveto [, int flags]]])` | Extra `int flags` parameter was added. |
-| `A_PlaySound` | `[(sound whattoplay [, int slot [, double volume [, bool looping [, double attenuation [, bool local [, int ptr_activator]]]]]])]` | Extra `int ptr_activator` parameter was added. It is used to specify which player is responsible for making this sound, so that the client will do prediction properly. |
+| `A_PlaySound` | `[(sound whattoplay [, int slot [, double volume [, bool looping [, double attenuation [, int ptr_activator]]]]])]` | Extra `int ptr_activator` parameter was added. It is used to specify which player is responsible for making this sound, so that the client will do prediction properly. |
 | `A_StopSound` | `[(int slot) [, int ptr_activator]]` | Extra int `ptr_activator` parameter was added. It is used to specify which player is responsible for stopping a sound, so that the client will do prediction properly. |
 | `A_ChangeFlag` | `(string flagname, bool value [, int flags]`) | Extra `int flags` parameter was added. |
 | `A_ThrowGrenade` | `(string spawntype [float zheight [, float xyvel [, float zvel [, bool useammo [, int flags]]]]])` | Extra `int flags` parameter was added. |
