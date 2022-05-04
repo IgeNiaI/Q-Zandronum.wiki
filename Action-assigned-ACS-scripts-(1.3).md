@@ -92,7 +92,7 @@ So we need to execute this function on item pickup:
 SetPredictableValue(0, 1, 175);
 ```
 
-* **NOTE:** You can only store up to 5 predictable values, aka `0 <= value index <= 4`
+* **NOTE:** You can only store up to 20 predictable values, aka `0 <= value index <= 19`
 
 Now we need to update our jetpack script to use our fuel. The engine also tells us whether it is currently predicting or not. When it is predicting we only need to thrust the player, otherwise we need to thrust and lower fuel amount:
 ```
