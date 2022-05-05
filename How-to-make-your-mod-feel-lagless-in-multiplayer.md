@@ -48,6 +48,8 @@ Each player has a pool size of 1000 Net IDs, and actors receive Net IDs in incre
 
 You can use the `sv_showspawnnames` cvar on both server and client to see what Net IDs they give to the actors they spawn. You can also use `cl_showspawnnames` cvar on client to see what actors the server tells it to spawn and what Net IDs they have.
 
+* If the `sv_showspawnnames` value is `1`, the server console will print only actors that belong to a player. If the value is `2`, then the server console will print all actors with Net ID spawned by the server.
+
 # Unlagging your mod
 
 ## General tips
