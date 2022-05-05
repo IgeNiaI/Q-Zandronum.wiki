@@ -37,6 +37,7 @@ If the rocket exploded during unlagged calculations, the server will send a sign
 | `FPF_UNLAGDEATH`<br>`CMF_UNLAGDEATH`<br>`TGR_UNLAGDEATH`<br>`SXF_UNLAGDEATH` | `A_FireCustomMissile`<br>`A_CustomMissile`<br>`A_ThrowGrenade`<br>`A_SpawnItemEx` | By default, the server stops unlagging when an actor dies so that the actor could play it's death animation fully on clients. This flag will make it continue unlagging after the actor died. |
 | `FPF_SKIPOWNER`<br>`CMF_SKIPOWNER`<br>`TGR_SKIPOWNER`<br>`SXF_SKIPOWNER` | `A_FireCustomMissile`<br>`A_CustomMissile`<br>`A_ThrowGrenade`<br>`A_SpawnItemEx` | The server will not send data about the spawned actor to the shooter's client, so the client will still have it's `clientside` actor. Keep in mind that in this case the `clientside` actor will not be synched with the server. |
 | `FPF_FORCESERVERSIDE`<br>`CMF_FORCESERVERSIDE`<br>`TGR_FORCESERVERSIDE`<br>`SXF_FORCESERVERSIDE` | `A_FireCustomMissile`<br>`A_CustomMissile`<br>`A_ThrowGrenade`<br>`A_SpawnItemEx` | The actor will only spawn on the server and then replicate to clients. The shooter client will not try to predict spawn this actor at all. |
+| `JLOSF_SKIPOWNER` | `A_JumpIfTargetInLos` | The server will send position and frame update to this actor's owner. |
 
 # Net ID changes
 When a server spawns an actor and wants to replicate it to clients, it gives the actor a so called "Net ID". Later on, when the servers wants to send an update about that actor, for example, when it changes position, the server says "The actor with this Net ID is now at this position".
@@ -126,6 +127,7 @@ To resolve that issue you need to make sure that whenever a player shoots or doe
 | `WARPF_SKIPOWNER`<br>`CF_SKIPOWNER` | <img width=1000/>`A_Warp`<br>`A_ChangeFlag`<br><img width=1000/> | The server will not send data about the affected actor to the owner's client. |
 | `FPF_FORCESERVERSIDE`<br>`CMF_FORCESERVERSIDE`<br>`TGR_FORCESERVERSIDE`<br>`SXF_FORCESERVERSIDE` | `A_FireCustomMissile`<br>`A_CustomMissile`<br>`A_ThrowGrenade`<br>`A_SpawnItemEx` | The actor will only spawn on the server and then replicate to clients. The shooter client will not try to predict spawn this actor at all. |
 | `RGF_FORCESERVERSIDE`<br>`GIF_FORCESERVERSIDE`<br>`TIF_FORCESERVERSIDE` | `A_RadiusGive`<br>`A_GiveInventory` and `A_GiveToTarget`<br>`A_TakeInventory` and `A_TakeFromTarget` | The item will only be spawned and put in the inventory on server and then replicated to client. The client will not try to predict spawn this item at all. |
+| `JLOSF_SKIPOWNER` | `A_JumpIfTargetInLos` | The server will send position and frame update to this actor's owner. |
 
 | Actor flag | Description |
 |---|---|
