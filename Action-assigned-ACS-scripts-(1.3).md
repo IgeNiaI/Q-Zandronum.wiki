@@ -67,6 +67,7 @@ All possible actions are below:
 | "always" | 0 | Script will execute all the time, no matter what buttons the player presses |
 
 * **NOTE:** Make sure to not mark the action script as `NET` or `CLIENTSIDE`, cause that will break prediction.
+* **NOTE:** Keep in mind that action scripts are executed AFTER the engine calculated player movement.
 
 ## Client predictable
 
