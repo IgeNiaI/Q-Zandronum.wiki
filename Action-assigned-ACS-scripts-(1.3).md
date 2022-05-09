@@ -68,6 +68,7 @@ All possible actions are below:
 
 * **NOTE:** Make sure to not mark the action script as `NET` or `CLIENTSIDE`, cause that will break prediction.
 * **NOTE:** Keep in mind that action scripts are executed AFTER the engine calculated player movement.
+* **NOTE:** Keep in mind that action scripts are executed in the same order as above, aka "attack", then "altattack", then "reload" and so on.
 
 ## Client predictable
 
