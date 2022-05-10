@@ -20,10 +20,10 @@ Zandronum (and Q-Zandronum) already supports this for hitscan attacks. However, 
 # Q-Zandronum 1.3 changes
 Before 1.3, most Decorate functions would not execute on client at all, or will only do some very basic stuff like play a sound and leave. In 1.3 most Decorate functions ([full list is here](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer#list-of-decorate-functions-that-are-can-now-execute-on-clients)) will execute on client, but with a limitation. The client is only allowed to do that if the function is called by this client's player pawn, or if the calling actor is marked as `clientside` (i.e. belongs to that client and does not exist on the server and other clients).
 
-This behaviour is disabled by default and has to be enabled via a `compat_allowmoreclientsidefunctions` cvar. Warning! This feature doesn't work out of the box, it requires support from the mod side. Turning it on without the support can break the mod. It is safe to turn the flag on when playing vanilla doom, heretic, hexen and strife games they support it out of the box.
+This behaviour is disabled by default and has to be enabled via a `compat_predictfunctions` cvar. Warning! This feature doesn't work out of the box, it requires support from the mod side. Turning it on without the support can break the mod. It is safe to turn the flag on when playing vanilla doom, heretic, hexen and strife games they support it out of the box.
 
 # How Q-Zandronum 1.3 unlags projectiles
-When the `compat_allowmoreclientsidefunctions` cvar is on, the `A_FireCustomMissile`, `A_CustomMissile`, `A_ThrowGrenade` and `A_SpawnItemEx` functions can be executed on client. That means that the client will spawn those actors before respected command reaches the server, and the server has to consider that. In short - the solution is a combination of client prediction and server unlagged.
+When the `compat_predictfunctions` cvar is on, the `A_FireCustomMissile`, `A_CustomMissile`, `A_ThrowGrenade` and `A_SpawnItemEx` functions can be executed on client. That means that the client will spawn those actors before respected command reaches the server, and the server has to consider that. In short - the solution is a combination of client prediction and server unlagged.
 
 So, let's imagine that we are using the `A_FireCustomMissile` to shoot a rocket. The client will spawn the respected rocket and mark it as `clientside` (because the server hasn't spawned it yet). That rocket will go thru it's decorate states as normal and play respected animations. It can also explode if it hits a monster, a player or a wall just like you expect a rocket to do. However, it will not damage other players and monsters, because only the server has authority to do that. The only exception to that are actors marked as `clientside`, because they are handled by this client and don't exist for others.
 
@@ -54,7 +54,7 @@ You can use the `sv_showspawnnames` cvar on both server and client to see what N
 
 ## General tips
 Most actors can belong to one of these categories:
-* Gameplay actors (player pawns, monsters, projectiles, inventory items) that affect the world. You want these actors to stay in sync with the server. The server unlags and syncronizes actors by default as long as the `compat_allowmoreclientsidefunctions` cvar is `true`. These actors should work just fine by default, although you may need some adjustments here and there.
+* Gameplay actors (player pawns, monsters, projectiles, inventory items) that affect the world. You want these actors to stay in sync with the server. The server unlags and syncronizes actors by default as long as the `compat_predictfunctions` cvar is `true`. These actors should work just fine by default, although you may need some adjustments here and there.
 * Effect actors (exploding projectile particles, other special effects) that are simply there for fancy graphics and don't affect the world directly. These actors don't have to stay in sync with the server, so you can safely spawn them using the combination of `NOUNLAGGED` and `SKIPOWNER` flags inside the function that spawns is. Then, you can also use the `+NONETID` or `+SERVERNETID` actor flag to not use a Net ID from player's pool for this actor. This will greatly reduce the probability of a desync.
 * Actors that shouldn't be predicted by clients. For example, an actor that spawns, deals damage in an area, and disappears. The damage is always calculated on server, so clients don't have to worry about this actor. You can use the `FORCESERVERSIDE` function flag to prevent clients from spawning it completely.
 
@@ -136,7 +136,7 @@ To resolve that issue you need to make sure that whenever a player shoots or doe
 | `+SERVERNETID` | The actor with this flag will not receive a Net ID from player's pool and instead will get a Net ID from server's pool. |
 
 ## List of Decorate functions that are can now execute on clients
-Please note that the below functions only execute on clients when the `compat_allowmoreclientsidefunctions` cvar is `ON`
+Please note that the below functions only execute on clients when the `compat_predictfunctions` cvar is `ON`
 
 `A_Jump`, `A_JumpIf`, `A_JumpIfTargetLOS`, `A_JumpIfHealthLower`, `A_JumpIfCloser`, `A_JumpIfInventory`, `A_JumpIfInTargetInventory`, `A_GiveInventory`, `A_GiveToTarget`, `A_TakeInventory`, `A_TakeFromTarget`, `A_DropInventory`, `A_RadiusGive`, `A_ChangeFlag`, `A_FireCustomMissile`, `A_CustomMissile`, `A_ThrowGrenade`, `A_CustomMeleeAttack`, `A_CustomComboAttack`, `A_CustomRailgun`, `A_MonsterRail`, `A_RailAttack`, `A_CustomPunch`, `A_BulletAttack`, `A_CustomBulletAttack`, `A_MeleeAttack`, `A_MissileAttack`, `A_ComboAttack`, `A_BasicAttack`, `A_ThrowGrenade`, `A_Explode`, `A_RadiusThrust`, `A_Detonate`, `A_SpawnItem`, `A_SpawnItemEx`, `A_Teleport`, `A_ChangeVelocity`, `A_ScaleVelocity`, `A_SetScale`, `A_Countdown`, `A_PlaySound`, `A_PlaySoundEx`, `A_StopSound`, `A_StopSoundEx`, `A_FadeIn`, `A_FadeOut`, `A_FadeTo`, `A_SetBlend`, `A_Recoil`, `A_Unblock`, `ACS_NamedExecute`, `ACS_NamedLockedExecute`, `ACS_NamedLockedExecuteDoor`, `ACS_NamedExecuteWithResult`, `ACS_NamedExecuteAlways`, `A_Chase`, `A_FastChase`, `A_VileChase`, `A_ExtChase`, `A_FaceTarget`, `A_FaceMaster`, `A_FaceTracer`, `A_RaiseMaster`, `A_RaiseChildren`, `A_RaiseSiblings`, `A_Raise`, `A_Respawn`, `A_Wander`, `A_MonsterRefire`, `A_GetHurt`, `A_BossDeath`, `A_Warp`, `A_Tracer`, `A_Fire`, `A_Die`
 
@@ -145,8 +145,8 @@ Please note that the below functions only execute on clients when the `compat_al
 
 # New ACS functions
 * Please make sure to read [Modding prerequisites](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-prerequisites) page in order to use new ACS functions listed below.
-* Unlike the Decorate functions, the ACS functions can be executed on clients regardless of the `compat_allowmoreclientsidefunctions` flag. However, they will not run clientside prediction without that flag being ON.
-* When using `compat_allowmoreclientsidefunctions`, the `PlaySound()`, `PlayActorSound()` and `StopSound()` functions don't replicate to the player that called this function, if it is executed on server side. To work around that you have to call the function on client as well.
+* Unlike the Decorate functions, the ACS functions can be executed on clients regardless of the `compat_predictfunctions` flag. However, they will not run clientside prediction without that flag being ON.
+* When using `compat_predictfunctions`, the `PlaySound()`, `PlayActorSound()` and `StopSound()` functions don't replicate to the player that called this function, if it is executed on server side. To work around that you have to call the function on client as well.
 
 | Function | Description |
 |---|---|
@@ -163,6 +163,6 @@ Please note that the below functions only execute on clients when the `compat_al
 | `NETREP_SKIPOWNER` | `Spawn`, `SpawnDirect`, `SpawnSpot`, `SpawnSpotDirect`, `SpawnSpotFacing`, `SpawnForced`, `SpawnSpotForced`, `SpawnSpotFacingForced`, `Thing_Projectile`, `Thing_Projectile2`, `SpawnProjectile`, `GiveInventory`, `GiveActorInventory`, `TakeInventory`, `TakeActorInventory`, `ThrustThing`, `ThrustThingZ`, `Thing_Stop`, `SetActorAngle`, `ChangeActorAngle`, `SetActorPitch`, `ChangeActorPitch`, `SetActorPosition`, `SetActorProperty`, `SetWeapon`, `HudMessage`, `HudMessageBold`, `FadeTo`, `FadeRange`, `Warp`, `SectorSound`, `AmbientSound`, `LocalAmbientSound`, `SoundSequence` |
 
 # Default Doom, Heretic, Hexen and Strife weapons are unlagged out of the box!
-It's as simple as the title says! Just set the `compat_allowmoreclientsidefunctions` to `true` and play!
+It's as simple as the title says! Just set the `compat_predictfunctions` to `true` and play!
 
-* While Hexen weapons are unlagged, Hexen levels use ACS scripts a lot and need to be unlagged manually. Because of that, stuff like the initial poly door in the first level would not play sound when using `compat_allowmoreclientsidefunctions`.
+* While Hexen weapons are unlagged, Hexen levels use ACS scripts a lot and need to be unlagged manually. Because of that, stuff like the initial poly door in the first level would not play sound when using `compat_predictfunctions`.
