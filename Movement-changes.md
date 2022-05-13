@@ -68,6 +68,7 @@ Q-Zandronum has a built-in support for wall climbing. In order to begin climbing
 |---|---|---|---|
 | +WALLCLIMB | APROP_WallClimb |  | Enable wall climbing |
 | Player.WallClimbSpeed | APROP_WallClimbSpeed | 5.0 | Wall climbing speed |
+| Player.WallClimbFriction | APROP_WallClimbFriction | 1.25 | Horizontal friction when climbing a wall. Keep in mind that wall friction uses different formulas in Doom and Quake movements, thus different `WallClimbFriction` values are required to achieve similar results. Default `1.25` is designed for Doom movement. To achieve a similar friction in Quake you need to bump the value up to about `4.0`. |
 | Player.WallClimbMaxTics | APROP_WallClimbMaxTics | 70.0 | Maximum tics the player can climb without touching the ground |
 | Player.WallClimbRegen | APROP_WallClimbRegen | 2.0 | How much wall climb stamina to restore per tic. Stamina can only restore when staying on ground |
 
