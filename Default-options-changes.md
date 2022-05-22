@@ -11,5 +11,4 @@
 - **Menu volume** from `0.6` to `0.3`
 - **Announcer volume** from `1.0` to `0.5`
 - **Scale Text** from `OFF` to `ON`
-- `movebob` from `0.25` to `0.05`
 - `cl_medals` from `ON` to `OFF`
