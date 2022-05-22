@@ -1,0 +1,2 @@
+- Calling ACS `SetActorProperty()` for `APROP_ScaleX` and `APROP_ScaleY` will now correctly replicate from server to client.
+- 
