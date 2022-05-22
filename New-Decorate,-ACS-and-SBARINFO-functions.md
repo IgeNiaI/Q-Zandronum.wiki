@@ -11,6 +11,7 @@
 - `A_SetSpeed(float speed [, int pointer])` - Changes the calling actor's or the pointed to actor's speed
 - Added a second parameter to the `Player_SetTeam` line special to enable/disable the broadcast message. By default, the message is still printed to the console. (Ported from Zandronum 3.1)
 - Backported `+FPF_TRANSFERTRANSLATION` flag from GZDoom
+- Backported `+HITOWNER` flag from GZDoom
 - The `A_JumpIfHealthLower` function now has the `pointer` parameter like in GZDoom
 - The `A_SetScale` function now has the `pointer` and `usezero` parameters like in GZDoom
 - The `A_SetAngle` function now has the `pointer` parameter like in GZDoom
