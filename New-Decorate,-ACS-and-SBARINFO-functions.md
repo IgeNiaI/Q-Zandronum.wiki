@@ -20,10 +20,9 @@
 
 
 ## New Decorate in Q-Zandronum
-- Using `SIXF_TRANSFERPITCH` flag in `A_SpawnItemEx` now properly updates over the network
-- Using `SIXF_TRANSFERSTENCILCOL` flag in `A_SpawnItemEx` now properly updates over the network
 - A lot of new movement properties and flags, please refer to [Movement changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes) page for details
 - A lot of new weapon properties and flags, please refer to [Weapons changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Weapons-changes) page for details
+- Added a way to reduce latency effect on gameplay, mostly by unlagging projectile based weapons. The default Doom, Heretic, Hexen and Strife games are supported out of the box by simply turning `compat_predictfunctions` flag ON. It is not recommended to use that flag in mods as it can break the game. The mod developers need to do specific actions to support it. For details go to https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer.
 
 
 ## ACS ported from Zandronum 3.1 or GZDoom
