@@ -1,2 +1,4 @@
 - Calling ACS `SetActorProperty()` for `APROP_ScaleX` and `APROP_ScaleY` will now correctly replicate from server to client.
-- 
+- Using `SIXF_TRANSFERPITCH` flag in `A_SpawnItemEx()` now properly updates over the network.
+- Using `SIXF_TRANSFERSTENCILCOL` flag in `A_SpawnItemEx()` now properly updates over the network.
+- When using `A_RailAttack()`, the trail actors will have shooting player as their `target`.
