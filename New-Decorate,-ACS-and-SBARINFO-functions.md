@@ -39,6 +39,7 @@
 - `bool NamedExecuteClientScript(str script, int player, [int arg0, int arg1, int arg2, int arg3])` works the same as `ExecuteClientScript`, but used specifically for named scripts.
 - `bool SendNetworkString(int script, str message, [int client])` to send strings from the server to the client(s), and vice versa. If _client_ is -1 or unspecified, the string is sent to all clients. Otherwise, using a valid player number sends the string only to that player.
 - `bool NamedSendNetworkString(str script, str message, [int client])` works the same as `SendNetworkString`, but used specifically for named scripts.
+- Backported `local` argument for ACS `PlaySound()` from GZDoom
 
 **NOTE:** If using `SendNetworkString` and `NamedSendNetworkString` to send strings from the **client** to the **server**, just like with `RequestScriptPuke` and `NamedRequestScriptPuke`, there is no guarantee that the server will receive the string from the client. If the packet containing the string is lost, the server will not receive it at all. Modders should anticipate the possibility that a string might not get sent properly to the server, and if necessary, try to rectify the problem (e.g. have the server execute a CLIENTSIDE script telling the client to resend the string if it expects to receive it, but doesn't).
 
