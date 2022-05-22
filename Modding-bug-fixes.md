@@ -2,3 +2,4 @@
 - Using `SIXF_TRANSFERPITCH` flag in `A_SpawnItemEx()` now properly updates over the network.
 - Using `SIXF_TRANSFERSTENCILCOL` flag in `A_SpawnItemEx()` now properly updates over the network.
 - When using `A_RailAttack()`, the trail actors will have shooting player as their `target`.
+- `A_TakeInventory()` now works correctly for `clientside` actors.
