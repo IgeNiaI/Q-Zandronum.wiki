@@ -4,6 +4,8 @@
 
 ## New Flags in Q-Zandronum
 - Added `+INVISIBLE_TO_TARGET` flag to make actor invisible to it's target
+- Added `+INVISIBLE_TO_MASTER` flag to make actor invisible to it's master
+- Added `+INVISIBLE_TO_TRACER` flag to make actor invisible to it's tracer
 - Added `+SXF_TRANSFERSPRITE` flag to transfer player's sprite to an item he spawned. The flag is used in `A_SpawnItemEx`
 
 
