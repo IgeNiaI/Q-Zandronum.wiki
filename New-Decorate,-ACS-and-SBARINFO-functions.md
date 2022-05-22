@@ -46,8 +46,6 @@
 ## New ACS in Q-Zandronum
 - Using `GetPlayerInput() & BT_SPEED` now always returns `true` when the player is running and `false` when the player is walking, no matter whether he has `cl_run` ON or OFF and whether he presses the run button or not.
 - `bool InDemoMode()` - to know if a demo is being played
-- `SetPredictableValue(int tid, int val_index, int value)` - set a value for client prediction. For details please read [Client predictable action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-action-assigned-ACS-scripts) page
-- `GetPredictableValue(int tid, int val_index)` - read the client predictable value. For details please read [Client predictable action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-action-assigned-ACS-scripts) page
 - `CheckSolidFooting(int tid, int threshold)` - tells if an actor is on ground, on another actor or in the air. The return values can be either `0 aka CSF_INAIR`, `1 aka CSF_SOLIDGROUND` or `2 aka CSF_SOLIDACTORS`.
 
 ## New SBARINFO commands from Zandronum 3.1:
