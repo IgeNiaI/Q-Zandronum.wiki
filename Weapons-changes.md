@@ -11,4 +11,4 @@ Added following Decorate properties:
 | `+NOPRIMAUTOFIRE` `+NOALTAUTOFIRE` |  | Same as `+NOAUTOFIRE`, but only affect primary or secondary fire respectively |
 | `+SEEKERMISSILENOZ` |  | Same as `+SEEKERMISSILE`, but doesn't follow the target along Z axis |
 | `+NOEXPLODECEILING` |  | When hitting the ceiling the projectile just stops instead of exploding |
-| `FPF_NOAUTOAIM` |  | `A_FireBullets` flag backported from GZDoom, disables autoaim for this attack |
+| `FPF_NOAUTOAIM` |  | `A_FireBullets` flag backported from GZDoom. Disables autoaim for this attack |
