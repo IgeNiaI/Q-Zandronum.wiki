@@ -45,7 +45,6 @@
 
 ## New ACS in Q-Zandronum
 - Using `GetPlayerInput() & BT_SPEED` now always returns `true` when the player is running and `false` when the player is walking, no matter whether he has `cl_run` ON or OFF and whether he presses the run button or not.
-- The `PlaySound()` and `PlayActorSound()` functions don't play sound for the player that called this function, if it is executed on server side. That was done to make it possible to implement unlagged scripts and not play the sound twice. If you need to play the sound on activator's client, then either call this function on both server and client sides, or use the new new `bool playclientside` argument. It comes right after the backported `bool local`. Setting this argument to `true` will make the sound play for the activator player as well.
 - `bool InDemoMode()` - to know if a demo is being played
 - `SetPredictableValue(int tid, int val_index, int value)` - set a value for client prediction. For details please read [Client predictable action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-action-assigned-ACS-scripts) page
 - `GetPredictableValue(int tid, int val_index)` - read the client predictable value. For details please read [Client predictable action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-action-assigned-ACS-scripts) page
