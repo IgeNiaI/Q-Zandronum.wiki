@@ -12,4 +12,5 @@
 - [New Decorate, ACS and SBARINFO Functions](https://github.com/IgeNiaI/Q-Zandronum/wiki/New-Decorate,-ACS-and-SBARINFO-functions)
 - [Client predictable map ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-map-ACS-scripts)
 - [Action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Action-assigned-ACS-scripts)
+- [Modding bug fixes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-bug-fixes)
 - [Misc](https://github.com/IgeNiaI/Q-Zandronum/wiki/Misc)
