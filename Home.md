@@ -3,6 +3,7 @@
 - [Default options changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Default-options-changes)
 - [Unlagged world](https://github.com/IgeNiaI/Q-Zandronum/wiki/Unlagged-world)
 - [Bug fixes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Bug-fixes)
+- [Misc](https://github.com/IgeNiaI/Q-Zandronum/wiki/Misc)
 
 ## Modding changes
 - [Modding prerequisites](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-prerequisites)
@@ -11,5 +12,5 @@
 - [New Decorate, ACS and SBARINFO Functions](https://github.com/IgeNiaI/Q-Zandronum/wiki/New-Decorate,-ACS-and-SBARINFO-functions)
 - [Client predictable map ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-map-ACS-scripts)
 - [Action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Action-assigned-ACS-scripts)
-- [Modding bug fixes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-bug-fixes)
-- [Misc](https://github.com/IgeNiaI/Q-Zandronum/wiki/Misc)
+- [Bug fixes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-bug-fixes)
+- [Misc](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-Misc)
