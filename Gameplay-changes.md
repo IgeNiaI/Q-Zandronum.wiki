@@ -1,4 +1,4 @@
-NOTE: Please keep in mind that below changes are relative to Zandronum 3.0
+NOTE: Keep in mind that below changes are relative to Zandronum 3.0
 
 - Player FOV no longer resets on respawn. Also server can no longer enforce FOV for players.
 - Added `fov_change_cooldown_tics` cvar to limit fov change in multiplayer games.
