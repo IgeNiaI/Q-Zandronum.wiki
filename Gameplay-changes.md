@@ -1,14 +1,30 @@
-- It is now impossible to turn off `UNLAGGED`. Also the `tick` based `UNLAGGED` is removed completely.
-- It is now impossible for servers to enforce FOV on clients.
-- `sv_spawnfarthest 1` will choose among three farthest spawn points instead of one.
-- Added duel warmup mode and the `sv_duelwarmup` cvar. Dueling players have to type `/ready` in chat to start the match.
-- Added a `start_duel` command for server administrators to force start a duel if both duelers don't start the duel themselves for too long.
-- Added a Source-like spectator that can freely move thru walls. It is enabled by default and can be toggled using `cl_spectsource` variable.
-- Modified invasion mode to respawn players when new wave starts. Can be configured using `sv_respawnonnewwave` cvar.
-- Weapons shoot at the crosshair instead of below it. Can be disabled by `compat_no_accurate_crosshair` flag. Also can be disabled in compatibility options.
-- Players can now climb a ledge when going upward and holding crouch key. The most possible scenario for this is when using a jumppad.
-- Missiles will now go thru shootthru 3d floors. Previously only hitscan weapons could do that.
-- Player's pitch will no longer reset after flight effect is over.
-- Players will now have an `in menu` sprite above their head if they opened game menu. Also a similar icon is displayed in scoreboard.
-- Throwing Hexen Maulotaur will consider player's pitch
-- Hexen Maulotaur will no longer be aggressive to everyone if his master died before Maulotaur spawned
+* Please keep in mind that below changes are relative to Zandronum 3.0
+
+- Player FOV no longer resets on respawn. Also server can no longer enforce FOV for players.
+- Added `fov_change_cooldown_tics` cvar to limit fov change in multiplayer games.
+- Made mouse input more responsive. You can use `cl_useskulltagmouse` to restore old interpolated behavior.
+- Jump and crouch keys now also act as move up and down keys respectively. That can be controlled via `cl_jumptoflyup` cvar.
+- Added a new flight and swim behavior. It is OFF by default and can be controlled via `compat_newflyformula` cvar.
+- Projectiles now go thru 3d floors with inverted shootability rules. Previously only hitscan attacks could do that.
+- Added a `nextmap` console command. People can also `callvote` for it in multiplayer games.
+- Added a `sv_accuratecrosshair` flag that enables shooting exactly where the crosshair points at.
+- Added a `sv_disablewallfriction` flag that disables friction when sliding along a wall.
+- Added a `sv_enableprojectilehitboxfix` flag that fixes projectile vertical hitbox offset. Keep in mind that this can break some mods. Also it is not recommended when playing vanilla Doom, Heretic, Hexen and Strife games.
+- Added a `sv_quakethrust` flag that makes explosion and other attack thrusts act like in Quake games.
+- Autoaim is disabled by default.
+- Added a `sv_spawnfarthest` cvar. When players respawn in PvP gamemodes, the game will choose three spawn points farthest from everyone and spawn the player at one of them.
+- Added a `sv_respawntime` cvar to configure player respawn delay.
+- Added `sv_elevatedspecialfix` cvar to fix cases when the player is standing on a ledge of an elevator sector with a special and the special doesn't trigger.
+- Added `sv_ringouttics` cvar to grant the player a frag if his victim dies from environment in less that `sv_ringouttics` tics after taking damage from the player.
+- Added a `sv_terminatorfragaward` cvar to configure how much score to give to player who killed the terminator in terminator gamemode.
+- Added a warmup stage for duel gamemode. It is disabled by default and can be controlled via `sv_duelwarmup` cvar. Server administrators can also force start a duel using `start_duel` console command.
+- When playing Invasion gamemode, the game will respawn all players when a new wave starts. This can be controlled using `sv_respawnonnewwave` cvar.
+- Monsters can now infight in Invasion gamemode.
+- Actors now inherit gravity from 3d floors.
+- Added a `cl_spykiller` cmd to toggle "follow killer" feature `ON` and `OFF`. When it's `ON` and you spectate someone, the game will automatically spectate the player who killed the one you were spectating.
+- Added a Source-style spectator that can also noclip thru walls. It is enabled by default and is controlled by `cl_spectsource` cvar.
+- When flight effect ends, players will keep their pitch instead of looking straight.
+- Throwing Hexen Maulotaur doll now is affected by player pitch.
+- Added Quake movement that modders can enable to replace original Doom movement. Refer to [Movement changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes) page for details.
+- Calling `maplist` cmd now works on multiplayer clients.
+- Added a `reportlumps [playername]` server command that will ask players to report their loaded wads and pk3s to the server. The server will then compare it with wads it loaded and report if something is different.
