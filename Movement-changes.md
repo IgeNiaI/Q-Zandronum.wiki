@@ -83,7 +83,7 @@ Q-Zandronum has a built-in support for wall climbing. In order to begin climbing
 Unlike default Doom movement, where in order to go faster you need to strafe run, in Quake movement running diagonally does not increase speed at all. Instead you have to utilize a mechanic known as `Strafe Jumping` or `Bunny Hopping`.
 
 * `Player.MvType 1` - This will enable Quake movement. It is highly recommended to also use `Player.JumpDelay 0` and `Player.SideMove 1.04,1.25,1.08,1.04` to achieve a more canon quake movement mechanic
-* `*slide` - A sound alias for crouch sliding
+* `*crouchslide` - A sound alias for crouch sliding
 
 Below values are only relevant to Quake movement type
 | Decorate | ACS | Default | Description |
@@ -91,10 +91,10 @@ Below values are only relevant to Quake movement type
 | Player.GroundAcceleration | APROP_GroundAcceleration | 10.0 | Acceleration when player is on ground |
 | Player.GroundFriction | APROP_GroundFriction | 6.0 | Ground friction |
 | +CROUCHSLIDE | APROP_CrouchSlide |  | Enable crouch sliding |
-| Player.SlideAcceleration | APROP_SlideAcceleration | 10.0 | Player acceleration when crouch sliding |
-| Player.SlideFriction | APROP_SlideFriction | 1.0 | Ground friction when crouch sliding |
-| Player.SlideMaxTics | APROP_SlideMaxTics | 70.0 | How long a player can crouch slide without resting |
-| Player.SlideRegen | APROP_SlideRegen | 2.0 | How much crouch slide stamina to restore per tic. Stamina restores at any time when not sliding, be it on ground or in the air |
+| Player.CrouchSlideAcceleration | APROP_CrouchSlideAcceleration | 10.0 | Player acceleration when crouch sliding |
+| Player.CrouchSlideFriction | APROP_CrouchSlideFriction | 1.0 | Ground friction when crouch sliding |
+| Player.CrouchSlideMaxTics | APROP_CrouchSlideMaxTics | 70.0 | How long a player can crouch slide without resting |
+| Player.CrouchSlideRegen | APROP_CrouchSlideRegen | 2.0 | How much crouch slide stamina to restore per tic. Stamina restores at any time when not sliding, be it on ground or in the air |
 
 ## Quake CPM movement properties
 Quake CPM aka Quake Challenge ProMod was a mod for Quake 3 that was so good that it became a canon. The main difference is that in CPM you have much better air control and can turn at a wide angle while in the air.
