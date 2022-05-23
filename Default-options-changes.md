@@ -1,14 +1,14 @@
-- Most key bindings were changed to match modern games default bindings (mostly from Quake Champions)
-- The engine will use main monitor and it's resolution on first launch
-- **Renderer** from `Software` to `OpenGL`
-- **Mouse Prescale** from `ON` to `OFF`
-- **Mouse Pitch** from `1.0` to `0.5`
-- **Crosshair** from `0` to `2`
-- **Sprite Clip** from `1` to `0`
-- **Sprite Billboard** from `X` to `X/Y`
-- **General Volume** from `1.0` to `0.5`
-- **Music volume** from `0.5` to `0.25`
-- **Menu volume** from `0.6` to `0.3`
-- **Announcer volume** from `1.0` to `0.5`
-- **Scale Text** from `OFF` to `ON`
-- `cl_medals` from `ON` to `OFF`
+### Please keep in mind that below changes are relative to Zandronum 3.0
+
+- Default renderer is now OpenGL instead of Software.
+- Default `crosshair` cvar value is now `2` instead of `0`.
+- Reduced default sound volume from `1.0` to `0.5`.
+- Reduced default music volume from `0.5` to `0.25`.
+- Reduced default menu volume from `0.6` to `0.3`.
+- Reduced default announcer volume from `1.0` to `0.5`.
+- Default `m_noprescale` cvar value is now `OFF`.
+- Default `gl_spriteclip` cvar value is now `0` instead of `1`.
+- Default `gl_billboard_mode` cvar value is now `1` instead of `0`.
+- Default `con_scaletext` cvar value is now `1` instead of `0`.
+- Default `cl_medals` cvar value is now `0` instead of `1`.
+- Default `autoaim` cvar value is now `0` instead of `5000`.
