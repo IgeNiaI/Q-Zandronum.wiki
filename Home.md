@@ -10,9 +10,11 @@
 ## Modding changes
 - [Modding prerequisites](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-prerequisites)
 - [Movement changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes)
+- [Effect actors](https://github.com/IgeNiaI/Q-Zandronum/wiki/Effect-Actors)
 - [Weapons changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Weapons-changes)
 - [New Decorate and ACS Functions](https://github.com/IgeNiaI/Q-Zandronum/wiki/New-Decorate-and-ACS-functions)
 - [SBARINFO changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/SBARINFO-changes)
+- [How to make your mod feel lagless, aka "Predicted Functions"](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer)
 - [Client predictable map ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-map-ACS-scripts)
 - [Action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Action-assigned-ACS-scripts)
 - [Bug fixes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-bug-fixes)
