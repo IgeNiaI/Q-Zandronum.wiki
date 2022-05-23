@@ -1,3 +1,5 @@
+**NOTE:** Current official release is Q-Zandronum 1.2, but this wiki page is up to date with Q-Zandronum 1.3, which is currently in public beta.
+
 ## General changes
 - [Gameplay changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Gameplay-changes)
 - [Default options changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Default-options-changes)
