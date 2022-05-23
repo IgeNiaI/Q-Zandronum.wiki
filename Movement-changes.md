@@ -51,6 +51,7 @@ Q-Zandronum has a concept called `Second jump`. To trigger second jump you need 
 | +WALLJUMPV2 | APROP_WallJumpV2 |  | Same as the above, but the player will be thrusted at a opposite direction of a wall instead of based on player input |
 | +DOUBLETAPJUMP | APROP_DoubleTapJump |  | Disable second jumps by pressing jump key and instead do a second jump by double tapping movement keys |
 | +RAMPJUMP | APROP_RampJump |  | By default first jumps will override vertical velocity. Using this flag will instead add jump velocity to whatever the player had at the moment, thus allowing much higher jumps when jumping off a ramp. Make sure to assign a sound to `*rampjump` alias or else rampjumps will be silent |
+| +ELEVATORJUMP | APROP_ElevatorJump |  | Jumping on an elevator that is moving up will make player jump higher |
 
 **Notes:**
 
