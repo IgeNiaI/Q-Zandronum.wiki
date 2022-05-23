@@ -28,7 +28,7 @@
 ## New Decorate in Q-Zandronum
 - A lot of new movement properties and flags, please refer to [Movement changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes) page for details
 - A lot of new weapon properties and flags, please refer to [Weapons changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Weapons-changes) page for details
-- Added a way to reduce latency effect on gameplay, mostly by unlagging projectile based weapons. The default Doom, Heretic, Hexen and Strife games are supported out of the box by simply turning `compat_predictfunctions` flag ON. It is not recommended to use that flag in mods as it can break the game. The mod developers need to do specific actions to support it. For details go to https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer.
+- Added a way to reduce latency effect on gameplay, mostly by unlagging projectile based weapons. The default Doom, Heretic, Hexen and Strife games are supported out of the box by simply turning `compat_predictfunctions` flag ON. It is not recommended to use that flag in mods as it can break the game. The mod developers need to do specific actions to support it. For details go to [How to make your mod feel lagless](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer).
 - Added support for 0 items (via -1) for `A_JumpIfInventory` and `A_JumpIfInTargetInventory`
 
 
@@ -58,3 +58,4 @@
 ## New SBARINFO commands from Zandronum 3.1:
 - `IfSpectator [not] [dead]` - executes the following sub block if the local player is (not) a spectator. For additional complexity, it's possible to check if the player is also a dead spectator.
 - `IfSpying [not]` - executes the following sub block if the local player is (not) viewing another player's screen.
+- Backported `GAMEMODE` lump improvements from Zandronum 3.1 and 3.2. For details go to [Zandronum wiki](https://wiki.zandronum.com/GAMEMODE).
