@@ -12,3 +12,23 @@
 | crouchslidetics | Remaining crouch slide tics |
 | wallclimbtics | Remaining wall climb tics |
 | airwallruntics | Remaining air wall run tics |
+
+## IfProperty
+Q-Zandronum has a new SBARINFO function `IfProperty <property> [not] <value> [%]`. It acts similarly to [IfHealth](https://zdoom.org/wiki/IfHealth) from GZDoom, but works with wider variety of player properties.
+
+### Available properties
+
+| Property | Description |
+|---|---|
+| health | The player's current health level |
+| armor | The amount of armor the player is currently carrying |
+| ammo1 | The amount of primary ammo for the current weapon |
+| ammo2 | The amount of secondary ammo for the current weapon |
+| ammo <AmmoType> | The amount of the specified ammo the player is holding |
+| airtime | The player's remaining air supply (in seconds) when underwater |
+| savepercent | Indicates the percentage of damage absorbed by armor |
+| secondjumptics | Remaining second jump cooldown tics |
+| secondjumpsremaining | Remaining second jumps amount |
+| crouchslidetics | Remaining crouch slide tics |
+| wallclimbtics | Remaining wall climb tics |
+| airwallruntics | Remaining air wall run tics |
