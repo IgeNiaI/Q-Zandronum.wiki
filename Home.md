@@ -1,7 +1,6 @@
 ## General changes
 - [Gameplay changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Gameplay-changes)
 - [Default options changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Default-options-changes)
-- [New CVARs](https://github.com/IgeNiaI/Q-Zandronum/wiki/New-CVARs)
 - [Unlagged world](https://github.com/IgeNiaI/Q-Zandronum/wiki/Unlagged-world)
 - [Bug fixes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Bug-fixes)
 
