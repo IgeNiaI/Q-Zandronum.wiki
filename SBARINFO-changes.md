@@ -14,7 +14,7 @@
 | airwallruntics | Remaining air wall run tics |
 
 ## IfProperty
-Q-Zandronum has a new SBARINFO function `IfProperty <property> [not] <value> [%]`. It acts similarly to [IfHealth](https://zdoom.org/wiki/IfHealth) from GZDoom, but works with wider variety of player properties.
+Q-Zandronum has a new SBARINFO function `IfProperty <property> [not] <value> [%]`. It acts similarly to [IfHealth from GZDoom](https://zdoom.org/wiki/IfHealth), but works with wider variety of player properties.
 
 ### Available properties
 
