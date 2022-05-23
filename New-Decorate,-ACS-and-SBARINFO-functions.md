@@ -54,6 +54,7 @@
 - `bool InDemoMode()` - to know if a demo is being played
 - `CheckSolidFooting(int tid, int threshold)` - tells if an actor is on ground, on another actor or in the air. The return values can be either `0 aka CSF_INAIR`, `1 aka CSF_SOLIDGROUND` or `2 aka CSF_SOLIDACTORS`.
 - `GetNetworkState()` - tells whether the script runs in a single player game, a single player botmatch, a multi player client or a multi player server. Possible returns are NETSTATE_SINGLE, NETSTATE_SINGLE_MULTIPLAYER, NETSTATE_CLIENT, NETSTATE_SERVER respectively.
+- `SetPlayerWeaponZoomFactor(int tid, float zoom [, int flags])` - does the same as Decorate `A_ZoomFactor` but in ACS.
 
 ## New SBARINFO commands from Zandronum 3.1:
 - `IfSpectator [not] [dead]` - executes the following sub block if the local player is (not) a spectator. For additional complexity, it's possible to check if the player is also a dead spectator.
