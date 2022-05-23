@@ -7,3 +7,5 @@
 - The clients no longer send their FOV to the server. That is to not kick players when `sv_limitcommands` is enabled and when players change their FOV in settings. Because of that mod developers have to send client FOV themselves if they want to know that value on server side.
 
 - The servers will ignore modified TITLEMAP in wads, so they can be optional.
+
+- Added a `noselect` flag for class definitions that prevents it from showing up in player menu.
