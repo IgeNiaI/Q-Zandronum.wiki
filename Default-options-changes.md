@@ -1,4 +1,4 @@
-### Please keep in mind that below changes are relative to Zandronum 3.0
+**NOTE: Keep in mind that below changes are relative to Zandronum 3.0**
 
 - Default renderer is now OpenGL instead of Software.
 - Default `crosshair` cvar value is now `2` instead of `0`.
