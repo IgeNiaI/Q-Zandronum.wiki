@@ -1,4 +1,4 @@
-### Please keep in mind that below changes are relative to Zandronum 3.0
+**NOTE: Keep in mind that below changes are relative to Zandronum 3.0**
 
 - Backported Zandronum 3.1 Leo's fixes for the tic buffer, unlagged being shifted one tic and P_PlayerThink being called after the previous players had already moved online potentially voiding hitscan attacks.
 - Railgun attacks now spawn puffs when hitting floors and ceilings.
