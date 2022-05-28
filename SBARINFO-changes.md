@@ -6,7 +6,7 @@
 ## New properties for `DrawNumber` and `DrawBar`:
 | Property | Description |
 |---|---|
-| lives | Remaining lives if limited |
+| lives | Remaining lives |
 | jumptics | Remaining jump cooldown tics |
 | secondjumptics | Remaining second jump cooldown tics |
 | secondjumpsremaining | Remaining second jumps amount |
@@ -27,7 +27,7 @@ Q-Zandronum has a new SBARINFO function `IfProperty <property> [not] <value> [%]
 | ammo2 | The amount of secondary ammo for the current weapon |
 | ammo <AmmoType> | The amount of the specified ammo the player is holding |
 | airtime | The player's remaining air supply (in seconds) when underwater |
-| lives | Remaining lives if limited |
+| lives | Remaining lives |
 | savepercent | Indicates the percentage of damage absorbed by armor |
 | secondjumptics | Remaining second jump cooldown tics |
 | secondjumpsremaining | Remaining second jumps amount |
