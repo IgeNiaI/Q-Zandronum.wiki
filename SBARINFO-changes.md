@@ -6,7 +6,7 @@
 ## New properties for `DrawNumber` and `DrawBar`:
 | Property | Description |
 |---|---|
-| lives | Remaining lives if limited. DrawNumber only! |
+| lives | Remaining lives if limited |
 | jumptics | Remaining jump cooldown tics |
 | secondjumptics | Remaining second jump cooldown tics |
 | secondjumpsremaining | Remaining second jumps amount |
