@@ -4,6 +4,7 @@
 - Game now keeps rendeing when it's not in focus. This can be controlled via `vid_activeinbackground` cvar.
 - Changed skirmish skill level numbers to their text equivalents.
 - Vertical mouse sensitivity is no longer twice as strong as horizontal one.
+- Added a `randomclass` cmd to pick a random class once.
 - Added a `m_zoomedscale` cvar to configure mouse sensitivity when zoomed.
 - Added a `vid_maxfps` cvar.
 - Added a `cl_fovchangespeed` cvar to configure how fast player FOV changes.
