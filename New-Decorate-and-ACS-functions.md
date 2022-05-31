@@ -7,7 +7,7 @@
 - Added `+INVISIBLE_TO_MASTER` flag to make actor invisible to it's master
 - Added `+INVISIBLE_TO_TRACER` flag to make actor invisible to it's tracer
 - Added `+SXF_TRANSFERSPRITE` flag to transfer player's sprite to an item he spawned. The flag is used in `A_SpawnItemEx`
-- Added a +DONTMEDAL flag to not grant medals for attacks caused by this weapon or actor
+- Added a +DONTMEDAL flag to not grant medals for attacks caused by this weapon or projectile
 
 
 ## Decorate ported from Zandronum 3.1 or GZDoom
