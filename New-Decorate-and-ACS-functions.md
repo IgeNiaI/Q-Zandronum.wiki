@@ -3,11 +3,13 @@
 
 
 ## New Flags in Q-Zandronum
-- Added `+INVISIBLE_TO_TARGET` flag to make actor invisible to it's target
-- Added `+INVISIBLE_TO_MASTER` flag to make actor invisible to it's master
-- Added `+INVISIBLE_TO_TRACER` flag to make actor invisible to it's tracer
-- Added `+SXF_TRANSFERSPRITE` flag to transfer player's sprite to an item he spawned. The flag is used in `A_SpawnItemEx`
-- Added a +DONTMEDAL flag to not grant medals for attacks caused by this weapon or projectile
+- `+INVISIBLE_TO_TARGET` - to make actor invisible to it's target
+- `+INVISIBLE_TO_MASTER` - to make actor invisible to it's master
+- `+INVISIBLE_TO_TRACER` - to make actor invisible to it's tracer
+- `+SXF_TRANSFERSPRITE` - to transfer player's sprite to an item he spawned. The flag is used in `A_SpawnItemEx`
+- `+DONTMEDAL` - to not grant medals for attacks caused by this weapon or projectile
+- `+ALLMORPHSOUNDS` - to make morphed players play `*land` and `*pain` sounds
+- `+MORPHWEAPONSWITCH` - to allow morphed players switch weapons
 
 
 ## Decorate ported from Zandronum 3.1 or GZDoom
