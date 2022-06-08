@@ -12,3 +12,5 @@ Added following Decorate properties:
 | `+SEEKERMISSILENOZ` |  | Same as `+SEEKERMISSILE`, but doesn't follow the target along Z axis |
 | `+NOEXPLODECEILING` |  | When hitting the ceiling the projectile just stops instead of exploding |
 | `FPF_NOAUTOAIM` |  | `A_FireBullets` flag backported from GZDoom. Disables autoaim for this attack |
+| `RGF_TRANSFERTRANSLATION` |  | `A_RailAttack` and `A_CustomRailgun` flag. Using it transfers shooter translation to both particles and actors
+ |
