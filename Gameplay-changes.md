@@ -11,6 +11,7 @@
 - Added a `sv_disablewallfriction` flag that disables friction when sliding along a wall.
 - Added a `sv_enableprojectilehitboxfix` flag that fixes projectile vertical hitbox offset. Keep in mind that this can break some mods. Also it is not recommended when playing vanilla Doom, Heretic, Hexen and Strife games.
 - Added a `sv_quakethrust` flag that makes explosion and other attack thrusts act like in Quake games.
+- Added a `sv_headbob` cvar to configure head bobbing separately from weapon `movebob`. This is a server side cvar to avoid bobbing desyncs between server and client sides
 - Autoaim is disabled by default.
 - Added a `sv_spawnfarthest` cvar. When players respawn in PvP gamemodes, the game will choose three spawn points farthest from everyone and spawn the player at one of them.
 - Added a `sv_respawntime` cvar to configure player respawn delay.
