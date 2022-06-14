@@ -12,6 +12,7 @@
 - Replaced `crosshairscale` bool cvar with `crosshairscalef` floar cvar that makes crosshair scale more configurable.
 - The game will display a "lagging" icon in scoreboard for lagging players.
 - The game will display an "in menu" icon above the player and in scoreboard when the player is in menu.
+- The clients no longer send their FOV to the server. That is to not kick players when `sv_limitcommands` is enabled and when players change their FOV in settings. Because of that mod developers have to send client FOV themselves if they want to know that value on server side.
 - Added `movesway` cvar to sway the weapon when turning or jumping. By default it is set to `0` aka it is disabled.
 - Weapon bob, sway and Decorate `offset` now smoothly interpolate when rendering above 35 fps.
 - When joining a server with incompatible WADs, the game will tell what wads are incompatible.
