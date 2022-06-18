@@ -7,5 +7,3 @@
 - Spawn, teleport and morph fogs now have their owner set as target
 
 - The servers will ignore modified TITLEMAP in wads, so they can be optional.
-
-- Added a `noselect` flag for class definitions that prevents it from showing up in player menu.
