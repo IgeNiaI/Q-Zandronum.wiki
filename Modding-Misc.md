@@ -4,6 +4,8 @@
 
 - Added a `sv_enableprojectilehitboxfix` flag that fixes projectile vertical hitbox offset. Keep in mind that this can break some mods. Also it is not recommended when playing vanilla Doom, Heretic, Hexen and Strife games.
 
-- Spawn, teleport and morph fogs now have their owner set as target
+- Spawn, teleport and morph fogs now have their owner set as target.
 
 - The servers will ignore modified TITLEMAP in wads, so they can be optional.
+
+- ChangeCamera now notifies all clients about the change.
