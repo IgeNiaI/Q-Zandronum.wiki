@@ -8,4 +8,4 @@
 
 - The servers will ignore modified TITLEMAP in wads, so they can be optional.
 
-- ChangeCamera now notifies all clients about the change.
+- `ChangeCamera` now notifies all clients about the change.
