@@ -100,10 +100,6 @@ Now we need to update our jetpack script to use our fuel. The engine also tells 
 ```
 Script "Example_Jetpack" (int predicting, int justPressed, int justReleased, int buttons)
 {
-    // Our fuel amount is passed to us as the "value1" variable
-    // This value can be different from what GetPredictableValue() gives because of client prediction
-    // so make sure to consider it for actual movement calculation
-    // and only use GetPredictableValue() when not predicting
     // The script also executes when the button was released.
     // For this example, we don't want to do anything when the button is not pressed.
     if (value1 > 0 && !justReleased)
