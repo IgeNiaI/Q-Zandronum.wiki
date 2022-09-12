@@ -160,7 +160,7 @@ Please note that the below functions only execute on clients when the `compat_pr
 |---|---|
 | `NETREP_NOUNLAGGED` | `Thing_Projectile`, `Thing_Projectile2`, `SpawnProjectile` |
 | `NETREP_UNLAGDEATH` | `Thing_Projectile`, `Thing_Projectile2`, `SpawnProjectile` |
-| `NETREP_SKIPOWNER` | `Spawn`, `SpawnDirect`, `SpawnSpot`, `SpawnSpotDirect`, `SpawnSpotFacing`, `SpawnForced`, `SpawnSpotForced`, `SpawnSpotFacingForced`, `Thing_Projectile`, `Thing_Projectile2`, `SpawnProjectile`, `GiveInventory`, `GiveActorInventory`, `TakeInventory`, `TakeActorInventory`, `ThrustThing`, `ThrustThingZ`, `Thing_Stop`, `SetActorAngle`, `ChangeActorAngle`, `SetActorPitch`, `ChangeActorPitch`, `SetActorPosition`, `SetActorProperty`, `SetWeapon`, `HudMessage`, `HudMessageBold`, `FadeTo`, `FadeRange`, `Warp`, `SectorSound`, `AmbientSound`, `LocalAmbientSound`, `SoundSequence` |
+| `NETREP_SKIPOWNER` | `Spawn`, `SpawnDirect`, `SpawnSpot`, `SpawnSpotDirect`, `SpawnSpotFacing`, `SpawnForced`, `SpawnSpotForced`, `SpawnSpotFacingForced`, `Thing_Projectile`, `Thing_Projectile2`, `SpawnProjectile`, `GiveInventory`, `GiveActorInventory`, `TakeInventory`, `TakeActorInventory`, `ThrustThing`, `ThrustThingZ`, `Thing_Stop`, `SetActorAngle`, `ChangeActorAngle`, `SetActorPitch`, `ChangeActorPitch`, `SetActorPosition`, `SetActorProperty`, `SetWeapon`, `HudMessage`, `HudMessageBold`, `FadeTo`, `FadeRange`, `Warp`, `PlaySound`, `PlayActorSound`, `StopSound`, `SectorSound`, `AmbientSound`, `LocalAmbientSound`, `SoundSequence` |
 | `NETREP_DELAYTHRUST` | `SetActorVelocity` |
 
 * When the `NETREP_DELAYTHRUST` flag is used, the server will try to smooth velocity change for the player by notifying him immediately and delaying the thrust on server side by player ping.
