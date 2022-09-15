@@ -9,3 +9,5 @@
 - The servers will ignore modified TITLEMAP in wads, so they can be optional.
 
 - `ChangeCamera` now notifies all clients about the change.
+
+- If the third parameter in `SetMusic` and `LocalSetMusic` functions is non-zero, the music will be set as default for current map.
