@@ -17,7 +17,7 @@ Many new properties were added to better tweak movement mechanics
 | Player.FootstepVolume | APROP_FootstepVolume | 1.0 | Footsteps sound volume |
 | Player.AirAcceleration | APROP_AirAcceleration | 0.25 | Player acceleration while in the air |
 | Player.VelocityCap | APROP_VelocityCap | 0 | Horizontal velocity cap |
-| Player.MvType | APROP_MvType | 0 | Movement type. `0` for vanilla Doom, `1` for Quake, `2` for Quake CPM |
+| Player.MvType | APROP_MvType | 0 | Movement type. `0` for vanilla Doom, `1` for Quake |
 | +SILENT | APROP_Silent |  | Disable all movement sounds such as footsteps, jumping, landing, crouch sliding and wall climbing |
 
 **Notes:**
@@ -90,22 +90,16 @@ Below values are only relevant to Quake movement type
 |---|---|---|---|
 | Player.GroundAcceleration | APROP_GroundAcceleration | 10.0 | Acceleration when player is on ground |
 | Player.GroundFriction | APROP_GroundFriction | 6.0 | Ground friction |
+| +CPMAIRCONTROL | APROP_CpmAirControl |  | Enable CPM-like air control |
+| Player.CpmAirAcceleration | APROP_CpmAirAcceleration | 12 | Air acceleration for CPM character |
+| Player.CpmMaxForwardAngleRad | APROP_CpmMaxForwardAngleRad | 0.122173 | Max angle (in radians) a player can immediately turn per tick without losing velocity |
 | +CROUCHSLIDE | APROP_CrouchSlide |  | Enable crouch sliding |
 | Player.CrouchSlideAcceleration | APROP_CrouchSlideAcceleration | 10.0 | Player acceleration when crouch sliding |
 | Player.CrouchSlideFriction | APROP_CrouchSlideFriction | 1.0 | Ground friction when crouch sliding |
 | Player.CrouchSlideMaxTics | APROP_CrouchSlideMaxTics | 70.0 | How long a player can crouch slide without resting |
 | Player.CrouchSlideRegen | APROP_CrouchSlideRegen | 2.0 | How much crouch slide stamina to restore per tic. Stamina restores at any time when not sliding, be it on ground or in the air |
 
-## Quake CPM movement properties
-Quake CPM aka Quake Challenge ProMod was a mod for Quake 3 that was so good that it became a canon. The main difference is that in CPM you have much better air control and can turn at a wide angle while in the air.
-
-* `Player.MvType 2` - This will enable Quake CPM movement
-
-All Quake movement properties are relevant for CPM movement as well.
-| Decorate | ACS | Default | Description |
-|---|---|---|---|
-| Player.CpmAirAcceleration | APROP_CpmAirAcceleration | 12 | Air acceleration for CPM character |
-| Player.CpmMaxForwardAngleRad | APROP_CpmMaxForwardAngleRad | 0.122173 | Max angle (in radians) a player can immediately turn per tick without losing velocity |
+* Quake CPM aka Quake Challenge ProMod was a mod for Quake 3 that was so good that it became a canon. The main difference is that in CPM you have much better air control and can turn at a wide angle while in the air.
 
 ***
 
