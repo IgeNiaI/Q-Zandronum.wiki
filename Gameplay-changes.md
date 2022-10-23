@@ -4,7 +4,6 @@
 - Added `fov_change_cooldown_tics` cvar to limit fov change in multiplayer games.
 - Made mouse input more responsive. You can use `cl_useskulltagmouse` to restore old interpolated behavior.
 - Jump and crouch keys now also act as move up and down keys respectively. That can be controlled via `cl_jumptoflyup` cvar.
-- Added a new flight and swim behavior. It is OFF by default and can be controlled via `compat_newflyformula` cvar.
 - Projectiles now go thru 3d floors with inverted shootability rules. Previously only hitscan attacks could do that.
 - Added a `nextmap` console command. People can also `callvote` for it in multiplayer games.
 - Added a `sv_accuratecrosshair` flag that enables shooting exactly where the crosshair points at.
