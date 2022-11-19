@@ -17,7 +17,7 @@
 - Added `sv_elevatedspecialfix` cvar to fix cases when the player is standing on a ledge of an elevator sector with a special and the special doesn't trigger.
 - Added `sv_ringouttics` cvar to grant the player a frag if his victim dies from environment in less that `sv_ringouttics` tics after taking damage from the player.
 - Added a `sv_terminatorfragaward` cvar to configure how much score to give to player who killed the terminator in terminator gamemode.
-- Added a warmup stage for duel gamemode. It is disabled by default and can be controlled via `sv_duelwarmup` cvar. Server administrators can also force start a duel using `start_duel` console command.
+- Added a warmup stage for deathmatch, lms and duel gamemodes. All three can be controlled using `sv_deathmatchwarmup`, `sv_lmswarmup` and `sv_duelwarmup` cvars respectively. Server administrators can also force start the match using `start_match` console command.
 - When playing Invasion gamemode, the game will respawn all players when a new wave starts. This can be controlled using `sv_respawnonnewwave` cvar.
 - Monsters can now infight in Invasion gamemode.
 - Actors now inherit gravity from 3d floors.
