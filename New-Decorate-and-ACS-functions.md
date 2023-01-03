@@ -12,7 +12,8 @@
 
 
 ## Decorate ported from Zandronum 3.1 or GZDoom
-- `A_SetSpeed(float speed [, int pointer])` - Changes the calling actor's or the pointed to actor's speed
+- `A_SetSpeed(float speed)` - Changes the calling actor's speed
+- `A_SetSize(float radius, float height, bool testpos)` - Changes the calling actor's radius and height
 - Added a second parameter to the `Player_SetTeam` line special to enable/disable the broadcast message. By default, the message is still printed to the console. (Ported from Zandronum 3.1)
 - Backported `A_GiveToChildren`, `A_TakeFromChildren`, `A_GiveToSiblings` and `A_TakeFromSiblings` from Zandronum 3.1
 - Backported `RGF_NOSIGHT` and `RGF_MISSILES` flags for `A_RadiusGive` from Zandronum 3.1
