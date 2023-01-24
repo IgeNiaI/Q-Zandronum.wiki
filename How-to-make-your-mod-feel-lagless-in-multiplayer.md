@@ -97,12 +97,14 @@ You can use a new `int GetNetworkState()` ACS function to tell whether the scrip
 
 You can call a new `void SetNetworkReplicationFlags(int)` function to achieve the same behavior you get in decorate when using `NOUNLAGGED`, `UNLAGDEATH` and `SKIPOWNER` flags. In ACS the values are `NETREP_NOUNLAGGED`, `NETREP_UNLAGDEATH` and `NETREP_SKIPOWNER` respectively. After spawning the actor it is highly advised to execute `SetNetworkReplicationFlags( 0 )` on the very same tick to reset default behavior, otherwise you might get unpredictable issues somewhere else in your ACS code.
 
-Use a new `int UnlaggedReconcile(int player_tid)` when you want to reconcile actors back in time to do some unlagged calculations in your ACS scripts. The function returns the number of ticks it went back. Make sure to run `void UnlaggedRestore(int player_tid)` on the very same tick AND for the same player to restore actors to their proper positions.
+Use a new `int UnlaggedReconcile(int player_tid)` when you want to reconcile actors back in time to do some unlagged calculations in your ACS scripts. The function returns the number of ticks it went back. Make sure to run `void UnlaggedRestore(int player_tid)` on the very same tick AND for the same player_tid to restore actors to their proper positions.
 
 ## Dealing with desyncs
 If you shoot a projectile and suddenly see two projectiles instead of one, then you probably have a desync. That happens when the client spawned a projectile with certain Net ID, but the server assigned a different Net ID to that projectile. Then, when a server command about it arrived to the client, it did not replace it's projectile with the server one, but spawned a new one alongside it.
 
 To resolve that issue you need to make sure that whenever a player shoots or does something else the server and client spawn the same actors, in same order and with same Net IDs. You can use the `sv_showspawnnames` cvar on both server and client to see what actors they spawn and what are their Net IDs.
+
+You can also use the `void SyncPlayerNetwork(int player_tid)` function to force resync a player with the server when you think that the player most likely desynched. This command is affected by ping and it may actually desync a synched player if used improperly. It is recommended to call this when a player isn't doing anything, like one a level change, or if the player is frozen.
 
 ## Recap on unlagging the mod
 - Make sure all important actors have the same `Net ID` on both server and client. Use `sv_showspawnnames` on both server and client to see what net IDs they got. Mark effect actors as `clientside` and `+NONETID` so that they don't receive `Net ID` from player's pool to reduce a desync probability and simplify debugging.
