@@ -8,7 +8,7 @@
 - `+INVISIBLE_TO_TRACER` - to make actor invisible to it's tracer
 - `+SXF_TRANSFERSPRITE` - to transfer player's sprite to an item he spawned. The flag is used in `A_SpawnItemEx`
 - `+DONTMEDAL` - to not grant medals for attacks caused by this weapon or projectile
-- `+NOMORPHLIMITATIONS` - removes morph limitations, like not playing land sounds, or not switching weapons, or not being affected by speed powerup
+- `+NOMORPHLIMITATIONS` - removes morph limitations, like not playing land sounds, or not switching weapons, or not being affected by speed powerup. It also keeps player pitch and velocity when morphing.
 
 
 ## Decorate ported from Zandronum 3.1 or GZDoom
