@@ -49,12 +49,12 @@ Q-Zandronum has a concept called `Second jump`. To trigger second jump you need 
 | Player.SecondJumpAmount | APROP_SecondJumpAmount | 0 | Amount of second jumps available to the player. Using `-1` will grant infinite second jumps |
 | +WALLJUMP | APROP_WallJump |  | Seconds jumps can only be triggered when the player is near a wall |
 | +WALLJUMPV2 | APROP_WallJumpV2 |  | Same as the above, but the player will be thrusted at a opposite direction of a wall instead of based on player input |
-| +GROUNDSECONDJUMP | - |  | Allows the actor to perform second jumps right from the ground |
-| +ABSOLUTESECONDJUMP | - |  | Second jumps will set velocity instead of adding to it |
+| +GROUNDSECONDJUMP | APROP_GroundSecondJump |  | Allows the actor to perform second jumps right from the ground |
+| +ABSOLUTESECONDJUMP | APROP_AbsoluteSecondJump |  | Second jumps will set velocity instead of adding to it |
 | +DOUBLETAPJUMP | APROP_DoubleTapJump |  | Disable second jumps by pressing `+jump` key and instead do a second jump by double tapping movement keys. However, it doesn't disable the `+user4` key if `+USER4JUMP` is ON. |
 | +EDGEJUMP | APROP_EdgeJump |  | By default first jumps will override vertical velocity. Using this flag will instead add jump velocity to whatever the player had at the moment, thus allowing much higher jumps when taking ramps, stairs or ledges. Make sure to assign a sound to `*edgejump` alias or else edge jumps will be silent |
 | +ELEVATORJUMP | APROP_ElevatorJump |  | Jumping on an elevator that is moving up will make player jump higher |
-| +USER4JUMP | - |  | Binds second jump key to +user4 instead of +jump |
+| +USER4JUMP | APROP_User4Jump |  | Binds second jump key to +user4 instead of +jump |
 
 **Notes:**
 
