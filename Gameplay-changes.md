@@ -28,3 +28,4 @@
 - Added Quake movement that modders can enable to replace original Doom movement. Refer to [Movement changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Movement-changes) page for details.
 - Calling `maplist` cmd now works on multiplayer clients.
 - Added a `reportlumps [playername]` server command that will ask players to report their loaded wads and pk3s to the server. The server will then compare it with wads it loaded and report if something is different.
+- Increased maximum teams in team gamemodes from 4 to 16
