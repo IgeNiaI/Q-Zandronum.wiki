@@ -99,7 +99,7 @@ You cannot use this item directly, but most other items inherit it's properties.
 | `SelectedFontColor <color name>` | Depends on game | The font color to draw text with when the item is selected by keyboard or is hovered by a mouse. |
 | `SelectedBackground <image>` | Same as Background | The background image to draw when the item is selected by keyboard or is hovered by a mouse. |
 | `SelectedForeground <image>, <width>, <height>` | null | The image to draw ON TOP of background and text when the item is selected by keyboard or is hovered by a mouse. Please note that SelectedForeground has it's own width and height parameters. |
-| `EnableCVar <cvar>, <min>, <max>` | null | The . |
+| `EnableCVar <cvar>, <min>, <max>` | null | If the cvar is set and it's value is below <min> or above <max> range, the item becomes darkened and cannot be selected. |
 | `MouseArea <horizontal, vertical>` | Same as Size | Defines the area size where the item will react to mouse events. Useful when you want the mouse area to be different from actual item size. |
 
 
@@ -138,13 +138,47 @@ Designed to display a cvar and set it to different values, defined by a OptionVa
 
 
 
+### NumberField
+Similar to `Option`, but only works with number cvars. Instead of using a predefined values list, it allows to set any value within the min/max borders inclusively. Supports same parameters as `ActionableItem`, except for `Text` and `Padding`, plus the ones below.
+
+| Parameter | Default | Description |
+|---|---|---|
+| `CVar <cvar>` | null | The cvar to modify. This parameter is REQUIRED for the item to work correctly. |
+| `Range <min>, <max>, <step>` | 0, 100, 1 | The min/max range inclusively that the cvar can be set to, and the step by which the value changes on each click. |
+
+
+
+### Slider
+Similar to `NumberField`, but draws a slider instead of number directly. The user can move the slider with the mouse. Supports same parameters as `Label`, except for `Text`, `Font`, `FontColor`, `MaxTextWidth` and `Background`, plus the ones below.
+
+| Parameter | Default | Description |
+|---|---|---|
+| `NotSelectable` |  | This item can't be selected and activated. |
+| `CVar <cvar>` | null | The cvar to modify. This parameter is REQUIRED for the item to work correctly. |
+| `EnableCVar <cvar>, <min>, <max>` | null | If the cvar is set and it's value is below <min> or above <max> range, the item becomes darkened and cannot be selected. |
+| `Range <min>, <max>, <step>` | 0, 100, 1 | The min/max range inclusively that the cvar can be set to, and the step by which the value changes when moving the slider. |
+| `Textures <background image>, <slider image>, <selected slider image>, <slider image width>, <slider image height>` | Vanilla CONFONT slider | Sets textures for background and the moving slider as well as slider size. The slider size can be configured by the `Size` parameter. If not set, the slider will use the default CONFONT graphics and the slider size will reset accordingly. |
+
+
+
+### PlayerField
+Similar to `Option`, but only works with number cvars. Lets the user choose a player and sets it's index to a number cvar. Supports same parameters as `ActionableItem`, except for `Text` and `Padding`, plus the ones below.
+
+| Parameter | Default | Description |
+|---|---|---|
+| `AllowBots` |  | Allows the user to choose a bot player in the list. |
+| `AllowSelf` |  | Allows the user to choose himself in the list. |
+| `CVar <cvar>` | null | The cvar to modify. This parameter is REQUIRED for the item to work correctly. |
+
+
+
 ### Control
 Allows the user to configure a key bind for an action. Supports same parameters as `ActionableItem`, except for `Text`, plus the ones below.
 
 | Parameter | Default | Description |
 |---|---|---|
-| MapControl |  | When set, the bound key will be saved to the automap binds section. |
-| Action | null | The action to bind the key to. This parameter is REQUIED for the item to work correctly. |
+| `MapControl` |  | When set, the bound key will be saved to the automap binds section. |
+| `Action <action>` | null | The action to bind the key to. This parameter is REQUIED for the item to work correctly. |
 
 
 
@@ -153,7 +187,26 @@ Draws a flat color based on cvar value. When clicked, opens a menu for the user 
 
 | Parameter | Default | Description |
 |---|---|---|
-| CVar | null | The cvar to modify. This parameter is REQUIRED for the item to work correctly. |
+| `CVar <cvar>` | null | The cvar to modify. This parameter is REQUIRED for the item to work correctly. |
+
+
+
+### TextField
+Allows the user to edit a string cvar value directly. Supports same parameters as `ActionableItem`, except for `Text`, plus the ones below.
+
+| Parameter | Default | Description |
+|---|---|---|
+| `CVar <cvar>` | null | The cvar to modify. This parameter is REQUIRED for the item to work correctly. |
+
+
+
+### JoinMenuTeamOption
+Similar to `Option`, but only works with the `menu_jointeamidx` cvar. Allows the user to choose a team, which is later used when joining a game. Supports same parameters as `ActionableItem`, except for `Text` and `Padding`.
+
+
+
+### JoinPlayerClassOption
+Similar to `Option`, but only works with the `menu_joinclassidx` cvar. Allows the user to choose a class, which is later used when joining a game. Supports same parameters as `ActionableItem`, except for `Text` and `Padding`.
 
 
 
