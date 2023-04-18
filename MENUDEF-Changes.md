@@ -9,8 +9,7 @@
 - Added `menuuparrow` and `menudownarrow` entries for the `GAMEINFO` block in `MAPINFO`. When used, these two replace the up and down arrows that are displayed when you can scroll OptionMenu or FreeformMenu up and down respectively.
 
 ## New CCMD
-- `upmenu`
-goes one menu back
+- `upmenu` - goes one menu back
 - `setskirmishlevel <level name>` - accepts level names for parameters, like `MAP01`. When called, sets the `menu_skirmishlevel` cvar to that level. Also accepts `random` for level name. This is useful when creating custom skirmish menus.
 - `setcallvotemap <level name>` - same as above, but sets level for `menu_callvotemap` cvar, which is used in Call Vote menu.
 - When pressing the "Start Game!" button in skirmish menu, it calls the `menu_startskirmish` cmd. That cmd configures the game based on values from other skimish menu items, but it also force sets some flags based on gamemode. There is now an optional `customgamemode` parameter for `menu_startskirmish`, which prevents it from setting any flags. You can use it in conjunction with the [GAMEMODE](https://wiki.zandronum.com/GAMEMODE) lump to set flags the way your mod needs.
@@ -56,3 +55,5 @@ Label {
 ## FreeformMenu block parameters
 
 - 
+- `IfGame(<game> [, <game>...] ) {}` same as IfGame from OptionMenu, uses the code if the current game is one of those listed.
+- `IfOption(<option> [, <option>...]) {}` same as IfOption from OptionMenu, executes the subblock if each given option evaluates to true.
