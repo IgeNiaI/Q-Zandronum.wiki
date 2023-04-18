@@ -67,7 +67,7 @@ Label {
 ## FreeformMenu items
 
 ### Label
-The `Label` is a simple item that can print a text and draw an image. It cannot be interacted with.
+A simple item that can print a text and draw an image. It cannot be interacted with.
 
 | Parameter | Default | Description |
 |---|---|---|
@@ -101,7 +101,7 @@ You cannot use this item directly, but most other items inherit it's properties.
 | `MouseArea <horizontal, vertical>` | Same as Size | Defines the area size where the item will react to mouse events. Useful when you want the mouse area to be different from actual item size. |
 
 ### SubMenu
-The `SubMenu` is like `ActionableItem`, but opens another menu when clicked. It supports same parameters as `ActionableItem`, plus the ones below.
+Like `ActionableItem`, but opens another menu when clicked. Supports same parameters as `ActionableItem`, plus the ones below.
 
 | Parameter | Default | Description |
 |---|---|---|
@@ -109,7 +109,7 @@ The `SubMenu` is like `ActionableItem`, but opens another menu when clicked. It 
 | `Param <int param>` | 0 | Only useful when opening few built-in engine menus. Cannot be used at all in custom menus. When opening `EpisodeMenu`, the value sets the chosen player class index for singleplayer campaign. When opening `EpisodeMenu` with param `-2`, the player class will be set to what the `playerclass` cvar is set to. When opening the `StartGame` or `StartGameConfirm` menu, the param is the chosen difficulty index for singleplayer campaign. |
 
 ### Command
-The `Command` is like `Label`, but executes a console command or an alias when clicked. It supports same parameters as `ActionableItem`, plus the ones below.
+Like `ActionableItem`, but executes a console command or an alias when clicked. Supports same parameters as `ActionableItem`, plus the ones below.
 
 | Parameter | Default | Description |
 |---|---|---|
@@ -118,7 +118,32 @@ The `Command` is like `Label`, but executes a console command or an alias when c
 | `Command` | null | The console command or alias to execute. |
 
 ### Option
-The `Option` is designed to 
+Designed to display a cvar and set it to different values, defined by a OptionValue or OptionString block. Unlike it's OptionMenu counterpart, the FreeformMenu Option cannot be changed by keyboard arrow keys. The user has to use Enter and Backspace, or Left and Right mouse buttons to change the value forward and backward respectively. Supports same parameters as `ActionableItem`, except for `Text` and `Background`, plus the ones below.
+
+| Parameter | Default | Description |
+|---|---|---|
+| `CVar <cvar>` | null | The cvar to modify. This parameter is REQUIRED for the item to work correctly. |
+| `Values <block name>` | null | The OptionValue or OptionString block that defines a list of possible values for the cvar. This parameter is REQUIRED for the item to work correctly. |
+| `UnknownValueText "<text>"` | "Unknown" | The text to print if the cvar is set to a value that is not present in Values parameter. |
+| `BackgroundValues <block name>` | null | The OptionValue or OptionString block that defines the background image to draw when the cvar is set to a specific value. |
+| `UnknownBackground` | null | The background image to draw when the cvar is set to a value that is not present in Values parameter. |
+
+### Control
+Allows the user to configure a key bind for an action. Supports same parameters as `ActionableItem`, except for `Text`, plus the ones below.
+
+| Parameter | Default | Description |
+|---|---|---|
+| MapControl |  | When set, the bound key will be saved to the automap binds section. |
+| Action | null | The action to bind the key to. This parameter is REQUIED for the item to work correctly. |
+
+### ColorPicker
+Draws a flat color based on cvar value. When clicked, opens a menu for the user to change the color. Supports same parameters as `ActionableItem`, except for `Text`, `Padding`, `Background` and `SelectedBackground`, plus the ones below.
+
+| Parameter | Default | Description |
+|---|---|---|
+| CVar | null | The cvar to modify. This parameter is REQUIRED for the item to work correctly. |
+
+
 
 ### InsertFreeformMenu <menu name>
 Copies items from another FreeformMenu and inserts them at the position of `InsertFreeformMenu`. This is useful when creating menu blocks that should be displayed in multiple menus. Please note that the menu to insert has to be defined before the menu to insert to.
