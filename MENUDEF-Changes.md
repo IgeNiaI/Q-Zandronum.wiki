@@ -68,8 +68,17 @@ Label {
 
 ### Label
 The `Label` is a simple item that can print a text and draw an image. It cannot be interacted with.
-The possible parameters are
 
+| Parameter | Default | Description |
+|---|---|---|
+| Static |  | The item position is always the same on screen. It is not affected by TopPadding, CenterMenu or scroll position at all |
+| NotOnTitlemap |  | The item will not be displayed when current map is TITLEMAP. |
+| NotInSingleplayer |  | The item will not be displayed when playing a cooperative gamemode (cooperative, survival, invasion) in singleplayer. |
+| NotInBotplay |  | The item will not be displayed when playing a deathmatch gamemode (deathmatch, tdm, ctf) in singleplayer. |
+| NotInMultiplayer |  | The item will not be displayed when playing a multiplayer match, no matter what gamemode it is. |
+| Pos <horizontal>, <vertical> | 0, 0 | The item position. Please note that by default horizontal position is relative to center of the screen, so positive value will be right of center, and negative left of center. |
+| Size <horizontal, vertical> | 0, 0 |  |
+|  |  |  |
 
 ### InsertFreeformMenu <menu name>
 Copies items from another FreeformMenu and inserts them at the position of `InsertFreeformMenu`. This is useful when creating menu blocks that should be displayed in multiple menus. Please note that the menu to insert has to be defined before the menu to insert to.
