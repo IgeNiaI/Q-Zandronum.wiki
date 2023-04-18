@@ -1,5 +1,19 @@
-Work in progress...
+**NOTE: This page covers all changes related to menus, not just MENUDEF specifically..
+
+## Misc
+- Bound action button names in bind menu are now uppercase.
+- VideoModeMenu no longer shows options for letterbox resolutions.
+- VideoModeMenu no longer prints multiple options for same resoltion.
 
 ## New CCMD
 - `upmenu` - goes one menu back
-- `setskirmishlevel` - 
+- `setskirmishlevel <level name>` - accepts level names for parameters, like `MAP01`. When called, sets the `menu_skirmishlevel` cvar to that level. Also accepts `random` for level name. This is useful when creating custom skirmish menus.
+- `setcallvotemap <level name>` - same as above, but sets level for `menu_callvotemap` cvar, which is used in Call Vote menu.
+- When pressing the "Start Game!" button in skirmish menu, it calls the `menu_startskirmish` cmd. That cmd configures the game based on values from other skimish menu items, but it also force sets some flags based on gamemode. There is now an optional `customgamemode` parameter for `menu_startskirmish`, which prevents it from setting any flags. You can use it in conjunction with the [GAMEMODE](https://wiki.zandronum.com/GAMEMODE) lump to set flags the way your mod needs.
+
+## ListMenu and OptionMenu additions
+- Backported `AddListMenu` and `AddOptionMenu` from gzdoom, you can now make mods that add elements to existing menus.
+- Added `SubMenuCentered` and `CommandCentered` items for OptionMenu, which work exactly same as `SubMenu` and `Command`, but the text is perfectly centered.
+- The `ScreenResolution` item now centers resolution texts.
+- The `ScreenResolution` item now has an optional Int parameter that sets maximum width for the item. That way you can you can bring the three resolution columns closer, which is especially fancy on wide screen monitors.
+
