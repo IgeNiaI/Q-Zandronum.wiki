@@ -12,6 +12,7 @@
 - [Weapons changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Weapons-changes)
 - [New Decorate and ACS Functions](https://github.com/IgeNiaI/Q-Zandronum/wiki/New-Decorate-and-ACS-functions)
 - [SBARINFO changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/SBARINFO-changes)
+- [MENUDEF changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/MENUDEF-Changes)
 - [GAMEMODE changes](https://wiki.zandronum.com/GAMEMODE)
 - [How to make your mod feel lagless in multiplayer, aka "Predicted Functions"](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer)
 - [Client predictable map ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-map-ACS-scripts)
