@@ -25,5 +25,24 @@
 
 `FreeformMenu` lets you freely position elements on both X and Y axes, with any custom width and height.
 
-If you position an element below vertical screen boundaries, the menu will automatically become scrollable. However, you can only scroll the menu vertically. Items places outside horizontal boundaries can still be selected and activated by keyboard, but users cannot scroll the menu to them and thus cannot activate them with a mouse.
+If you position an element below vertical screen boundaries, the menu will automatically become scrollable. However, you can only scroll the menu vertically. Menu items placed outside horizontal boundaries can still be selected and activated by keyboard, but users cannot scroll the menu to them and thus cannot activate them with a mouse.
 
+Coordinates used for item position and size are scaled based on player's resolution. For example, on FullHD 1920x1080 resolution 1 coordinate unit equals to 4 screen pixels. That way your menu elements will cover the same menu area no matter the player resolution.
+
+The FreeformMenu items are defined like below. That item will print the "This is a label" text at position 0,20 , and it will draw the STFB3 image scaled up to 420x35 units.
+```
+Label {
+	Pos 0, 20
+	Size 420, 35
+	Text "This is a label"
+	Background STFB3
+}
+```
+
+You can also define multiple parameters on same line
+```
+Label {
+	Pos 0, 20		Text "This is a label"
+	Size 420, 35	Background STFB3
+}
+```
