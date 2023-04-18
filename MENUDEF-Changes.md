@@ -20,7 +20,7 @@
 - The `ScreenResolution` item now centers resolution texts.
 - The `ScreenResolution` item now has an optional Int parameter that sets maximum width for the item. That way you can you can bring the three resolution columns closer, which is especially fancy on wide screen monitors.
 
-## FreeformMenu
+# FreeformMenu
 `FreeformMenu` is an entirely new menu type that lets you create more complex and modern menus. Take a look at an [example of what you can create](https://www.youtube.com/watch?v=KZfOXvcX-lk).
 
 `FreeformMenu` lets you freely position elements on both X and Y axes, with any custom width and height.
@@ -29,14 +29,16 @@ If you position an element below vertical screen boundaries, the menu will autom
 
 Coordinates used for item position and size are scaled based on player's resolution. For example, on FullHD 1920x1080 resolution 1 coordinate unit equals to 4 screen pixels. That way your menu elements will cover the same menu area no matter the player resolution.
 
-The FreeformMenu items are defined like below. That item will print the "This is a label" text at position 0,20 , and it will draw the STFB3 image scaled up to 420x35 units.
+The FreeformMenu menu and items are defined like below. That menu will draw the STFB3 texture at coordinates 0,20 and scaled to 420x35 units. It will then print the "This is a label" text on top of it.
 
 ```
-Label {
-	Pos 0, 20
-	Size 420, 35
-	Text "This is a label"
-	Background STFB3
+FreeformMenu ExampleMenu {
+	Label {
+		Pos 0, 20
+		Size 420, 35
+		Text "This is a label"
+		Background STFB3
+	}
 }
 ```
 
@@ -48,3 +50,7 @@ Label {
 	Size 420, 35	Background STFB3
 }
 ```
+
+## FreeformMenu parameters
+
+- 
