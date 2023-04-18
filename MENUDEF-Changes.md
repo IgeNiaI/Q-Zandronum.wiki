@@ -64,6 +64,12 @@ Label {
 - `IfGame(<game> [, <game>...] ) {}` - same as IfGame from OptionMenu, uses the code if the current game is one of those listed.
 - `IfOption(<option> [, <option>...]) {}` - same as IfOption from OptionMenu, executes the subblock if each given option evaluates to true.
 
+## FreeformMenu items
+
+### Label
+The `Label` is a simple item that can print a text and draw an image. It cannot be interacted with.
+The possible parameters are
+
 
 ### InsertFreeformMenu <menu name>
 Copies items from another FreeformMenu and inserts them at the position of `InsertFreeformMenu`. This is useful when creating menu blocks that should be displayed in multiple menus. Please note that the menu to insert has to be defined before the menu to insert to.
