@@ -80,13 +80,22 @@ The `Label` is a simple item that can print a text and draw an image. It cannot 
 | `Size <horizontal>, <vertical>` | 0, 0 | Defines the size of background image and cuts any text that exceeds specified boundaries. If you pass -2 for both horizontal and vertical values, the label size will be equal to background image size. |
 | `Padding <horizontal>, <vertical>` | 0, 0 | Offsets the text to the right and bottom by given amount. |
 | `Gravity <horizontal>, <vertical>` | center, top | Defines the relative side of the screen to which the item position is calculated. Possible values for horizontal gravity are `left`, `center` and `right`, and for vertical gravity are `top`, `center`, `bottom`. |
-| `Anchor <horizontal>, <vertical>` | center, top | Defines the anchor point within the item to which it's position and size is calculated. This is the point that you move around using `Pos` parameter. Possible values for horizontal anchor are `left`, `center` and `right`, and for vertical anchor are `top`, `center`, `bottom`. |
+| `Anchor <horizontal>, <vertical>` | center, top | Defines the anchor point within the item to which it's position, size and mouse area are calculated. This is the point that you move around using `Pos` parameter. Possible values for horizontal anchor are `left`, `center` and `right`, and for vertical anchor are `top`, `center`, `bottom`. |
 | `VisibilityCVar <cvar>, <min>, <max>` | null | If the specified cvar value is within the min/max range inclusively, the item will be visible, otherwise it will be hidden. |
 | `Text "<text>"` | "" | The text to print |
 | `Font <font>` | SmallFont | The font to use when printing text |
 | `FontColor <color name>` | Depends on game | The font color when printing text |
 | `MaxTextWidth <horizontal>` | 0 | If above 0 and if the text visual width exceeds the specified number, the text will be split and drawn on multiple lines. |
 | `Background <image>` | null | An image to draw behind the text. |
+
+### SubMenu
+The `SubMenu` is like `Label`, but opens another menu when clicked. It supports same parameters as `Label`, plus the ones below:
+
+| Parameter | Default | Description |
+|---|---|---|
+| `MouseArea <horizontal, vertical>` | Same as Size | Defines the area size where the item will react to mouse events. Useful when you want the mouse area to be different from actual item size. |
+| `Menu <menu name>` | null | The menu to open when clicked. |
+| `Param <int param>` | 0 | Only useful when opening few built-in engine menus. Cannot be used at all in custom menus. When opening `EpisodeMenu`, the value sets the chosen player class index for singleplayer campaign. When opening `EpisodeMenu` with param `-2`, the player class will be set to what the `playerclass` variable is set to. When opening the `StartGame` or `StartGameConfirm` menu, the param is the chosen difficulty index for singleplayer campaign. |
 
 ### InsertFreeformMenu <menu name>
 Copies items from another FreeformMenu and inserts them at the position of `InsertFreeformMenu`. This is useful when creating menu blocks that should be displayed in multiple menus. Please note that the menu to insert has to be defined before the menu to insert to.
