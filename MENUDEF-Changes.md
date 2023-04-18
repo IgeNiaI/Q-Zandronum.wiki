@@ -88,6 +88,8 @@ A simple item that can print a text and draw an image. It cannot be interacted w
 | `MaxTextWidth <horizontal>` | 0 | If above 0 and if the text visual width exceeds the specified number, the text will be split and drawn on multiple lines. |
 | `Background <image>` | null | An image to draw behind the text. |
 
+
+
 ### ActionableItem
 You cannot use this item directly, but most other items inherit it's properties. It is listed here to avoid repeating the same parameters over and over for other items. It inherits all parameters from `Label`, and adds new ones listed below.
 
@@ -100,6 +102,8 @@ You cannot use this item directly, but most other items inherit it's properties.
 | `EnableCVar <cvar>, <min>, <max>` | null | The . |
 | `MouseArea <horizontal, vertical>` | Same as Size | Defines the area size where the item will react to mouse events. Useful when you want the mouse area to be different from actual item size. |
 
+
+
 ### SubMenu
 Like `ActionableItem`, but opens another menu when clicked. Supports same parameters as `ActionableItem`, plus the ones below.
 
@@ -107,6 +111,8 @@ Like `ActionableItem`, but opens another menu when clicked. Supports same parame
 |---|---|---|
 | `Menu <menu name>` | null | The menu to open when clicked. |
 | `Param <int param>` | 0 | Only useful when opening few built-in engine menus. Cannot be used at all in custom menus. When opening `EpisodeMenu`, the value sets the chosen player class index for singleplayer campaign. When opening `EpisodeMenu` with param `-2`, the player class will be set to what the `playerclass` cvar is set to. When opening the `StartGame` or `StartGameConfirm` menu, the param is the chosen difficulty index for singleplayer campaign. |
+
+
 
 ### Command
 Like `ActionableItem`, but executes a console command or an alias when clicked. Supports same parameters as `ActionableItem`, plus the ones below.
@@ -116,6 +122,8 @@ Like `ActionableItem`, but executes a console command or an alias when clicked. 
 | `SafeCommand` |  | The user will be asked to confirm the action before executing the command. |
 | `MouseArea <horizontal, vertical>` | Same as Size | Defines the area size where the item will react to mouse events. Useful when you want the mouse area to be different from actual item size. |
 | `Command` | null | The console command or alias to execute. |
+
+
 
 ### Option
 Designed to display a cvar and set it to different values, defined by a OptionValue or OptionString block. Unlike it's OptionMenu counterpart, the FreeformMenu Option cannot be changed by keyboard arrow keys. The user has to use Enter and Backspace, or Left and Right mouse buttons to change the value forward and backward respectively. Supports same parameters as `ActionableItem`, except for `Text` and `Background`, plus the ones below.
@@ -128,6 +136,8 @@ Designed to display a cvar and set it to different values, defined by a OptionVa
 | `BackgroundValues <block name>` | null | The OptionValue or OptionString block that defines the background image to draw when the cvar is set to a specific value. |
 | `UnknownBackground` | null | The background image to draw when the cvar is set to a value that is not present in Values parameter. |
 
+
+
 ### Control
 Allows the user to configure a key bind for an action. Supports same parameters as `ActionableItem`, except for `Text`, plus the ones below.
 
@@ -135,6 +145,8 @@ Allows the user to configure a key bind for an action. Supports same parameters 
 |---|---|---|
 | MapControl |  | When set, the bound key will be saved to the automap binds section. |
 | Action | null | The action to bind the key to. This parameter is REQUIED for the item to work correctly. |
+
+
 
 ### ColorPicker
 Draws a flat color based on cvar value. When clicked, opens a menu for the user to change the color. Supports same parameters as `ActionableItem`, except for `Text`, `Padding`, `Background` and `SelectedBackground`, plus the ones below.
