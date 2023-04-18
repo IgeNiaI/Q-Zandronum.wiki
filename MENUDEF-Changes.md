@@ -21,8 +21,9 @@
 - The `ScreenResolution` item now has an optional Int parameter that sets maximum width for the item. That way you can you can bring the three resolution columns closer, which is especially fancy on wide screen monitors.
 
 ## FreeformMenu
-FreeformMenu is an entirely new menu type that lets you create more complex and modern menus. Take a look at an [example of what you can create](https://www.youtube.com/watch?v=KZfOXvcX-lk).
+`FreeformMenu` is an entirely new menu type that lets you create more complex and modern menus. Take a look at an [example of what you can create](https://www.youtube.com/watch?v=KZfOXvcX-lk).
 
-- FreeformMenu lets you freely position elements on both X and Y axes, with any custom width and height.
-- If you position an element below vertical screen boundaries, the menu will automatically become scrollable. However, you can only scroll the menu vertically. Items places outside horizontal boundaries can still be selected and activated by keyboard, but users cannot scroll the menu to them and thus cannot activate them with a mouse.
+`FreeformMenu` lets you freely position elements on both X and Y axes, with any custom width and height.
+
+If you position an element below vertical screen boundaries, the menu will automatically become scrollable. However, you can only scroll the menu vertically. Items places outside horizontal boundaries can still be selected and activated by keyboard, but users cannot scroll the menu to them and thus cannot activate them with a mouse.
 
