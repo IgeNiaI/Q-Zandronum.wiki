@@ -71,14 +71,17 @@ The `Label` is a simple item that can print a text and draw an image. It cannot 
 
 | Parameter | Default | Description |
 |---|---|---|
-| Static |  | The item position is always the same on screen. It is not affected by TopPadding, CenterMenu or scroll position at all |
-| NotOnTitlemap |  | The item will not be displayed when current map is TITLEMAP. |
-| NotInSingleplayer |  | The item will not be displayed when playing a cooperative gamemode (cooperative, survival, invasion) in singleplayer. |
-| NotInBotplay |  | The item will not be displayed when playing a deathmatch gamemode (deathmatch, tdm, ctf) in singleplayer. |
-| NotInMultiplayer |  | The item will not be displayed when playing a multiplayer match, no matter what gamemode it is. |
-| Pos <horizontal>, <vertical> | 0, 0 | The item position. Please note that by default horizontal position is relative to center of the screen, so positive value will be right of center, and negative left of center. |
-| Size <horizontal>, <vertical> | 0, 0 |  |
-|  |  |  |
+| `Static` |  | The item position is always the same on screen. It is not affected by TopPadding, CenterMenu or scroll position at all |
+| `NotOnTitlemap` |  | The item will not be displayed when current map is TITLEMAP. |
+| `NotInSingleplayer` |  | The item will not be displayed when playing a cooperative gamemode (cooperative, survival, invasion) in singleplayer. |
+| `NotInBotplay` |  | The item will not be displayed when playing a deathmatch gamemode (deathmatch, tdm, ctf) in singleplayer. |
+| `NotInMultiplayer` |  | The item will not be displayed when playing a multiplayer match, no matter what gamemode it is. |
+| `Pos <horizontal>, <vertical>` | 0, 0 | The item position. Please note that by default horizontal position is relative to center of the screen, so positive value will be right of center, and negative left of center. |
+| `Size <horizontal>, <vertical>` | 0, 0 | Defines the size of background image and cuts any text that exceeds specified boundaries. If you pass -2 for both horizontal and vertical values, the label size will be equal to background image size. |
+| `Padding <horizontal>, <vertical>` | 0, 0 | Offsets the text to the right and bottom by given amount. |
+| `Gravity <horizontal>, <vertical>` | center, top | Defines the relative side of the screen to which the item position is calculated. Possible values for horizontal gravity are `left`, `center` and `right`, and for vertical gravity are `top`, `center`, `bottom`. |
+| `Anchor <horizontal>, <vertical>` | center, top | Defines the anchor point within the item to which it's position and size is calculated. This is the point that you move around using `Pos` parameter. Possible values for horizontal anchor are `left`, `center` and `right`, and for vertical anchor are `top`, `center`, `bottom`. |
+| `VisibilityCVar` <cvar>, <min>, <max> | null | If the specified cvar value is within the min/max range inclusively, the item will be visible, otherwise it will be hidden. |
 
 ### InsertFreeformMenu <menu name>
 Copies items from another FreeformMenu and inserts them at the position of `InsertFreeformMenu`. This is useful when creating menu blocks that should be displayed in multiple menus. Please note that the menu to insert has to be defined before the menu to insert to.
