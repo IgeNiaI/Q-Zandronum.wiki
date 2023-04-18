@@ -88,14 +88,37 @@ The `Label` is a simple item that can print a text and draw an image. It cannot 
 | `MaxTextWidth <horizontal>` | 0 | If above 0 and if the text visual width exceeds the specified number, the text will be split and drawn on multiple lines. |
 | `Background <image>` | null | An image to draw behind the text. |
 
-### SubMenu
-The `SubMenu` is like `Label`, but opens another menu when clicked. It supports same parameters as `Label`, plus the ones below:
+### ActionableItem
+You cannot use this item directly, but most other items inherit it's properties. It is listed here to avoid repeating the same parameters over and over for other items. It inherits all parameters from `Label`, and adds new ones listed below.
 
 | Parameter | Default | Description |
 |---|---|---|
+| `NotSelectable` |  | This item can't be selected and activated. |
+| `SelectedFontColor <color name>` | Depends on game | The font color to draw text with when the item is selected by keyboard or is hovered by a mouse. |
+| `SelectedBackground <image>` | Same as Background | The background image to draw when the item is selected by keyboard or is hovered by a mouse. |
+| `SelectedForeground <image>, <width>, <height>` | null | The image to draw ON TOP of background and text when the item is selected by keyboard or is hovered by a mouse. Please note that SelectedForeground has it's own width and height parameters. |
+| `EnableCVar <cvar>, <min>, <max>` | null | The . |
 | `MouseArea <horizontal, vertical>` | Same as Size | Defines the area size where the item will react to mouse events. Useful when you want the mouse area to be different from actual item size. |
+
+### SubMenu
+The `SubMenu` is like `ActionableItem`, but opens another menu when clicked. It supports same parameters as `ActionableItem`, plus the ones below.
+
+| Parameter | Default | Description |
+|---|---|---|
 | `Menu <menu name>` | null | The menu to open when clicked. |
-| `Param <int param>` | 0 | Only useful when opening few built-in engine menus. Cannot be used at all in custom menus. When opening `EpisodeMenu`, the value sets the chosen player class index for singleplayer campaign. When opening `EpisodeMenu` with param `-2`, the player class will be set to what the `playerclass` variable is set to. When opening the `StartGame` or `StartGameConfirm` menu, the param is the chosen difficulty index for singleplayer campaign. |
+| `Param <int param>` | 0 | Only useful when opening few built-in engine menus. Cannot be used at all in custom menus. When opening `EpisodeMenu`, the value sets the chosen player class index for singleplayer campaign. When opening `EpisodeMenu` with param `-2`, the player class will be set to what the `playerclass` cvar is set to. When opening the `StartGame` or `StartGameConfirm` menu, the param is the chosen difficulty index for singleplayer campaign. |
+
+### Command
+The `Command` is like `Label`, but executes a console command or an alias when clicked. It supports same parameters as `ActionableItem`, plus the ones below.
+
+| Parameter | Default | Description |
+|---|---|---|
+| `SafeCommand` |  | The user will be asked to confirm the action before executing the command. |
+| `MouseArea <horizontal, vertical>` | Same as Size | Defines the area size where the item will react to mouse events. Useful when you want the mouse area to be different from actual item size. |
+| `Command` | null | The console command or alias to execute. |
+
+### Option
+The `Option` is designed to 
 
 ### InsertFreeformMenu <menu name>
 Copies items from another FreeformMenu and inserts them at the position of `InsertFreeformMenu`. This is useful when creating menu blocks that should be displayed in multiple menus. Please note that the menu to insert has to be defined before the menu to insert to.
