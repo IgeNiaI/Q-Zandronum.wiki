@@ -54,6 +54,16 @@ Label {
 
 ## FreeformMenu block parameters
 
-- 
-- `IfGame(<game> [, <game>...] ) {}` same as IfGame from OptionMenu, uses the code if the current game is one of those listed.
-- `IfOption(<option> [, <option>...]) {}` same as IfOption from OptionMenu, executes the subblock if each given option evaluates to true.
+- `DontDim` - the menu won't dim background at all.
+- `ResetScroll` - resets scroll position to 0 every time the menu opens.
+- `TopPadding <units>` - offsets all menu elements down by specified units amount. Does not affect Static items. Default is `0`.
+- `CenterMenu` - if the menu height is lower than the screen height, the menu will be centered vertically. Does not affect Static items.
+- `OverrideHeight <units>` - force sets the menu height to specified amount, no matter how much space menu items take.
+- `DefaultSelection <index>` - when opening the menu, the specified item will be automatically selected. Please note that moving the mouse resets the selected item. Default is `-1`, which makes the most top left item selected by default. You can also pass `-2`, which resets selected item to none every time the menu is opened.
+- `NoBackButton` - removes the back button that is drawn by default on all menus. When using this, it is recommended to add some other back button so that users could go back using a mouse. Users can also still go back using the Escape key.
+- `IfGame(<game> [, <game>...] ) {}` - same as IfGame from OptionMenu, uses the code if the current game is one of those listed.
+- `IfOption(<option> [, <option>...]) {}` - same as IfOption from OptionMenu, executes the subblock if each given option evaluates to true.
+
+
+### InsertFreeformMenu <menu name>
+Copies items from another FreeformMenu and inserts them at the position of `InsertFreeformMenu`. This is useful when creating menu blocks that should be displayed in multiple menus. Please note that the menu to insert has to be defined before the menu to insert to.
