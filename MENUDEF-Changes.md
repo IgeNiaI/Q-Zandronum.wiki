@@ -30,6 +30,7 @@ If you position an element below vertical screen boundaries, the menu will autom
 Coordinates used for item position and size are scaled based on player's resolution. For example, on FullHD 1920x1080 resolution 1 coordinate unit equals to 4 screen pixels. That way your menu elements will cover the same menu area no matter the player resolution.
 
 The FreeformMenu items are defined like below. That item will print the "This is a label" text at position 0,20 , and it will draw the STFB3 image scaled up to 420x35 units.
+
 ```
 Label {
 	Pos 0, 20
@@ -40,6 +41,7 @@ Label {
 ```
 
 You can also define multiple parameters on same line
+
 ```
 Label {
 	Pos 0, 20		Text "This is a label"
