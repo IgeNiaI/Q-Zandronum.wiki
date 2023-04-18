@@ -33,12 +33,12 @@ The FreeformMenu menu and items are defined like below. That menu will draw the 
 
 ```
 FreeformMenu ExampleMenu {
-	Label {
-		Pos 0, 20
-		Size 420, 35
-		Text "This is a label"
-		Background STFB3
-	}
+    Label {
+        Pos 0, 20
+        Size 420, 35
+        Text "This is a label"
+        Background STFB3
+    }
 }
 ```
 
@@ -46,8 +46,8 @@ You can also define multiple parameters on same line like below
 
 ```
 Label {
-	Pos 0, 20	Text "This is a label"
-	Size 420, 35	Background STFB3
+    Pos 0, 20       Text "This is a label"
+    Size 420, 35    Background STFB3
 }
 ```
 
