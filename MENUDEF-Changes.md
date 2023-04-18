@@ -5,6 +5,7 @@
 - VideoModeMenu no longer shows options for letterbox resolutions.
 - VideoModeMenu no longer prints multiple options for same resoltion.
 - The skirmish and call vote menus have an Option item that lets you select a map. That item uses the `ZA_Levels` OptionValue list, which is populated automatically by the engine. That levels list prints both map name and title (for example "MAP01 - Entryway"), which is not always desired. There are now new `ZA_LevelNames` and `ZA_LevelTitles` OptionValue lists that only contain map names (MAP01) and map titles (Entryway) respectively.
+- Added a `ZA_LevelPreviews` OptionValue list, which can be used to display level preview images in FreeformMenu. The level preview is set using the new MAPINFO `PreviewPic` map properly. If the preview image is not set, it defaults to `NOMAPPIC` image. That image is not present in engine by default and has to be set by the mod.
 - Added a `menubackbutton_selection` entry for the `GAMEINFO` block in `MAPINFO`. It is similar to `menubackbutton` entry and lets you set a back button graphic to draw when it is being hovered by a mouse.
 - Added `menuuparrow` and `menudownarrow` entries for the `GAMEINFO` block in `MAPINFO`. When used, these two replace the up and down arrows that are displayed when you can scroll OptionMenu or FreeformMenu up and down respectively.
 
