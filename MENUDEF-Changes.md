@@ -40,11 +40,11 @@ Label {
 }
 ```
 
-You can also define multiple parameters on same line
+You can also define multiple parameters on same line like below
 
 ```
 Label {
-	Pos 0, 20		Text "This is a label"
+	Pos 0, 20	Text "This is a label"
 	Size 420, 35	Background STFB3
 }
 ```
