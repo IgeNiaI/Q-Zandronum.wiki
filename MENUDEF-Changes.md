@@ -77,7 +77,7 @@ The `Label` is a simple item that can print a text and draw an image. It cannot 
 | NotInBotplay |  | The item will not be displayed when playing a deathmatch gamemode (deathmatch, tdm, ctf) in singleplayer. |
 | NotInMultiplayer |  | The item will not be displayed when playing a multiplayer match, no matter what gamemode it is. |
 | Pos <horizontal>, <vertical> | 0, 0 | The item position. Please note that by default horizontal position is relative to center of the screen, so positive value will be right of center, and negative left of center. |
-| Size <horizontal, vertical> | 0, 0 |  |
+| Size <horizontal>, <vertical> | 0, 0 |  |
 |  |  |  |
 
 ### InsertFreeformMenu <menu name>
