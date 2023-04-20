@@ -184,7 +184,7 @@ Allows the user to configure a key bind for an action. Supports same parameters 
 
 
 ### ColorPicker
-Draws a flat color based on cvar value. When clicked, opens a menu for the user to change the color. Supports same parameters as `ActionableItem`, except for `Text`, `Padding`, `Background` and `SelectedBackground`, plus the ones below.
+Draws a flat color based on cvar value. When clicked, opens a menu for the user to change the color. Supports same parameters as `ActionableItem`, except for `Padding`, `Background` and `SelectedBackground`, plus the ones below.
 
 | Parameter | Default | Description |
 |---|---|---|
