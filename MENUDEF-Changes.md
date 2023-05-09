@@ -213,3 +213,25 @@ Similar to `Option`, but only works with the `menu_joinclassidx` cvar. Allows th
 
 ### InsertFreeformMenu <menu name>
 Copies items from another FreeformMenu and inserts them at the position of `InsertFreeformMenu`. This is useful when creating menu blocks that should be displayed in multiple menus. Please note that the menu to insert has to be defined before the menu to insert to.
+
+
+# AddFreeformMenu <menu name to add to> [below <item action>]
+You can add items to existing menus by using a `AddFreeformMenu` block. The added item coordinates stay global just like in original menu. The below example adds a second label to an existing menu named "ExampleMenu":
+```
+AddFreeformMenu "ExampleMenu" {
+    Label {
+        Pos 0, 40       Text "This is an added label"
+        Size 420, 35    Background STFB3
+    }
+}
+```
+
+You can also add new items below existing item in parent menu. In that case the Y coordinate will be relative to the existing item. However, you can only add items below items that have action assigned to them, like `Menu` for `SubMenu` item, or `Command` for `Command` item.
+```
+AddFreeformMenu "ExampleMenu" below "ExampleCommand" {
+    Label {
+        Pos 0, 40       Text "This is an added label"
+        Size 420, 35    Background STFB3
+    }
+}
+```
