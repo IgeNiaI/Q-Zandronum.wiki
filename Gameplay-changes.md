@@ -1,5 +1,6 @@
 **NOTE: Keep in mind that below changes are relative to Zandronum 3.0**
 
+- Added OpenAL sound backend support, which is enabled by default on fresh install.
 - Player FOV no longer resets on respawn. Also server can no longer enforce FOV for players.
 - Added `fov_change_cooldown_tics` cvar to limit fov change in multiplayer games.
 - Made mouse input more responsive. You can use `cl_useskulltagmouse` to restore old interpolated behavior.
