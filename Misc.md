@@ -8,7 +8,7 @@
 - Added a `m_zoomedscale` cvar to configure mouse sensitivity when zoomed.
 - Added a `vid_maxfps` cvar.
 - Added a `cl_fovchangespeed` cvar to configure how fast player FOV changes.
-- Added a `pos` console command to show player's position.
+- Added a `sv_fulltranslatesaturation` cvar to disable lowering enemy color override saturation.
 - Replaced `crosshairscale` bool cvar with `crosshairscalef` floar cvar that makes crosshair scale more configurable.
 - The game will display a "lagging" icon in scoreboard for lagging players.
 - The game will display an "in menu" icon above the player and in scoreboard when the player is in menu.
