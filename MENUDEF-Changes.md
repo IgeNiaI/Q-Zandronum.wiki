@@ -4,14 +4,21 @@
 - Bound action button names in bind menu are now uppercase.
 - VideoModeMenu no longer shows options for letterbox resolutions.
 - VideoModeMenu no longer prints multiple options for same resoltion.
-- The skirmish and call vote menus have an Option item that lets you select a map. That item uses the `ZA_Levels` OptionValue list, which is populated automatically by the engine. That levels list prints both map name and title (for example "MAP01 - Entryway"), which is not always desired. There are now new `ZA_LevelNames` and `ZA_LevelTitles` OptionValue lists that only contain map names (MAP01) and map titles (Entryway) respectively.
-- Added a `ZA_LevelPreviews` OptionValue list, which can be used to display level preview images in FreeformMenu. The level preview is set using the new MAPINFO `PreviewPic` map properly. If the preview image is not set, it defaults to `NOMAPPIC` image. That image is not present in engine by default and has to be set by the mod.
 - Added a `menubackbutton_selection` entry for the `GAMEINFO` block in `MAPINFO`. It is similar to `menubackbutton` entry and lets you set a back button graphic to draw when it is being hovered by a mouse.
 - Added `menuuparrow` and `menudownarrow` entries for the `GAMEINFO` block in `MAPINFO`. When used, these two replace the up and down arrows that are displayed when you can scroll OptionMenu or FreeformMenu up and down respectively.
 
+## Maps related
+- The skirmish and call vote menus have an Option item that lets you select a map. That item uses the `ZA_Levels` OptionValue list, which is populated automatically by the engine. That levels list prints both map name and title (for example "MAP01 - Entryway"), which is not always desired. There are now new `ZA_LevelNames` and `ZA_LevelTitles` OptionValue lists that only contain map names (MAP01) and map titles (Entryway) respectively.
+- Added a `ZA_LevelPreviews` OptionValue list, which can be used to display level preview images in FreeformMenu. The level preview is set using the new MAPINFO `PreviewPic` map properly. If the preview image is not set, it defaults to `NOMAPPIC` image. That image is not present in engine by default and has to be set by the mod.
+- Added map category flags for `MAPINFO` (`Category1`, `Category2`, ..., `Category9`), which adds them to respected category OptionValue (`ZA_Levels#`, `ZA_LevelNames#`, `ZA_LevelTitles#`, `ZA_LevelPreviews#`)
+- Added `menu_skirmishlevel1`, `menu_skirmishlevel2`, ..., `menu_skirmishlevel9` cvars to represent currently selected map for respected category, same as `menu_skirmishlevel` does for default maps list.
+- You can remove a map from default `ZA_Levels` list (and `ZA_LevelNames`, `ZA_LevelTitles` and `ZA_LevelPreviews`) using `NotInCategory0` flag. That is useful if you don't want to see `TITLEMAP` in the list, or the `MAP##` maps from IWADs.
+- Added `ZA_LevelsLoaded`, `ZA_LevelNamesLoaded`, `ZA_LevelTitlesLoaded`, `ZA_LevelsPreviewsLoaded` lists that contain maps that were loaded using `-addmap` parameter when starting the game. In multiplayer they contain maps that the server is running.
+
+
 ## New CCMD
 - `upmenu` - goes one menu back
-- `setskirmishlevel <level name>` - accepts level names for parameters, like `MAP01`. When called, sets the `menu_skirmishlevel` cvar to that level. Also accepts `random` for level name. This is useful when creating custom skirmish menus.
+- `setskirmishlevel <level name> [category]` - accepts level names for parameters, like `MAP01`. When called, sets the `menu_skirmishlevel` cvar to that level. Also accepts `random` for level name. This is useful when creating custom skirmish menus. If the second `category` parameter is specified, the skirmish level will be set for respective `menu_skirmishlevel#` cvar.
 - `setcallvotemap <level name>` - same as above, but sets level for `menu_callvotemap` cvar, which is used in Call Vote menu.
 - When pressing the "Start Game!" button in skirmish menu, it calls the `menu_startskirmish` cmd. That cmd configures the game based on values from other skimish menu items, but it also force sets some flags based on gamemode. There is now an optional `customgamemode` parameter for `menu_startskirmish`, which prevents it from setting any flags. You can use it in conjunction with the [GAMEMODE](https://wiki.zandronum.com/GAMEMODE) lump to set flags the way your mod needs.
 
