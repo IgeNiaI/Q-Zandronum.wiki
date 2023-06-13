@@ -47,6 +47,7 @@ Q-Zandronum has a concept called `Second jump`. To trigger second jump you need 
 | Player.SecondJumpXY | APROP_SecondJumpXY | 0 | Horizontal thrust when doing a second jump |
 | Player.SecondJumpDelay | APROP_SecondJumpDelay | 7 | Delay in tics after the first jump and between second jumps |
 | Player.SecondJumpAmount | APROP_SecondJumpAmount | 0 | Amount of second jumps available to the player. Using `-1` will grant infinite second jumps |
+| Player.DoubleTapMaxTics | APROP_DoubleTapMaxTics | 10 | Max time in tics to perform a double tap second jump |
 | +WALLJUMP | APROP_WallJump |  | Seconds jumps can only be triggered when the player is near a wall |
 | +WALLJUMPV2 | APROP_WallJumpV2 |  | Same as the above, but the player will be thrusted at a opposite direction of a wall instead of based on player input |
 | +GROUNDSECONDJUMP | APROP_GroundSecondJump |  | Allows the actor to perform second jumps right from the ground |
