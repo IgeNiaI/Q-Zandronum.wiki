@@ -31,6 +31,8 @@ After a while, the player attack signal will reach the server and it will call t
 
 If the rocket exploded during unlagged calculations, the server will send a signal about it to the clients so that they play the explosion animations. If the rocket is still active, the server will send a signal to clients to spawn that rocket on their end. Keep in mind that the rocket already moved forward on server during unlagged calculations, so the clients will spawn it already shifted. The shift distance depends on rocket speed and shooter's ping and can range from right where the shooter is up to meters away and it can look like it spawned in thin air. The server will send this signal to the shooter as well, and then the shooter will replace it's `clientside` rocket with the server one to stay in sync. That means that the rocket will no longer be marked as `clientside` and this client no longer has direct control over it.
 
+* **IMPORTANT NOTE!** If your projectile is supposed to also damage or thrust the player, for example, when rocket jumping, then make sure that projectile actor exists for multiple ticks after it exploded. Simply add `TNT1 A 99` in the end. The reason is that player self damage and thrust is delayed on server to account for ping properly, and the exploding actor needs to exist when the server decideds that it is time to damage and thrust the player.
+
 | New flag name | Function | Effect |
 |---|---|---|
 | `FPF_NOUNLAGGED`<br>`CMF_NOUNLAGGED`<br>`TGR_NOUNLAGGED`<br>`SXF_NOUNLAGGED` | `A_FireCustomMissile`<br>`A_CustomMissile`<br>`A_ThrowGrenade`<br>`A_SpawnItemEx` | The server will not run unlagged calculations for the spawned actor, so the actor will spawn with no latency compensation. |
