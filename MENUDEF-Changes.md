@@ -89,6 +89,7 @@ A simple item that can print a text and draw an image. It cannot be interacted w
 | `Padding <horizontal>, <vertical>` | 0, 0 | Offsets the text to the right and bottom by given amount. |
 | `Gravity <horizontal>, <vertical>` | center, top | Defines the relative side of the screen to which the item position is calculated. Possible values for horizontal gravity are `left`, `center` and `right`, and for vertical gravity are `top`, `center`, `bottom`. |
 | `Anchor <horizontal>, <vertical>` | center, top | Defines the anchor point within the item to which it's position, size and mouse area are calculated. This is the point that you move around using `Pos` parameter. Possible values for horizontal anchor are `left`, `center` and `right`, and for vertical anchor are `top`, `center`, `bottom`. |
+| `Alpha <value>` | 1.0 | Defines the item transparency. Range is from 0.0 to 1.1. |
 | `VisibilityCVar <cvar>, <min>, <max>` | null | If the specified cvar value is within the min/max range inclusively, the item will be visible, otherwise it will be hidden. |
 | `Text "<text>"` | "" | The text to print |
 | `Font <font>` | SmallFont | The font to use when printing text |
