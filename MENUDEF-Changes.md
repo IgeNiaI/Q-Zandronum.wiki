@@ -243,3 +243,14 @@ AddFreeformMenu "ExampleMenu" below "ExampleCommand" {
     }
 }
 ```
+
+
+# AddOptionValue/AddOptionString `<list to add to>`
+You can add items to existing OptionValue or OptionString lists by using the `AddOptionValue` and `AddOptionString` block respectively. The new entry is always added to the end of the list.:
+```
+AddOptionValue "ExampleList" {
+    100: "New Value 100"
+    200: "New Value 200"
+    300: "New Value 300"
+}
+```
