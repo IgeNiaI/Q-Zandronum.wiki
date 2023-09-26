@@ -20,6 +20,13 @@ Many new properties were added to better tweak movement mechanics
 | Player.MvType | APROP_MvType | 0 | Movement type. `0` for vanilla Doom, `1` for Quake |
 | +SILENT | APROP_Silent |  | Disable all movement sounds such as footsteps, jumping, landing, crouch sliding and wall climbing |
 
+| ACS | SBARINFO | Description |
+|---|---|---|
+| APROP_JumpTics | "JumpTics" | Remaining jump recharge tics |
+| APROP_SecondJumpTics | "SecondJumpTics" | Remaining second jump recharge tics |
+| APROP_SecondJumpsRemaining | "SecondJumpsRemaining" | Amount of second jumps left |
+| APROP_SecondJumpState | - | Tells whether the second jump is currentlty ready (`SJ_READY`), available (`SJ_AVAILABLE`) or not available (`SJ_NOTAVAILABLE`) |
+
 **Notes:**
 
 * `Player.ForwardMove` and `Player.SideMove` - walking and crouch running speed is two times smaller than running speed, and crouch walking is a quarter of running speed. That means that if you want the player to always walk at the same speed, you need to set these properties to `2,1,4,2`.
@@ -77,6 +84,11 @@ Q-Zandronum has a built-in support for wall climbing. In order to begin climbing
 | Player.WallClimbMaxTics | APROP_WallClimbMaxTics | 70.0 | Maximum tics the player can climb without touching the ground |
 | Player.WallClimbRegen | APROP_WallClimbRegen | 2.0 | How much wall climb stamina to restore per tic. Stamina can only restore when staying on ground |
 
+| ACS | SBARINFO | Description |
+|---|---|---|
+| APROP_IsWallClimbing | - | Whether the player is currently wall climbing |
+| APROP_WallClimbTics | "WallClimbTics" | Remaining wall climb tics |
+
 **Notes:**
 
 * It is not possible to climb an invisible `Block everything` or `Block players` linedef. If you want players to climb it, make sure to use the `Impassable` flag for the linedef.
@@ -103,6 +115,11 @@ Below values are only relevant to Quake movement type
 | Player.CrouchSlideMaxTics | APROP_CrouchSlideMaxTics | 70.0 | How long a player can crouch slide without resting |
 | Player.CrouchSlideRegen | APROP_CrouchSlideRegen | 2.0 | How much crouch slide stamina to restore per tic. Stamina restores at any time when not sliding, be it on ground or in the air |
 
+| ACS | SBARINFO | Description |
+|---|---|---|
+| APROP_IsCrouchSliding | - | Whether the player is currently crouch sliding |
+| APROP_CrouchSlideTics | "CrouchSlideTics" | Remaining crouch slide tics |
+
 * Quake CPM aka Quake Challenge ProMod was a mod for Quake 3 that was so good that it became a canon. The main difference is that in CPM you have much better air control and can turn at a wide angle while in the air.
 
 ***
@@ -120,24 +137,12 @@ Q-Zandronum has a built-in support for wall running above ground. It is called `
 | Player.AirWallRunRegen | APROP_AirWallRunRegen | 2.0 | How much wall run stamina to restore per tic. Stamina always recharges when you are not wall running |
 | Player.AirWallRunMinVelocity | APROP_AirWallRunMinVelocity | 10.0 | The minimum velocity the player should have to be able to wall run |
 
+| ACS | SBARINFO | Description |
+|---|---|---|
+| APROP_IsAirWallRunning | - | Whether the player is currently air wall running |
+| APROP_AirWallRunTics | "AirWallRunTics" | Remaining air wall run tics |
+
 **Notes:**
 
 * Wall Running currently only works in Quake movement
 * It is not possible to air wall run along an invisible `Block everything` or `Block players` linedef. If you want players to do that, make sure to use the `Impassable` flag for the linedef.
-
-***
-
-## Getting remaining movement values (from 1.3):
-
-| ACS | SBARINFO | Description |
-|---|---|---|
-| APROP_JumpTics | "JumpTics" | Jump recharge tics |
-| APROP_SecondJumpTics | "SecondJumpTics" | Second jump recharge tics |
-| APROP_SecondJumpsRemaining | "SecondJumpsRemaining" | Amount of second jumps left |
-| APROP_SecondJumpState | - | Tells whether the second jump is currentlty ready (`SJ_READY`), available (`SJ_AVAILABLE`) or not available (`SJ_NOTAVAILABLE`) |
-| APROP_IsCrouchSliding | - | Whether the player is currently crouch sliding |
-| APROP_CrouchSlideTics | "CrouchSlideTics" | Crouch slide tics left |
-| APROP_IsWallClimbing | - | Whether the player is currently wall climbing |
-| APROP_WallClimbTics | "WallClimbTics" | Wall climb tics left |
-| APROP_IsAirWallRunning | - | Whether the player is currently air wall running |
-| APROP_AirWallRunTics | "AirWallRunTics" | Air wall run tics left |
