@@ -22,8 +22,8 @@ Many new properties were added to better tweak movement mechanics
 
 | ACS | SBARINFO | Description |
 |---|---|---|
-| APROP_JumpTics | "JumpTics" | Remaining jump recharge tics |
-| APROP_SecondJumpTics | "SecondJumpTics" | Remaining second jump recharge tics |
+| APROP_JumpTics | "JumpTics" | Remaining tics until jump is ready again |
+| APROP_SecondJumpTics | "SecondJumpTics" | Remaining tics until second jump is ready again |
 | APROP_SecondJumpsRemaining | "SecondJumpsRemaining" | Amount of second jumps left |
 | APROP_SecondJumpState | - | Tells whether the second jump is currentlty ready (`SJ_READY`), available (`SJ_AVAILABLE`) or not available (`SJ_NOTAVAILABLE`) |
 
