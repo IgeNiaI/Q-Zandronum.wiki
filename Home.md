@@ -17,5 +17,6 @@
 - [How to make your mod feel lagless in multiplayer, aka "Predicted Functions"](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer)
 - [Client predictable map ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-map-ACS-scripts)
 - [Action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Action-assigned-ACS-scripts)
+- [Discord Rich Presence](https://github.com/IgeNiaI/Q-Zandronum/wiki/Discord-Rich-Presence)
 - [Bug fixes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-bug-fixes)
 - [Misc](https://github.com/IgeNiaI/Q-Zandronum/wiki/Modding-Misc)
