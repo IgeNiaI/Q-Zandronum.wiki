@@ -1,3 +1,5 @@
+Q-Zandronum is a fork of Zandronum 3.0. The below pages only mention changes made in Q-Zandronum. Please look up old features on Zandronum and ZDoom wikis. Also, Zandronum 3.1 and above added new features. Some of them are ported to Q-Zandronum, some are not. There is no single list for that though.
+
 ## General changes
 - [Gameplay changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Gameplay-changes)
 - [Default options changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Default-options-changes)
