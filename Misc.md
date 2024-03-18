@@ -1,7 +1,7 @@
 **NOTE: Keep in mind that below changes are relative to Zandronum 3.0**
 
 - The engine will correctly detect main monitor and it's resolution on first launch.
-- Game now keeps rendeing when it's not in focus. This can be controlled via `vid_activeinbackground` cvar.
+- Game now keeps rendering when it's not in focus. This can be controlled via `vid_activeinbackground` cvar.
 - Changed skirmish skill level numbers to their text equivalents.
 - Vertical mouse sensitivity is no longer twice as strong as horizontal one.
 - Added a `randomclass` cmd to pick a random class once.
