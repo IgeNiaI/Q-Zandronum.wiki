@@ -114,7 +114,7 @@ You cannot use this item directly, but most other items inherit it's properties.
 
 
 ### SubMenu
-Like `ActionableItem`, but opens another menu when clicked. Supports same parameters as `ActionableItem`, plus the ones below.
+Opens another menu when clicked. Supports same parameters as `ActionableItem`, plus the ones below.
 
 | Parameter | Default | Description |
 |---|---|---|
@@ -124,7 +124,7 @@ Like `ActionableItem`, but opens another menu when clicked. Supports same parame
 
 
 ### Command
-Like `ActionableItem`, but executes a console command or an alias when clicked. Supports same parameters as `ActionableItem`, plus the ones below.
+Executes a console command or an alias when clicked. Supports same parameters as `ActionableItem`, plus the ones below.
 
 | Parameter | Default | Description |
 |---|---|---|
