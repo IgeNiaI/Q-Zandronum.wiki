@@ -17,4 +17,4 @@
 - Weapon bob, sway and Decorate `offset` now smoothly interpolate when rendering above 35 fps.
 - When joining a server with incompatible WADs, the game will tell what wads are incompatible.
 - Backported new color definitions from Zandronum 3.1
-- `wait 0` is now acceptable and will properly wait one tic. This is because the wait CCMD was always off by one tic, meaning that `wait` or `wait 1` actually delayed a command by 2 tics.
+- `wait 0` is now acceptable and will properly wait one tic. This is because the wait CCMD was always off by one tic, meaning that `wait` or `wait 1` actually delays a command by 2 tics.
