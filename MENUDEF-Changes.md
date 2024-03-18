@@ -26,7 +26,7 @@
 - Backported `AddListMenu` and `AddOptionMenu` from gzdoom, you can now make mods that add elements to existing menus.
 - Added `SubMenuCentered` and `CommandCentered` items for OptionMenu, which work exactly same as `SubMenu` and `Command`, but the text is perfectly centered.
 - The `ScreenResolution` item now centers resolution texts.
-- The `ScreenResolution` item now has an optional Int parameter that sets maximum width for the item. That way you can you can bring the three resolution columns closer, which is especially fancy on wide screen monitors.
+- The `ScreenResolution` item now has an optional Int parameter that sets maximum width for the item. That way you can bring the three resolution columns closer, which is especially fancy on wide screen monitors.
 
 # FreeformMenu
 `FreeformMenu` is an entirely new menu type that lets you create more complex and modern menus. Take a look at an [example of what you can create](https://www.youtube.com/watch?v=KZfOXvcX-lk).
