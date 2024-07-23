@@ -112,7 +112,7 @@ You can also use the `void SyncPlayerNetwork(int player_tid)` function to force 
 - Make sure all important actors have the same `Net ID` on both server and client. Use `sv_showspawnnames` on both server and client to see what net IDs they got. Mark effect actors as `clientside` and `+NONETID` so that they don't receive `Net ID` from player's pool to reduce a desync probability and simplify debugging.
 - Use `+SERVERNETID` when you want an actor to spawn both on server and client, but not receive a `Net ID` from player's pool.
 - Make sure random is synchronized. Use `sv_showactorrandom` on both server and client to see if their random is in sync. Also replace the `random()`, `random2()` and `frandom()` expressions with their synched counterparts `arandom()`, `arandom2()` and `afrandom()` everywhere where it matters.
-- Unlag custom character movement using [Action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Action-assigned-ACS-scripts-(1.3))
+- Unlag custom character movement using [Action assigned ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Action-assigned-ACS-scripts)
 - Unlag custom acs map scripts that affect player movement using [Client predictable map ACS scripts](https://github.com/IgeNiaI/Q-Zandronum/wiki/Client-predictable-map-ACS-scripts)
 
 # New flags and function parameters
