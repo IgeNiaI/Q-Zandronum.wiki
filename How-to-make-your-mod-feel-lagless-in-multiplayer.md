@@ -139,7 +139,7 @@ You can also use the `void SyncPlayerNetwork(int player_tid)` function to force 
 |---|---|
 | `+SERVERNETID` | The actor with this flag will not receive a Net ID from player's pool and instead will get a Net ID from server's pool. |
 
-## List of Decorate functions that are can now execute on clients
+## List of Decorate functions that can now execute on clients
 Please note that the below functions only execute on clients when the `compat_predictfunctions` cvar is `ON`
 
 `A_Jump`, `A_JumpIf`, `A_JumpIfTargetLOS`, `A_JumpIfHealthLower`, `A_JumpIfCloser`, `A_JumpIfInventory`, `A_JumpIfInTargetInventory`, `A_GiveInventory`, `A_GiveToTarget`, `A_TakeInventory`, `A_TakeFromTarget`, `A_DropInventory`, `A_RadiusGive`, `A_ChangeFlag`, `A_FireCustomMissile`, `A_CustomMissile`, `A_ThrowGrenade`, `A_CustomMeleeAttack`, `A_CustomComboAttack`, `A_CustomRailgun`, `A_MonsterRail`, `A_RailAttack`, `A_CustomPunch`, `A_BulletAttack`, `A_CustomBulletAttack`, `A_MeleeAttack`, `A_MissileAttack`, `A_ComboAttack`, `A_BasicAttack`, `A_ThrowGrenade`, `A_Explode`, `A_RadiusThrust`, `A_Detonate`, `A_SpawnItem`, `A_SpawnItemEx`, `A_Teleport`, `A_ChangeVelocity`, `A_ScaleVelocity`, `A_SetScale`, `A_Countdown`, `A_PlaySound`, `A_PlaySoundEx`, `A_StopSound`, `A_StopSoundEx`, `A_FadeIn`, `A_FadeOut`, `A_FadeTo`, `A_SetBlend`, `A_Recoil`, `A_Unblock`, `ACS_NamedExecute`, `ACS_NamedLockedExecute`, `ACS_NamedLockedExecuteDoor`, `ACS_NamedExecuteWithResult`, `ACS_NamedExecuteAlways`, `A_Chase`, `A_FastChase`, `A_VileChase`, `A_ExtChase`, `A_FaceTarget`, `A_FaceMaster`, `A_FaceTracer`, `A_RaiseMaster`, `A_RaiseChildren`, `A_RaiseSiblings`, `A_Raise`, `A_Respawn`, `A_Wander`, `A_MonsterRefire`, `A_GetHurt`, `A_BossDeath`, `A_Warp`, `A_Tracer`, `A_Fire`, `A_Die`
