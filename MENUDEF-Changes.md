@@ -161,7 +161,6 @@ Similar to `NumberField`, but draws a slider instead of number directly. The use
 
 | Parameter | Default | Description |
 |---|---|---|
-| `NotSelectable` |  | This item can't be selected and activated. |
 | `CVar <cvar>` | null | The cvar to modify. This parameter is REQUIRED for the item to work correctly. |
 | `EnableCVar <cvar>, <min>, <max>` | null | If the cvar is set and it's value is below <min> or above <max> range, the item becomes darkened and cannot be selected. |
 | `Range <min>, <max>, <step>` | 0, 100, 1 | The min/max range inclusively that the cvar can be set to, and the step by which the value changes when moving the slider. |
