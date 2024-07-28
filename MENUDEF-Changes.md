@@ -129,7 +129,6 @@ Executes a console command or an alias when clicked. Supports same parameters as
 | Parameter | Default | Description |
 |---|---|---|
 | `SafeCommand` |  | The user will be asked to confirm the action before executing the command. |
-| `MouseArea <horizontal, vertical>` | Same as Size | Defines the area size where the item will react to mouse events. Useful when you want the mouse area to be different from actual item size. |
 | `Command` | null | The console command or alias to execute. |
 
 
