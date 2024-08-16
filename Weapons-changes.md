@@ -13,3 +13,4 @@ Added following Decorate properties:
 | `+NOEXPLODECEILING` |  | When hitting the ceiling the projectile just stops instead of exploding |
 | `FPF_NOAUTOAIM` |  | `A_FireBullets` flag backported from GZDoom. Disables autoaim for this attack |
 | `RGF_TRANSFERTRANSLATION` |  | `A_RailAttack` and `A_CustomRailgun` flag. Using it transfers shooter translation to both particles and actors |
+| `RGF_EXTRATRAIL` |  | `A_RailAttack` and `A_CustomRailgun` flag. With this flag the function will spawn one extra trail actor at the end of the trail. |
