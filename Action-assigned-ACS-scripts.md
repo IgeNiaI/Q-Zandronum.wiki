@@ -102,7 +102,10 @@ Script "Example_Jetpack" (int predicting, int justPressed, int justReleased, int
 {
     // The script also executes when the button was released.
     // For this example, we don't want to do anything when the button is not pressed.
-    if (value1 > 0 && !justReleased)
+
+    // Read the amount of fuel we currently have
+    int fuel = GetPredictableValue(0, 1);
+    if (fuel > 0 && !justReleased)
     {
         // Thrust the player upward
         ThrustThingZ(0, 10, 0, 1);
@@ -110,9 +113,6 @@ Script "Example_Jetpack" (int predicting, int justPressed, int justReleased, int
         // "predicting" variable is 0 when not predicting and 1 when predicting
         if (predicting == 0)
         {
-            // Read the amount of fuel we currently have
-            int fuel = GetPredictableValue(0, 1);
-
             // Reduce the fuel amount by 1 and write it back
             SetPredictableValue(0, 1, fuel - 1);
         }
