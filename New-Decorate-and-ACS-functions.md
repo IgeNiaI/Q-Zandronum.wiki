@@ -11,7 +11,7 @@
 - `+NOMORPHLIMITATIONS` - removes morph limitations, like not playing land sounds, or not switching weapons, or not being affected by speed powerup. It also keeps player pitch and velocity when morphing.
 
 
-## Decorate ported from Zandronum 3.1 or GZDoom
+## Decorate ported from Zandronum or GZDoom
 - `A_SetSpeed(float speed)` - Changes the calling actor's speed
 - `A_SetSize(float radius, float height, bool testpos)` - Changes the calling actor's radius and height
 - Added a second parameter to the `Player_SetTeam` line special to enable/disable the broadcast message. By default, the message is still printed to the console. (Ported from Zandronum 3.1)
@@ -37,7 +37,7 @@
 - Added support for 0 items (via -1) for `A_JumpIfInventory` and `A_JumpIfInTargetInventory`
 
 
-## ACS ported from Zandronum 3.1 or GZDoom
+## ACS ported from Zandronum or GZDoom
 - `bool SetCurrentGamemode(str gamemode, bool reset)` to switch gamemodes during a game
 - `str GetCurrentGamemode()` to get the gamemode being played
 - `void SetGamemodeLimits(int limit, int value)` to change gamemode limits
@@ -50,7 +50,8 @@
 - `bool NamedExecuteClientScript(str script, int player, [int arg0, int arg1, int arg2, int arg3])` works the same as `ExecuteClientScript`, but used specifically for named scripts.
 - `bool SendNetworkString(int script, str message, [int client])` to send strings from the server to the client(s), and vice versa. If _client_ is -1 or unspecified, the string is sent to all clients. Otherwise, using a valid player number sends the string only to that player.
 - `bool NamedSendNetworkString(str script, str message, [int client])` works the same as `SendNetworkString`, but used specifically for named scripts.
-- Backported `local` argument for ACS `PlaySound()` from GZDoom
+- Backported `local` argument for ACS `PlaySound()` from GZDoom.
+- Backported `Floor_Stop()` and `Ceiling_Stop()` from GZDoom.
 
 **NOTE:** If using `SendNetworkString` and `NamedSendNetworkString` to send strings from the **client** to the **server**, just like with `RequestScriptPuke` and `NamedRequestScriptPuke`, there is no guarantee that the server will receive the string from the client. If the packet containing the string is lost, the server will not receive it at all. Modders should anticipate the possibility that a string might not get sent properly to the server, and if necessary, try to rectify the problem (e.g. have the server execute a CLIENTSIDE script telling the client to resend the string if it expects to receive it, but doesn't).
 
@@ -63,3 +64,5 @@
 - `SetPlayerWeaponZoomFactor(int tid, float zoom [, int flags])` - does the same as Decorate `A_ZoomFactor` but in ACS.
 - Added `APROP_Translation` for `SetActorProperty()` and `GetActorProperty()`.
 - Added `VelIntercept(int tid, int pointer, int speed)`, which lets you aim actor at another actor based on his speed and your projectile speed.
+- The `ACS_Execute()`, `ACS_ExecuteAlways` and `Teleport_NewMap()` functions accept string map names. Make sure to add a minus before the map name. For example: `Teleport_NewMap(-"MAP02")`.
+- Added `InCampaign()` ACS function to tell whether the player is currently in a campaign.
