@@ -35,6 +35,7 @@
 - A lot of new weapon properties and flags, please refer to [Weapons changes](https://github.com/IgeNiaI/Q-Zandronum/wiki/Weapons-changes) page for details
 - Added a way to reduce latency effect on gameplay, mostly by unlagging projectile based weapons. The default Doom, Heretic, Hexen and Strife games are supported out of the box by simply turning `compat_predictfunctions` flag ON. It is not recommended to use that flag in mods as it can break the game. The mod developers need to do specific actions to support it. For details go to [How to make your mod feel lagless](https://github.com/IgeNiaI/Q-Zandronum/wiki/How-to-make-your-mod-feel-lagless-in-multiplayer).
 - Added support for 0 items (via -1) for `A_JumpIfInventory` and `A_JumpIfInTargetInventory`
+- Added `Player.Palette` property that changes palette used for player sprites. The property accepts string file names up to 8 symbols long. Make sure to add a palette file with same name into new `palettes` directory.
 
 
 ## ACS ported from Zandronum or GZDoom
