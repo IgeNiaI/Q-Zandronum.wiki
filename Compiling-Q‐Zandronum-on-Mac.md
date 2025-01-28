@@ -126,17 +126,20 @@ It's better if you build it inside the source, so do the same in Browse Build. A
 
 When you click Configure it'll popup a window, choose "Unix Makefiles" (It's faster than using Xcode type) and click Done. If it shows an error that means they couldn't find the rest. So you need to go through each dependency to find the directories and files then hit Generate.
 
-If you only see SDL_INCLUDE_DIR, click Add Entry and type in SDL_LIBRARY then browse for the Dylib.
+If you only see `SDL_INCLUDE_DIR`, click Add Entry and type in `SDL_LIBRARY` then browse for the Dylib.
 
 also in `cmake_cxx_flags` add this:
 
 `-std=c++14 -stdlib=libc++`
 
+and in `cmake_exe_linker_flags` add this:
+
+`-framework CoreFoundation -framework Carbon -framework Cocoa -framework IOKit -framework AudioToolbox -framework AudioUnit`
 
 Once you've done everything, compile.
 
 `cd  ~/qzandronum_build/q-zandronum/build/ && make -j8`
 
-Once the compile is finished, all that's left to do is to add the SDL2 framework into the Frameworks directory inside the app bundle by Right clicking and selecting Show package content.
+Once the compile is finished, all that's left to do is to add the dylibs and frameworks into the Frameworks you need to create an appbundles and use install name tool yourrself.
 
 There you have it, just drag the bundle into the applications, and it should be good to go.
