@@ -116,13 +116,22 @@ Open the CMake app again.
 
 This is a lot because you must compile most of the dependencies before you can do this next part, so read the readme on each source codes. Homebrew and MacPorts are fine. 
 
-So firstly Browse Source and Build like you did with SDL12-Compat. Click Browse Source, choose where you put SDL12-Compat, then click Open.
+So firstly Browse Source and Build like you did with SDL12-Compat. 
 
-It's better if you build it inside the source, so do the same in Browse Build. Add a new folder into SDL12-Compat called Build. 
+> Click Browse Source, 
+> choose where you put Q-Zandronum,
+> then click Open.
+
+It's better if you build it inside the source, so do the same in Browse Build. Add a new folder into Q-Zandronum called `Build`. 
 
 When you click Configure it'll popup a window, choose "Unix Makefiles" (It's faster than using Xcode type) and click Done. If it shows an error that means they couldn't find the rest. So you need to go through each dependency to find the directories and files then hit Generate.
 
 If you only see SDL_INCLUDE_DIR, click Add Entry and type in SDL_LIBRARY then browse for the Dylib.
+
+also in `cmake_cxx_flags` add this:
+
+`-std=c++14 -stdlib=libc++`
+
 
 Once you've done everything, compile.
 
